@@ -143,7 +143,7 @@ class MyScreen extends ScreenAdapter implements DynamicMenuSpriteScreen<MyScreen
         switch (menuID) {
             case EASY -> difficulty = 1;
             case HARD -> difficulty = 2;
-            case null, default -> logger.info("oh no");
+            case default -> logger.info("oh no");
         }
     }
 
@@ -152,4 +152,106 @@ class MyScreen extends ScreenAdapter implements DynamicMenuSpriteScreen<MyScreen
 ```
 
 
+
+
+
 # Accessing Menu Sprite Data
+
+## MenuSpriteService
+
+There are many methods in the `MenuSpriteService` to get the `MenuSpriteData` elements.
+
+| Method | Returns | Static | Dynamic |
+| ------ | ------- | ------ | ------- |
+| [`getMenuSprites()`](#getmenusprites) | `List<MenuSpriteData>` | :heavy_check_mark: | :heavy_check_mark: |
+| [`getMenuSprite(Screen screen)`](#getmenusprite-screen) | `MenuSpriteData` | :heavy_check_mark: | :x: |
+| [`getMenuSprite(GdxGame.ScreenType screenType)`](#getmenusprite-screentype) | `MenuSpriteData` | :heavy_check_mark: | :x: |
+| [`getMenuSprite(Screen screen, Enum<?> id)`](#getmenusprite-screen-id) | `MenuSpriteData` | :x: | :heavy_check_mark: |
+| [`getMenuSprite(GdxGame.ScreenType screenType, Enum<?> id)`](#getmenusprite-screentype-id) | `MenuSpriteData` | :x: | :heavy_check_mark: |
+
+
+
+<h3 id="getmenusprites">getMenuSprites()</h3>
+
+| Property | Details |
+| -------- | ------- |
+| Static | :heavy_check_mark: |
+| Dynamic | :heavy_check_mark: |
+| Description | Returns a list of all the `MenuSpriteData` objects that have been stored. |
+
+
+<h3 id="getmenusprite-screen">getMenuSprite(Screen screen)</h3>
+
+| Property | Details |
+| -------- | ------- |
+| Static | :heavy_check_mark: |
+| Dynamic | :x: |
+| Throws | `MenuSpriteNotFoundException` if no menu can be found fitting the requirements. |
+
+
+<h3 id="getmenusprite-screentype">getMenuSprite(GdxGame.ScreenType screenType)</h3>
+
+| Property | Details |
+| -------- | ------- |
+| Static | :heavy_check_mark: |
+| Dynamic | :x: |
+| Throws | `MenuSpriteNotFoundException` if no menu can be found fitting the requirements. |
+
+
+<h3 id="getmenusprite-screen-id">getMenuSprite(Screen screen, Enum\<?> id)</h3>
+
+| Property | Details |
+| -------- | ------- |
+| Static | :x: |
+| Dynamic | :heavy_check_mark: |
+| Throws | `MenuSpriteNotFoundException` if no menu can be found fitting the requirements. |
+
+
+<h3 id="getmenusprite-screentype-id">getMenuSprite(GdxGame.ScreenType screenType, Enum\<?> id)</h3>
+
+| Property | Details |
+| -------- | ------- |
+| Static | :x: |
+| Dynamic | :heavy_check_mark: |
+| Throws | `MenuSpriteNotFoundException` if no menu can be found fitting the requirements. |
+
+
+
+## MenuSpriteData
+
+There are getters and setters for the data stored inside a `MenuSpriteData` object. Their support is below.
+
+| Variable | Getter | Setter |
+| -------- | ------ | ------ |
+| GdxGame.ScreenType `screenType` | :heavy_check_mark: | :x: |
+| Class<?> `screenClass`          | :heavy_check_mark: | :x: |
+| Enum<?> `id`                    | :heavy_check_mark: | :x: |
+| int `x`                         | :heavy_check_mark: | :heavy_check_mark: |
+| int `y`                         | :heavy_check_mark: | :heavy_check_mark: |
+| String `name`                   | :heavy_check_mark: | :heavy_check_mark: |
+| String `description`            | :heavy_check_mark: | :heavy_check_mark: |
+| String `spriteResourcePath`     | :heavy_check_mark: | :heavy_check_mark: |
+| boolean `locked`                | :heavy_check_mark: | :heavy_check_mark: |
+
+### Enter Method
+
+The enter method is used to change the current game screen to the game screen specified/stored in that `MenuSpriteData` object.
+
+The method is `enter(GdxGame game)`
+
+Example:
+```java
+public class MainGameScreen extends ScreenAdapter {
+    public MainGameScreen(GdxGame game) {
+        /* ... */
+
+        someMenuSpriteData.enter(game);
+    }
+}
+```
+
+#### Exceptions
+- **NoSuchMethodException**
+- **InvocationTargetException**
+- **InstantiationException**
+- **IllegalAccessException**
