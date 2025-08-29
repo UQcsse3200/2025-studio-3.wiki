@@ -5,6 +5,11 @@ The aim of game areas is to make it easy to create different levels for the Plan
 
 <img width="576" height="256" alt="level-1-map-v1" src="https://github.com/user-attachments/assets/3cd63e3f-c96f-4a3f-8901-2bd1ef7bd840" />
 
+To get an on screen pixel for a grid square use the following 
+
+1. Work out grid coordinates from bottom left in (x, y) format starting with (0,0) being the bottom left corner.
+1. Position in pixels is ( `(x * 128 )/ (1024 * ServiceLocator.getRenderService().getStage().getHeight()`, `(y * 128) / (1024 * ServiceLocator.getRenderService().getStage().getHeight()`)
+1. For the "playing area grid, start at (2, 1) for the bottom left tile
 
 ## Creating and Using
 
