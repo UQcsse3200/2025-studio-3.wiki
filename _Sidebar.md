@@ -14,6 +14,12 @@
   * [Events](Event-System)
 </details>
 
+<details>
+  <summary>Progression</summary>
+
+  * [Statistics System](Statistics-System)
+</details>
+
 [Service Locator](Service-Locator)
 
 [Loading Resources](Loading-Resources)
