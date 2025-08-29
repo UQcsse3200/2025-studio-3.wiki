@@ -1,6 +1,10 @@
 # Table of Contents
 [Home](./)
 
+## Game Features
+
+## Test Plans
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
