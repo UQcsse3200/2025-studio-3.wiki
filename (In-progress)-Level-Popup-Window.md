@@ -3,6 +3,8 @@ To help incorporate the Cuphead Menu style into the game, a popup window has bee
 
 ## Adding popup windows to an entity
 
-## Window
- 
- 
+
+## LevelPopupWindow
+The `LevelPopupWindow` class has been implemented to manage level information and actions.
+
+##  
