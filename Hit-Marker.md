@@ -13,3 +13,17 @@ Add the component to the entity you want the hit markers on.
             .addComponent(new PlayerStatsDisplay())
                 .addComponent(new HitMarkerComponent());
 
+
+The hitmarker trigger is triggered in the `TouchAttackComponent` Class
+        // Try to attack target.
+    Entity target = ((BodyUserData) other.getBody().getUserData()).entity;
+    CombatStatsComponent targetStats = target.getComponent(CombatStatsComponent.class);
+    if (targetStats != null) {
+      targetStats.hit(combatStats);
+      target.getEvents().trigger("hitMarker", target);
+    }
+
+But it can be triggered elsewhere using: target.getEvents().trigger("hitMarker", target);
+ 
+
+
