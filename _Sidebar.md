@@ -65,7 +65,11 @@
 
 [Concurrency & Threading](Concurrency-&-Threading)
 
-[Settings](Settings)
+<details>
+  <summary>Persistence</summary>
+  * [Persistence](Persistence)
+  * [Settings](Settings)
+</details>
 
 ## Troubleshooting
 
