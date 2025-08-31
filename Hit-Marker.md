@@ -4,19 +4,12 @@ Hit marker is a feature that provides sensory feedback to the player when a succ
 # Usage
 Add the component to the entity you want the hit markers on.
 
-     public static Entity createGhost(Entity target) {
-    Entity ghost = createBaseNPC(target);
-    BaseEntityConfig config = configs.ghost;
-
-    AnimationRenderComponent animator =
-        new AnimationRenderComponent(
-            ServiceLocator.getResourceService().getAsset("images/ghost.atlas", TextureAtlas.class));
-    animator.addAnimation("angry_float", 0.1f, Animation.PlayMode.LOOP);
-    animator.addAnimation("float", 0.1f, Animation.PlayMode.LOOP);
-
-    ghost
-        .addComponent(new CombatStatsComponent(config.health, config.baseAttack))
-        .addComponent(animator)
-        .addComponent(new GhostAnimationController()
-        .addComponent(new HitMarkerComponent());
+    Entity player =
+        new Entity()
+            .addComponent(new TextureRenderComponent("images/box_boy_leaf.png"))
+            .addComponent(new PhysicsComponent())
+            .addComponent(new ColliderComponent())
+            .addComponent(new HitboxComponent().setLayer(PhysicsLayer.PLAYER))
+            .addComponent(new PlayerStatsDisplay())
+                .addComponent(new HitMarkerComponent());
 
