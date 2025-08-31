@@ -67,6 +67,7 @@
 
 <details>
   <summary>Persistence</summary>
+
   * [Persistence](Persistence)
   * [Settings](Settings)
 </details>
