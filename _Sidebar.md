@@ -22,6 +22,7 @@
   <summary>Progression</summary>
 
   * [Statistics System](Statistics-System)
+  * [Profile](Profile)
 </details>
 
 [Service Locator](Service-Locator)
