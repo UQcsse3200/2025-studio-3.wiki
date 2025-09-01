@@ -20,7 +20,7 @@ animator.addAnimation("walk", 0.1f);
 animator.addAnimation("attack", 0.1f);
 animator.addAnimation("jump", 0.1f);
 
-// Now, we can start/stop the animatifon at any time
+// Now, we can start/stop the animation at any time
 animator.startAnimation("walk");
 animator.startAnimation("jump");
 animator.stopAnimation();
