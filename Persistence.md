@@ -19,7 +19,13 @@ There are a max of three of these files that can be stored, indicative of the th
 
 ### Methods
 
-`fetch()`: used to obtain a list of savefiles
-`load(savefile)`: used to load a specific savefile into the current game's profile
-`load()`: used to create a new profile - also creates an autosave in the background
+`fetch()`: used to obtain a list of savefiles\
+`load(savefile)`: used to load a specific savefile into the current game's profile\
+`load()`: used to create a new profile - also creates an autosave in the background\
 `save()`: saves the current profile
+
+### Implementation (UML Diagram)
+
+<img width="854" height="650" alt="Persistence Class" src="https://github.com/user-attachments/assets/25bfce27-0fd0-4f0e-a40e-465a73791930" />
+
+### Testing Plan
