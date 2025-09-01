@@ -12,7 +12,7 @@ public static Entity createEntity() {
 }
 ```
 
-Levels will have to be registered using [Menu Map Sprite](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites).
+Levels will need to be registered using [Menu Map Sprite](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites).
 
 ## LevelPopupDisplay
 
