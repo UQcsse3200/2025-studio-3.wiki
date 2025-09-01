@@ -20,7 +20,6 @@
 
 <details>
   <summary>Progression</summary>
-  * [Achievements](Achievements-System)
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
