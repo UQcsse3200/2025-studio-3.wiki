@@ -20,10 +20,11 @@
 
 <details>
   <summary>Progression</summary>
-  * [Statistics-System](https://github.com/UQcsse3200/2025-studio-3/wiki/Statistics-System)
+
+  * [Achievements](Achievements-System)
+  * [Statistics System](Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
-
 </details>
 
 [Service Locator](Service-Locator)
