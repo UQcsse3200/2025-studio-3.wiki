@@ -16,7 +16,7 @@ public static Entity createEntity() {
 }
 ```
 
-Levels will need to be registered using [Menu Map Sprite](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites).
+Levels/screens will need to be registered using [Menu Map Sprite](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites).
 
 However if no arguments are passed:
 ```Java
@@ -30,4 +30,10 @@ The player runs into the entity which activates the event in the create() method
 Pressing 'E' enters the level (and closes the popup window if no arguments have been passed) and pressing 'Q' closes the popup window.
 
 ## Title and description
-The title and description come from the MenuSpriteData argument passed to the class. Methods setTitle 
+The title and description come from the MenuSpriteData argument passed to the class. Methods setLevelTitle and setLevelDescription will call getName() and getDescription() respectively from the MenuSpriteData argument. The name and description will need to be filled out when the level/screen is registered.
+
+## Further reading
+
+Class Window for creating the popup [Class Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html)
+
+[UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI)
