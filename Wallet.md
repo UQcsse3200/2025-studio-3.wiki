@@ -22,4 +22,7 @@ The Wallet class keeps track of a player's coins and skills points. This allows 
 
 See [Wallet Test Plan](Wallet-Test-Plan)
 
-# UML Diagrams
+# UML Diagram
+
+<img width="743" height="641" alt="Wallet" src="https://github.com/user-attachments/assets/ad899a82-c00c-4dee-a084-4bf2c5935929" />
+
