@@ -34,6 +34,6 @@ The title and description come from the MenuSpriteData argument passed to the cl
 
 ## Further reading
 
-Class Window for creating the popup [Class Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html)
+Class Window for creating the popup: [Class Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html).
 
-[UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI)
+Creating UI: [UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI).
