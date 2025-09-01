@@ -1,5 +1,9 @@
 # Level Popup Display
-To help incorporate the Cuphead Menu style into the game, a popup window has been created and activates when the player moves to (collides with) a specific entity. 
+To help incorporate the Cuphead Menu style into the game, a popup window has been created and activates when the player moves to (collides with) a specific entity. The popup display has the level's title and description for the player.
+
+## LevelPopupDisplay
+
+The `LevelPopupDisplay` class has been implemented to manage level information and actions. `LevelPopupDisplay` extends `UIComponent`. This class follows the ECS philosophy and is added to an entity using a component.
 
 ## Adding popup windows to an entity
 Applying this popup display is done by adding a component to the entity for accessing a level. 
@@ -8,16 +12,22 @@ Applying this popup display is done by adding a component to the entity for acce
 public static Entity createEntity() {
   Entity entity =
       new Entity()
-           .addComponent(new levelPopupDisplay(menuSpriteData));
+           .addComponent(new LevelPopupDisplay(menuSpriteData));
 }
 ```
 
 Levels will need to be registered using [Menu Map Sprite](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites).
 
-## LevelPopupDisplay
+However if no arguments are passed:
+```Java
+ .addComponent(new LevelPopupDisplay());
+```
+A default message will display.
 
-The `LevelPopupDisplay` class has been implemented to manage level information and actions. `LevelPopupDisplay` extends `UIComponent`. This class follows the ECS philosophy and is added to an entity using a component.
+## Usages
+The player runs into the entity which activates the event in the create() method and calls the onCollisionStart() method to activate the popup window. The visibility is tracked using the private variable isDisplayed.
 
-Pressing 'E' enters the level and pressing 'Q' closes the Popup Window.
+Pressing 'E' enters the level (and closes the popup window if no arguments have been passed) and pressing 'Q' closes the popup window.
 
-
+## Title and description
+The title and description come from the MenuSpriteData argument passed to the class. Methods setTitle 
