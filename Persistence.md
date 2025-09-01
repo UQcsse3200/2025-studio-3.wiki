@@ -50,3 +50,13 @@ These tests verify the core functionality of the Savefile class, including objec
 - `testGetDisplayNameWithUUID()`: Confirms that UUID-based names are displayed as "Autosave" instead of the raw UUID string
 - `testGetDisplayNameWithRegularName()`: Ensures regular non-UUID names are displayed unchanged
 - `testGetDisplayDate()`: Verifies that timestamp conversion produces a human-readable date format in the expected pattern
+
+#### PersistenceTest.java 
+These tests verify the Persistence class's ability to handle game save operations, including loading profiles from save files, saving current game state, and fetching available save files. They focus on proper file path construction, external storage interaction, and integration with the FileLoader utility.
+
+**Test breakdown:**
+
+- `testProfile()`: Verifies that the loaded profile is correctly stored and accessible via the profile() method after a load operation
+- `testLoad()`: Tests that loading a savefile constructs the correct file path and properly retrieves the profile using FileLoader
+- `testSave()`: Ensures that saving the current profile creates a properly formatted filename with timestamp and writes to external storage
+- `testFetch()`: Validates that the system can retrieve and parse save file metadata from the external storage directory
