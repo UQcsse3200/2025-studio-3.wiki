@@ -26,7 +26,7 @@ The hitmarker trigger is triggered in the `TouchAttackComponent` Class
     }
 
 
-But it can be triggered elsewhere using: target.getEvents().trigger("hitMarker", target);
+But it can be triggered elsewhere using: `target.getEvents().trigger("hitMarker", target);`
  
 
 
