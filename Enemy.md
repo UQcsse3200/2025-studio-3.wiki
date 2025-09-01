@@ -1,25 +1,62 @@
 # Introduction
 The `NPCFactory` Class contains methods for creating different types of Non-Player Character (NPC) entities in the game. This documentation will cover the creation and behaviour of robots.
 
-# Key Features
-1. **Spawning:**
+## Key Features
+*  **Spawning:**
 Enemy spawns on the right side of a valid lane.
-2. **Lane Traversal:**
+* **Lane Traversal:**
 Enemy walks to the left of their lane at a certain pace
-3. **Collision and Attack:**
+* **Collision and Attack:**
 When an enemy collides with a defence, it stops walking and deals damage periodically (how much damage?)
-4. **Health and Death:**
+* **Health and Death:**
 Determine how much health the enemy has, and trigger a death when it reaches zero
-5. **Currency Drop on Death:**
+* **Currency Drop on Death:**
 Trigger a drop of parts/scrap upon the death of a robot for the player to collect
-6. **Fail State:**
+* **Fail State:**
 Trigger a fail state (game over) if an enemy reaches the far left side of the screen
 
 
-## Create Robot
+## Usage
+The `createRobot(Entity target)` method creates a NPC with the expected robot behaviours.
 ```java
-public static Entity createRobot(Entity target)
+public static Entity createRobot(Entity target) {
+      Entity robot = createBaseNPC(target);
+      BaseEntityConfig config = configs.robot;
+
+      AnimationRenderComponent animator =
+              new AnimationRenderComponent(
+                      ServiceLocator.getResourceService().getAsset("images/robot_placeholder.atlas", TextureAtlas.class));
+      animator.addAnimation("angry", 0.1f, Animation.PlayMode.LOOP);
+      animator.addAnimation("chill", 0.2f, Animation.PlayMode.LOOP);
+
+      robot.addComponent(new CombatStatsComponent(config.health, config.baseAttack))
+              .addComponent(animator)
+              .addComponent(new HitMarkerComponent())
+              .addComponent(new RobotAnimationController());
+
+      robot.getComponent(AnimationRenderComponent.class).scaleEntity();
+      return robot;
+  }
 ```
-## LeftMovementTask
+
+## Changing Robot Stats
+To create a **variant robot** with different stats like health and attack. Edit the `NPCConfigs.java` file and create a new config for said robot. Then create a new robot factory and change `BaseEntityConfig config = configs.robot` as accordingly.
+```java
+public class NPCConfigs {
+  public BaseEntityConfig ghost = new BaseEntityConfig();
+  public GhostKingConfig ghostKing = new GhostKingConfig();
+  public BaseEntityConfig robot = new BaseEntityConfig();
+}
+
+public class BaseEntityConfig {
+    public int health = 40;
+    public int baseAttack = 0;
+}
+```
+
+## Robot's Behaviour
+The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
+- `WanderTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
+- `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it.
 
 ## UML Diagram
