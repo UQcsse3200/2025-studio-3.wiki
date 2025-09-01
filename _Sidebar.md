@@ -1,4 +1,4 @@
-# Table of Contents
+[text](url)# Table of Contents
 [Home](./)
 
 ## Game Features
@@ -20,7 +20,7 @@
 
 <details>
   <summary>Progression</summary>
-  * [Statistics System](Statistics-System)
+  * [Statistics-System](https://github.com/UQcsse3200/2025-studio-3/wiki/Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
 
