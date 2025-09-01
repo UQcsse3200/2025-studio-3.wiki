@@ -23,6 +23,8 @@
 
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
+  * [Wallet](Wallet)
+
 </details>
 
 [Service Locator](Service-Locator)
