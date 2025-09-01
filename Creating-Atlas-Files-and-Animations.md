@@ -1,4 +1,4 @@
-## This guide explains how to use the Texture Packer GUI to create atlas files  to 
+This is a step-by-step guide to using the Texture Packer GUI to create atlas files and spritesheets. There are also some code examples of using those atlas files and spritesheets to create animations in-game.
 
 **Disclaimer: I don't know what I'm doing. This guide will get you up to my level, but that is not very high. If you know what you're doing, please add to this page.**
 
@@ -98,3 +98,4 @@ public class RobotAnimationController extends Component {
 
 * [libGDX documentation](https://libgdx.com/wiki/)
 * Specifically, this page on [2D Animation](https://libgdx.com/wiki/graphics/2d/2d-animation) explains more about animating with libGDX
+* The main wiki page for [Animations](Animations)
