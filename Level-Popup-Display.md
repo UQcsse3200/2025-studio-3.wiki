@@ -22,7 +22,7 @@ However if no arguments are passed:
 ```Java
  .addComponent(new LevelPopupDisplay());
 ```
-A default message will display.
+A default message will display when the player collides with the entity.
 
 ## Usages
 The player runs into the entity which activates the event in the create() method and calls the onCollisionStart() method to activate the popup window. The visibility is tracked using the private variable isDisplayed.
