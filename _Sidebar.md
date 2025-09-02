@@ -1,5 +1,6 @@
 # Table of Contents
 [Home](./)
+
 [Getting Started](Getting-Started)
 
 <details>
@@ -19,6 +20,7 @@
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
+  * [Shop](Shop)
 </details>
 
 [Service Locator](Service-Locator)
