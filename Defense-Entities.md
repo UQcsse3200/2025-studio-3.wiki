@@ -1,0 +1,4 @@
+- Enemy detection and attacks
+- Defense death handling
+- Defense entity intialisation
+- Defense entities and designs
