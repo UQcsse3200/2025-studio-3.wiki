@@ -11,7 +11,7 @@ The skill tree stores all possible skills and tracks skills that players have un
 The hierarchal skill setup is displayed visually as a root system with each node repressing a `Skill`. Once unlocked the button turns from a grey icon button to a red icon to signify the change in status.
 
 
-<img width="1600" height="800" alt="Screenshot 2025-09-02 at 2 39 08 am" src="https://github.com/user-attachments/assets/67893420-1ff5-402e-b1c6-42d210281124" />
+<img width="1600" height="650" alt="Screenshot 2025-09-02 at 2 39 08 am" src="https://github.com/user-attachments/assets/67893420-1ff5-402e-b1c6-42d210281124" />
 
 ## Implementation
 ### Skill Methods
