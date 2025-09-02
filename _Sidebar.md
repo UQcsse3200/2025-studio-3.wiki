@@ -21,6 +21,7 @@
   * [Profile](Profile)
   * [Wallet](Wallet)
   * [Shop](Shop)
+  * [Skill Tree](Skill-Tree)
 </details>
 
 [Service Locator](Service-Locator)
