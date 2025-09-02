@@ -40,3 +40,4 @@ Creating UI: [UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI).
 
 ## UML Diagram...
 
+<img width="880" height="758" alt="Class Diagram0" src="https://github.com/user-attachments/assets/e22d76e3-6ab8-4f50-91b6-2643d7c208f8" />
