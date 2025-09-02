@@ -8,7 +8,7 @@ The Profile is a Class that is instantiated either with a default value set or w
 
 ### Visual Interface
 
-<img width="1253" height="781" alt="image" src="https://github.com/user-attachments/assets/288ea70d-157e-45ea-b723-354bf71a3a79" />
+<img width="630" height="390" alt="image" src="https://github.com/user-attachments/assets/288ea70d-157e-45ea-b723-354bf71a3a79" />
 
 Accessed by pressing the profile icon from the main map screen.
 
