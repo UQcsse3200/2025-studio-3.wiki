@@ -29,7 +29,7 @@ Persistence.profile().wallet().getCoins()
 
 ### UML Diagram
 
-<img width="1737" height="1400" alt="Profile" src="https://github.com/user-attachments/assets/45f26bb6-3a45-427d-a3f9-82a631475a8c" />
+<img width="890" height="700" alt="Profile" src="https://github.com/user-attachments/assets/45f26bb6-3a45-427d-a3f9-82a631475a8c" />
 
 ### Testing Plan
 
