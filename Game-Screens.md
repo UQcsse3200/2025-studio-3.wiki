@@ -6,7 +6,7 @@ Only one screen is shown at a time and `GDXGame.java` contains functionality for
 Within the base game, there are 3 screens: Main Menu Screen, Main Game Screen, and Settings Screen. The Main Menu Screen is the starting screen.
 
 <p align="center">
-
+<img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Main_Screen.png" width="1000">
 <img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Settings_Screen.png" width="1000">
 </p>
 
