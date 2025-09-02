@@ -1,6 +1,7 @@
 # Skill Tree
 
-The skill tree stores all possible skills and tracks skills that players have unlocked. The required currency to unlock skills is "Skill Points" which is displayed on the left side of the Skill Tree display.
+The skill tree stores all possible skills and tracks skills that players have unlocked. The required currency to unlock skills is "Skill Points". The number of available skill points is displayed on the left side of the Skill Tree display. Skills can upgrade the base stat of a defence entity through increasing firing speed, damage, health, armour and crit chance.
+
 ## Key Components
 `Skill`: An upgrade to a base state of an entity.
 
@@ -10,10 +11,11 @@ The skill tree stores all possible skills and tracks skills that players have un
 ## Design
 The hierarchal skill setup is displayed visually as a root system with each node repressing a `Skill`. Once unlocked the button turns from a grey icon button to a red icon to signify the change in status.
 
-
 <img width="1600" height="650" alt="Screenshot 2025-09-02 at 2 39 08 am" src="https://github.com/user-attachments/assets/67893420-1ff5-402e-b1c6-42d210281124" />
 
 ## Implementation
+
+Predefined skills are stored as a list within the SkillSet class and are initially defined a 'locked'. Skills have a cost associated with them depending on the level of upgrade and can be unlocked by players with skill points. Total skill points are displayed on the top left corner of the skill tree screen and are earned through unlocking achievements. Unlocked skills are stored in an array of type `Skill` and are added to the list by pressing the corresponding skill button on the tree. Skill types
 ### Skill Methods
 
 
