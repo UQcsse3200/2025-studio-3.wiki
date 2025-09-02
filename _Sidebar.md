@@ -1,4 +1,4 @@
-[text](url)# Table of Contents
+# Table of Contents
 [Home](./)
 
 ## Game Features
