@@ -24,5 +24,15 @@ Junit tests were implemented in the test classes `SkillTest` and `SkillSetTest` 
 - `testUnlockedSkills()` - Ensures that unlocked skills are instance-specific
 
 ### `SkillTreeScreen` 
+The process for testing the functionality of the display of the skill tree was visual and followed the below steps:
+- Checked if background image loaded correctly 
+- Checked if "Exit" button loaded from existing components was functional
+- Checked to see if image buttons were positioned in alignment with existing nodes of the root system
+- Checked to see if buttons turned to images of unlocked skills when clicked
+- Checked if insufficient funds would stop the skill from unlocking 
+- Added Skill Point counter and checked to see if unlocking skills would decrease counter accordingly
+
+Final check in video below.
+
 https://github.com/user-attachments/assets/da967290-71bd-4076-97b4-ca7437814856
 
