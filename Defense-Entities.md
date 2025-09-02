@@ -28,7 +28,7 @@ private static Entity createBaseNPC(List<Entity> targets)
         .addComponent(new HitboxComponent().setLayer(PhysicsLayer.NPC))
         .addComponent(detectionTasks);
 
-    PhysicsUtils.setScaledCollider(npc, 0.9f, 0.4f);
+    PhysicsUtils.setScaledCollider(defender, 0.9f, 0.4f);
     return defender;
 ```
 
