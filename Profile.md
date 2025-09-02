@@ -33,5 +33,12 @@ Persistence.profile().wallet().getCoins()
 
 ### Testing Plan
 
+#### ProfileTest.java
 
+These tests verify the `Profile` class's ability to correctly initialize, store, and update player profile information, including wallet balances, inventory, skills, achievements, and statistics. They ensure both default and parameterized constructors work as intended, and that setter methods update state properly.
 
+**Test breakdown:**
+
+* `testProfileDefaultConstructor()`: Verifies that a profile created with the default constructor initializes with non-null values for all components, sets a default player name, and starts the wallet with 100 coins and 10 skill points.
+* `testProfileParameterizedConstructor()`: Tests that a profile created with explicit parameters (name, wallet, inventory, skillset, achievements, statistics) correctly stores those values and reflects the expected wallet state.
+* `testProfileSetName()`: Ensures that calling `setName()` updates the profile’s name field correctly and can be retrieved using `getName()`.
