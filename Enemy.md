@@ -68,3 +68,4 @@ In addition to the despawn event, the setHealth() method also triggers a dropCur
 When the robot reaches the left side, a message will appear on the terminal to alert the player that the game has ended. This will be handled in the LevelGameArea.java where a checkGameOver condition will be implemented to keep track of the enemy's position and if they have reached the end. This check condtion happens after each frame.
 
 ## UML Diagram
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/387f6e61-baae-49c9-b9c2-4a2201286260" />
