@@ -17,7 +17,7 @@ The `Inventory` class is a simple container that manages a list of `Item` object
 #### Methods
 | Method | Return Type | Description |
 | :--- | :--- | :--- |
-| `Inventory()` | - | Constructor. Initializes an empty list of items. |
+| `Inventory()` | - | Constructor. Initialises an empty list of items. |
 | `addItem(Item item)` | `void` | Adds the specified `Item` to the inventory. |
 | `removeItem(Item item)` | `void` | Removes the specified `Item` from the inventory. |
 | `get()` | `List<Item>` | **Getter.** Returns the entire list of items in the inventory. |
