@@ -63,3 +63,5 @@ The current Statistics Screen design is based off the base Settings Screen:
 See [Statistics System Test Plan](Statistics-System-Test-Plan)
 
 # UML Diagrams
+
+<img width="569" height="800" alt="CleanShot 2025-09-02 at 21 56 18" src="https://github.com/user-attachments/assets/a970d143-53af-4509-84bc-73c25fb32bcc" />
