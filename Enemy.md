@@ -38,6 +38,69 @@ public static Entity createRobot(Entity target) {
       return robot;
   }
 ```
+To spawn a robot, use the ```public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY)``` function located in ```GameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
+Here is the function:
+```java
+public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY) {
+        // grid params copied from LevelGameArea (Level One)
+        final float xOffset = 2.9f;
+        final float yOffset = 1.45f;
+        final int rows = 5;        // levelOneRows
+        final int cols = 10;       // levelOneCols
+        final float gridHeight = 7f;
+        final float cellScale = gridHeight / rows; // same as LevelGameArea
+
+        // Bounds check on overlay coordinates
+        if (cell.x < 0 || cell.y < 0 || cell.x >= cols || cell.y >= rows) {
+            throw new IllegalArgumentException("Overlay cell out of bounds: " + cell + " within (" + rows + "x" + cols + ")");
+        }
+
+        BaseEntityConfig cfg = new BaseEntityConfig();
+        cfg.health = 10;
+        cfg.baseAttack = 2;
+
+        Entity robot = RobotFactory.createRobot(cfg);
+
+        // Register first so getCenterPosition() is valid
+        spawnEntity(robot);
+
+        float tileX = xOffset + cellScale * cell.x;
+        float tileY = yOffset + cellScale * cell.y;
+
+        float worldX = tileX;
+        float worldY = tileY;
+
+        if (centerX) {
+            worldX += (cellScale / 2f) - robot.getCenterPosition().x;
+        }
+        if (centerY) {
+            worldY += (cellScale / 2f) - robot.getCenterPosition().y;
+        }
+
+        robot.setPosition(worldX, worldY);
+        return robot;
+    }
+
+    public Entity spawnRobotAtFloat(float x, float y) {
+        BaseEntityConfig cfg = new BaseEntityConfig();
+        cfg.health = 10;
+        cfg.baseAttack = 2;
+
+        Entity robot = RobotFactory.createRobot(cfg);
+        spawnEntity(robot);
+        robot.setPosition(x, y);
+        return robot;
+    }
+}
+```
+An example use in ```LevelGameArea.java``` is:
+
+```java
+spawnRobotAtTile(new GridPoint2(9,4), true, true);
+```
+
+when "creating"/loading the area
+
 
 ## Changing Robot Stats
 To create a **variant robot** with different stats like health and attack. Edit the `NPCConfigs.java` file and create a new config for said robot. Then create a new robot factory and change `BaseEntityConfig config = configs.robot` as accordingly.
