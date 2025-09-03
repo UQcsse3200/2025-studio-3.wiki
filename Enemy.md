@@ -128,7 +128,29 @@ When a robot's health reaches zero, the setHealth() method within the CombatStat
 In addition to the despawn event, the setHealth() method also triggers a dropCurrency event when the robot dies. This event is handled by the DropCurrencyComponent, causing the robot to drop a coin at its location. This coin can then be collected by the player.
 
 ## Fail State
-When the robot reaches the left side, a message will appear on the terminal to alert the player that the game has ended. This will be handled in the LevelGameArea.java where a checkGameOver condition will be implemented to keep track of the enemy's position and if they have reached the end. This check condtion happens after each frame.
+When the robot reaches the left side, a message will appear on the terminal to alert the player that the game has ended. This is handled in the LevelGameArea.java where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end. This check condition happens after each frame via the render() method in MainGameArea.java. 
+An example: 
+public void checkGameOver() {
+
+        float cellWidth = gridWidth / levelOneCols;  // match the spawnGrid scale
+        float cellHeight = gridHeight / levelOneRows;
+        // calculate grid position from the world position
+        for (Entity robot : robots) {
+            Vector2 worldPos = robot.getPosition();
+            int gridX = (int) ((worldPos.x - xOffset) / cellWidth);
+            int gridY = (int) ((worldPos.y - yOffset) / cellHeight);
+            logger.info("Robot grid location: {}", gridX);
+
+            //check iff robot has reached the left boundary column (i.e the end)
+            if (gridX <= 0) {
+                logger.info("Game Over! Robot reached the end at position: {},{}", gridX, gridY);
+                System.out.println("Game Over! Robot reached the end at position");
+                return;
+            }
+        }
+
+    }
+
 
 ## UML Diagram
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/387f6e61-baae-49c9-b9c2-4a2201286260" />
