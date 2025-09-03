@@ -47,8 +47,8 @@ The Wave system controls the start, duration, end, and content of enemy waves in
 
 The methods within the wave system are mostly self-contained and follow a clear lifecycle. The typical flow for starting a new wave is:
 
-1.  The game's state manager determines a new wave should begin (e.g., the previous wave is complete).
-2.  `WaveManager.initialiseNewWave()` is called to set up the next wave.
+1.  The game's state manager determines a new wave should begin (currently, this happens automatically).
+2.  `WaveManager.initialiseNewWave()` is called to set up the next wave (currently, called by WaveManager itself).
     -   This method internally communicates with `WaveFactory` to get the new wave's configuration (enemy types, weight, etc.).
 3.  On each game tick, the main game loop calls `WaveManager.update()`.
     -   The `update()` method checks if it's time to spawn a new enemy.
