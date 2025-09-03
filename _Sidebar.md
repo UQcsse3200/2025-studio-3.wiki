@@ -16,12 +16,13 @@
 <details>
   <summary>Progression</summary>
 
-  * [Achievements](Achievements-System)
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
   * [Shop](Shop)
   * [Skill Tree](Skill-Tree)
+  * [Achievements System](Achievements-System)
+
 </details>
 
 [Service Locator](Service-Locator)
