@@ -14,5 +14,5 @@
 * Robot enemy only moves in the left direction at a constant speed
 * Robot continues going left until:
 * it reaches the end 
-is stopped by a defence/object
+> is stopped by a defence/object
 
