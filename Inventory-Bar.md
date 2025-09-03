@@ -1,18 +1,15 @@
 # Introduction
 This will include improving map artwork, incorporating a visual element around the player plant inventory and other improvements/additions to the game area.
-(https://libgdx.badlogicgames.com/ci/nightlies/docs/api/com/badlogic/gdx/Screen.html) interface. Screen are responsible for initiating important game services, loading screen resources, drawing the background and UI, rendering the entities, handling input, etc. 
-
-
-
+<img width="498" height="334" alt="Inventory_Bar" src="https://github.com/user-attachments/assets/1fe1fa7b-3c02-49eb-b7c9-fe21949ab337" />
 
 
 <p align="center">
-<img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Main_Screen.png" width="1000">
-<img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Settings_Screen.png" width="1000">
+<img width="498" height="334" alt="Inventory_Bar" src="https://github.com/user-attachments/assets/1fe1fa7b-3c02-49eb-b7c9-fe21949ab337" />
 </p>
 
 Screens can also be split into different Game Areas which can be used to create different levels and areas. Read more [here](./Game-Areas)!
-<img src="https://github.com/user-attachments/assets/88996ba6-bfd8-4442-bcce-8376baa16477")
+
+
 
 
 # Usage
