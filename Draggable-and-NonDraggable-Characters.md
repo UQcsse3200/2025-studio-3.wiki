@@ -130,8 +130,6 @@ core/src/test/com/csse3200/game/ui/terminal/DraggableCharacterTest and core/src/
 - Verifying characters can be created
 
 ### Visual Functionality Testing
-- Verifying that a NonDraggableCharacter is spawned when a DraggableCharacter is released.
-- Ensuring the R key removes characters only when the cursor is inside the image bounds.
 - Verifying that an image follows a cursor when being dragged.
 - Verifying that a character is only dragged when a cursor is placed on it.
 - Verifying that a unit only spawns inside the grid when the cursor is released.
