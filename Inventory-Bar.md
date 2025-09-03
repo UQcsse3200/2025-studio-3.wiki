@@ -37,3 +37,5 @@ public class InventoryDisplay extends UIComponent {
             Image slotImage = new Image(new TextureRegionDrawable(texture));
 
 ```
+# Future Changes
+Implement more features onto the inventory bar including resizing, especially growing.
