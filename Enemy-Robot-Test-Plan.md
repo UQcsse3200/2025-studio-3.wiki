@@ -6,6 +6,13 @@
 
 # Test Cases
 ### 1. Robot Moves to the Left Test
-**Purpose:**
+**Purpose:** To verify that the robot entity traverses to the end of the map (from right - left).
 **Setup:**
+* Call ```spawnRobotAtTile(new GridPoint2(9,4), true, true); ```
+* Enable ```Wandertask``` for the robot entity to move to the left
 **Expected Outcome:**
+* Robot enemy only moves in the left direction at a constant speed
+* Robot continues going left until:
+* it reaches the end 
+is stopped by a defence/object
+
