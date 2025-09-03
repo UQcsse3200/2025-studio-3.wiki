@@ -1,6 +1,16 @@
 # Introduction
 Tiles are the entities that make up the individual squares in the placeable grid. Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile (currently not used).
 
+# Assets
+Green tile variant:
+
+<img width="250" height="250" alt="green_tile" src="https://github.com/user-attachments/assets/98c0a323-f9f6-4ba4-ac68-7f5d7bc16cd8" />
+
+Olive tile variant:
+
+<img width="250" height="250" alt="olive_tile" src="https://github.com/user-attachments/assets/dd7b7989-a805-459d-8f6a-56e39f822f8a" />
+
+
 # Usage
 
 ## Components
