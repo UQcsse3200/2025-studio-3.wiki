@@ -1,5 +1,3 @@
-# Wave System Documentation
-
 The Wave system controls the start, duration, end, and content of enemy waves in the game. `WaveManager` interfaces with `WaveFactory` and `EntitySpawn` to create different configurations of enemies throughout the rounds.
 
 ## Core Classes
@@ -59,4 +57,4 @@ The methods within the wave system are mostly self-contained and follow a clear 
 
 ## System Diagram
 
-![Wave System Class Diagram]("https://github.com/user-attachments/assets/edb44fec-a171-40ff-8083-662402159813")
+![Wave System Class Diagram](https://github.com/user-attachments/assets/edb44fec-a171-40ff-8083-662402159813)
