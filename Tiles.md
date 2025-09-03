@@ -1,5 +1,5 @@
 # Introduction
-Tiles are the entities that make up the individual squares in the placeable grid. Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile (currently not used).
+Tiles are the entities that make up the individual squares in the placeable [grid](Grid). Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile (currently not used).
 
 # Assets
 Green tile variant:
