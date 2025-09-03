@@ -21,3 +21,6 @@ To test `HitMarkerComponent` functionality, unit testing was implemented under `
 
 
 Visual testing was also conducted to determine whether the hit flash effect was easy on the eyes while also providing clear damage feedback.
+1. As the player character, run into a robot entity
+2. Observe that the flash effect on the robot.
+3. Run into the robot again and observe effect happens again.
