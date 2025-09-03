@@ -14,7 +14,9 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
   * [Wallet](Wallet)
+  * [Shop](Shop)
   * [Skill Tree](Skill_Tree)
+  * [Achievements System](Achievements-System)
 * [Currency](Currency)
    
 * [Service Locator](Service-Locator)
