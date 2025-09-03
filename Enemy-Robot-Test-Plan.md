@@ -11,7 +11,8 @@
 * Call ```spawnRobotAtTile(new GridPoint2(9,4), true, true); ```
 * Enable ```Wandertask``` for the robot entity to move to the left
 
-**Expected Outcome:** * Robot enemy only moves in the left direction at a constant speed
+**Expected Outcome:** 
+* Robot enemy only moves in the left direction at a constant speed
 * Robot continues going left until:
 * it reaches the end 
 * is stopped by a defence/object
