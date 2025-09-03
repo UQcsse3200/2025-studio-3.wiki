@@ -144,7 +144,7 @@ public void checkGameOver() {
             int gridY = (int) ((worldPos.y - yOffset) / cellHeight);
             logger.info("Robot grid location: {}", gridX);
 
-            //check iff robot has reached the left boundary column (i.e the end)
+            //check if robot has reached the left boundary column (i.e the end)
             if (gridX <= 0) {
                 logger.info("Game Over! Robot reached the end at position: {},{}", gridX, gridY);
                 System.out.println("Game Over! Robot reached the end at position");
