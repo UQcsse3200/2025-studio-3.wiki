@@ -59,4 +59,4 @@ The methods within the wave system are mostly self-contained and follow a clear 
 
 ## System Diagram
 
-![Wave System Class Diagram](https://github.com/user-attachments/assets/5c4601cc-8bcc-4f60-a489-77c229be0ccc)
+![Wave System Class Diagram]("https://github.com/user-attachments/assets/edb44fec-a171-40ff-8083-662402159813")
