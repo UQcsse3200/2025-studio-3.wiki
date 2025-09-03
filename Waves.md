@@ -1,5 +1,12 @@
 The Wave system controls the start, duration, end, and content of enemy waves in the game. `WaveManager` interfaces with `WaveFactory` and `EntitySpawn` to create different configurations of enemies throughout the rounds.
 
+## Wave Logic
+
+Currently, wave logic consists of the following:
+- At the start of a level, a random order of lanes 1-5 are chosen. Lanes "activate" in this order, starting at 2 and increasing by 1 in every round. This is to create some randomness but not give the player unfortunate RNG where they need to defend a total of 5 lanes by round 2. 
+- When it comes to spawning enemies in lanes, all active lanes are shuffled and placed into a random list to ensure that all lanes have similar amounts of activity. This approach has the downside of a monotonous, alternating round 1 but otherwise creates good pseudo-randomness with higher lane counts. 
+- When the enemy array is exhausted, this ends the wave. For now, a wave end immediately starts a new wave but another function which detects that all enemies have been wiped out could be responsible for starting the next wave instead.
+
 ## Core Classes
 
 ### `WaveManager`
