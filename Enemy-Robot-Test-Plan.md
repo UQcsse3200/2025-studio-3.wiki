@@ -5,7 +5,7 @@
 
 
 # Test Cases
-# 1. Robots Move Left Test
-## Purpose:
-Setup:## 
-## Expected Outcome:
+### 1. Robot Moves to the Left Test
+**Purpose:**
+**Setup:**
+**Expected Outcome:**
