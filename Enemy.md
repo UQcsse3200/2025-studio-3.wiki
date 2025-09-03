@@ -119,8 +119,8 @@ public class BaseEntityConfig {
 
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
-- `WanderTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
-- `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it.
+- `MoveLeftTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
+- `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it. DISCLAIMER: This is not implemented yet! This should be what happens in the future but not right now.
 
 ## Death & Currency
 When a robot's health reaches zero, the setHealth() method within the CombatStatsComponent triggers a despawnRobot event. This event is handled by the game area the robot is in, which then removes the robot's entity from the game world. This ensures that robots are properly cleaned up upon death. 
