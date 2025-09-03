@@ -55,6 +55,6 @@ The methods within the wave system are mostly self-contained and follow a clear 
     -   If so, it uses `EntitySpawn` to create and place the enemy entities into the game world.
 4.  The wave continues until all enemies from its configuration have been spawned and subsequently defeated.
 
-## System Diagram
+## UML Diagram
 
-![Wave System Class Diagram](https://github.com/user-attachments/assets/edb44fec-a171-40ff-8083-662402159813)
+![Wave System UML Diagram](https://github.com/user-attachments/assets/edb44fec-a171-40ff-8083-662402159813)
