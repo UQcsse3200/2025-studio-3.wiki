@@ -9,9 +9,11 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 # Defense Entity Designs
 
 # Entity Creation
+`DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. Using this class, any game area class extending from `GameArea` (abstract) can use `DefenceFactory` to generate a new defender entity and register it for usage with the `EntityService`.
 ## Usage
 
 ## Changing Stats
+There is now a new component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`, which basically just adds functionality for the extra stats we have come up with for our defences (type, range, state, attackSpeed, critical chance). 
 
 # Enemy Detection
 ## Usage
