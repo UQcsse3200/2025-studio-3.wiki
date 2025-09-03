@@ -17,7 +17,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Wallet](Wallet)
   * [Shop](Shop)
     * [Items](Items)
-  * [Skill Tree](Skill Tree)
+  * [Skill Tree](Skill-Tree)
   * [Achievements System](Achievements-System)
 * [Currency](Currency)
 * [Attacking System](Attacking-System)
