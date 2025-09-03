@@ -16,12 +16,12 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 # Enemy Detection
 ## Usage
 To allow a defense entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
-The `DefenceFactory` Class has a method `createBaseDefender(Entity enemy)` that creates a basic defense entity. This base entity must have the tasks added. **UPDATE W ACC CREATEBASE**
+The `DefenceFactory` Class has a method `createBaseDefender(Entity enemy)` that creates a basic defense entity. This base entity must have the tasks added.
 ```java
-private static Entity createBaseNPC(List<Entity> targets)
+private static Entity createBaseNPC(List<Entity> targets, BaseDefenceConfig config)
     AITaskComponent detectionTasks = new AITaskComponent()
-        .addNewTask(new IdleTask(targets, **attackRange**));
-        .addNewTask(new AttackTask(targets, **attackRange**));
+        .addNewTask(new IdleTask(targets, config.range));
+        .addNewTask(new AttackTask(targets, config.range));
 
     Entity defender = new Entity()
         .addComponent(new PhysicsComponent())
