@@ -18,3 +18,6 @@ To test `HitMarkerComponent` functionality, unit testing was implemented under `
 
 - test: FlashColourReset()
   - purpose: Ensures that the flash is working correctly, where sprite is normal, then event is triggered, then sprite has flash effect, then after a few milliseconds the sprite is normal again.
+
+
+Visual testing was also conducted to determine whether the hit flash effect was easy on the eyes while also providing clear damage feedback.
