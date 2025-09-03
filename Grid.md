@@ -13,8 +13,8 @@ GridFactory is used for creating the tile entities with its associated component
 ```
 tile = GridFactory(imageStatus, scale, tileX, tileY);
 ```
-Where tileX and tileY are float values that represent the tile's location relative to the bottom left corner of the screen. Once the tile is created, it is added to the grid and spawned as an entity by the method spawnEntity().\n
-**Tiles are spawned from the bottom left corner and position (row = 0, col = 0) refers to the bottom left tile of the grid**
+Where tileX and tileY are float values that represent the tile's location relative to the bottom left corner of the screen. Once the tile is created, it is added to the grid and spawned as an entity by the method spawnEntity().
+`_**Tiles are spawned from the bottom left corner and position (row = 0, col = 0) refers to the bottom left tile of the grid**_`
 
 ## Getters and Setters
 The LevelGameClass has access to methods, addTile(), setTile() and getTile(). addTile() and setTile() are methods both used for changing the tile entity stored at a given index to a new supplied tile entity. However, addTile simply takes a single integer index value, whereas setTile takes integer values row and col. Similar to setTile, getTile also takes row and col values as parameters for specifying the tile of interest.
