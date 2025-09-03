@@ -30,3 +30,7 @@ Testing was done for the dynamic sizing of the grid by specifying placeholder/te
 
 7 x 14 grid (Temporary grid dimensions used for testing purpose)
 <img width="480" height="270" alt="7 x 14 grid" src="https://github.com/user-attachments/assets/a33f48bd-789a-4a5c-b490-0d0ba57c2530" />
+
+# Grid System UML Diagram
+UML diagram with classes involved in the grid and tile system. Attributes and operations relevant to the grid and tile system were included. As tiles are not a seperate class, rather entity classes with their own respective components, note that Entity generally refers to tile entities.
+<img width="400" height="230" alt="Grid System UML" src="https://github.com/user-attachments/assets/166ca122-65d4-4a8b-bcb3-4cd45879e3b8" />
