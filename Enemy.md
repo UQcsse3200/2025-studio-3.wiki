@@ -122,10 +122,12 @@ The robot's actions are governed by a priority-based task system. It will always
 - `MoveLeftTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
 - `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it. DISCLAIMER: This is not implemented yet! This should be what happens in the future but not right now.
 
-## Death & Currency
+## Death, Currency & Hit Flash
 When a robot's health reaches zero, the setHealth() method within the CombatStatsComponent triggers a despawnRobot event. This event is handled by the game area the robot is in, which then removes the robot's entity from the game world. This ensures that robots are properly cleaned up upon death. 
 
 In addition to the despawn event, the setHealth() method also triggers a dropCurrency event when the robot dies. This event is handled by the DropCurrencyComponent, causing the robot to drop a coin at its location. This coin can then be collected by the player.
+
+To provide feedback when a robot takes damage, the `hitmarker` event is triggered in the TouchAttackComponent when a collision occurs. This event is handled by the HitMarkerComponent, which briefly alters the robot's opacity.
 
 ## Fail State
 When the robot reaches the left side of the map, a message will appear on the terminal to alert the player that the game has ended. This is handled in the ```LevelGameArea.java``` where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end. This check condition happens after each frame via the render() method in ```MainGameArea.java.``` 
