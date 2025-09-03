@@ -1,5 +1,3 @@
-# INCOMPLETE
-
 # Introduction
 
 The Menu/Map sprites will show up after the player hits "play" on the main menu on an interactive map. When a player gets close and presses an interaction key, they'll "move" to that menu.
