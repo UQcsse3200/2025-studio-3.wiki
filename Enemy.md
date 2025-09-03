@@ -17,31 +17,30 @@ Trigger a fail state (game over) if an enemy reaches the far left side of the sc
 
 
 ## Usage
-The `createRobot(Entity target)` method creates a NPC with the expected robot behaviours.
+The `createRobotType(String robotType)` method in RobotFactory creates a robot entity of the given type.
 ```java
-public static Entity createRobot(Entity target) {
-      Entity robot = createBaseNPC(target);
-      BaseEntityConfig config = configs.robot;
-
-      AnimationRenderComponent animator =
-              new AnimationRenderComponent(
-                      ServiceLocator.getResourceService().getAsset("images/robot_placeholder.atlas", TextureAtlas.class));
-      animator.addAnimation("angry", 0.1f, Animation.PlayMode.LOOP);
-      animator.addAnimation("chill", 0.2f, Animation.PlayMode.LOOP);
-
-      robot.addComponent(new CombatStatsComponent(config.health, config.baseAttack))
-              .addComponent(animator)
-              .addComponent(new HitMarkerComponent())
-              .addComponent(new RobotAnimationController());
-
-      robot.getComponent(AnimationRenderComponent.class).scaleEntity();
-      return robot;
-  }
+public static Entity createRobotType(String robotType) {
+        if (robotType.equalsIgnoreCase("fast")) {
+            return createFastRobot();
+        } else if (robotType.equalsIgnoreCase("tanky")) {
+            return createTankyRobot();
+        } else {
+            return createStandardRobot();
+        }
+    }
 ```
-To spawn a robot, use the ```public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY)``` function located in ```GameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
-Here is the function:
+To spawn a robot, use the ```public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY, String robotType)``` function located in ```GameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
+Alternatively, you can use the ```public Entity spawnRobotAtFloat(float x, float y, String robotType)``` to spawn a robot at specific coordinates
+If either of these functions are called without a ```robotType```, the type will default to a standard robot.
+Here are these functions:
 ```java
-public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY) {
+// If no robot type given, spawns a standard robot
+    public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY) {
+      return spawnRobotAtTile(cell, centerX, centerY, "standard");
+    }
+
+    // uses LevelGameArea (Level One) grid params
+    public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY, String robotType) {
         // grid params copied from LevelGameArea (Level One)
         final float xOffset = 2.9f;
         final float yOffset = 1.45f;
@@ -55,11 +54,8 @@ public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY
             throw new IllegalArgumentException("Overlay cell out of bounds: " + cell + " within (" + rows + "x" + cols + ")");
         }
 
-        BaseEntityConfig cfg = new BaseEntityConfig();
-        cfg.health = 10;
-        cfg.baseAttack = 2;
 
-        Entity robot = RobotFactory.createRobot(cfg);
+        Entity robot = RobotFactory.createRobotType(robotType);
 
         // Register first so getCenterPosition() is valid
         spawnEntity(robot);
@@ -81,41 +77,32 @@ public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY
         return robot;
     }
 
+    // Spawns a standard robot if no type is specified
     public Entity spawnRobotAtFloat(float x, float y) {
-        BaseEntityConfig cfg = new BaseEntityConfig();
-        cfg.health = 10;
-        cfg.baseAttack = 2;
+      return spawnRobotAtFloat(x, y, "standard");
+    }
 
-        Entity robot = RobotFactory.createRobot(cfg);
+    public Entity spawnRobotAtFloat(float x, float y, String robotType) {
+
+        Entity robot = RobotFactory.createRobotType(robotType);
         spawnEntity(robot);
         robot.setPosition(x, y);
         return robot;
     }
-}
 ```
 An example use in ```LevelGameArea.java``` is:
 
 ```java
 spawnRobotAtTile(new GridPoint2(9,4), true, true);
+spawnRobotAtTile(new GridPoint2(9,2), true, true, "fast");
+spawnRobotAtTile(new GridPoint2(9,0), true, true, "tanky");
 ```
 
-when "creating"/loading the area
+when "creating"/loading the area. This spawns a standard robot, fast robot, and tanky robot on lanes 4, 2, and 0.
 
 
 ## Changing Robot Stats
-To create a **variant robot** with different stats like health and attack. Edit the `NPCConfigs.java` file and create a new config for said robot. Then create a new robot factory and change `BaseEntityConfig config = configs.robot` as accordingly.
-```java
-public class NPCConfigs {
-  public BaseEntityConfig ghost = new BaseEntityConfig();
-  public GhostKingConfig ghostKing = new GhostKingConfig();
-  public BaseEntityConfig robot = new BaseEntityConfig();
-}
-
-public class BaseEntityConfig {
-    public int health = 40;
-    public int baseAttack = 0;
-}
-```
+To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`
 
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
