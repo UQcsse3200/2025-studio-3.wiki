@@ -17,13 +17,13 @@ The current Statistics Screen design is based off the base Settings Screen:
 
 * `Statistics` is initialised in the `Profile` class upon creation of new user.
 * `Statistics` are updated as the player progresses through the game:
-    * `kills` is updated each time a player kills an `Enemy Robot` in-level
-    * `shotsFired` is updated each time each player's `Defence` entity shoots in-level
-    * `levelsPassed` is updated each level a player successfully completes
-    * `numDefencesUnlocked` is updated each time a player receives access to a new `Defence`
-    * `totalCoinsEarned` is updated each time a player earns coins in the game (this updating is not handled in the Wallet directly as 
+    * `kills` is to be updated each time a player kills an `Enemy Robot` in-level
+    * `shotsFired` is to be updated each time each player's `Defence` entity shoots in-level
+    * `levelsPassed` is to be updated each level a player successfully completes
+    * `numDefencesUnlocked` is to be updated each time a player receives access to a new `Defence`
+    * `totalCoinsEarned` is to be updated each time a player earns coins in the game (at the same time the coins are added to the `Wallet`)
 * `Statistics` are utilised by the `Achievements` class to inform various achievements a player can complete (which in turn grant `skillsPoints` to the player to unlock `Skills`).
-* `Statistics` are viewable on the `Statistics Screen` by the player which is accessible via the `Profile Screen`.
+* `Statistics` are viewable on the `StatisticsScreen` by the player which is accessible via the `ProfileScreen`.
 
 # Usage
 
