@@ -4,7 +4,7 @@ Draggable and NonDraggable Characters are UI components that allow characters to
 
 - The Draggable character can be dragged around and will spawn an entity upon release of the left mouse. The character will be spawned based of the cursor location and not the image location. The cursor is constantly tracked and based of its position on the screen will determine what tile it spawns the entity on. There are dimension variables that are used to manually configure the tile locations.
 - The Non-Draggable character is a fixed location image and cannot be dragged. It is a class that was being used by the draggable character so that the drag and drop functionality can be implemented. It is now being kept for possible new functionality.
-- The 'r' key on the keyboard can be pressed to remove a non-draggable character, it can also be used for the draggable characters but will most likely not be used.
+- The 'r' key on the keyboard can be pressed to remove a non-draggable character, it can also be used for the draggable characters. However, the code was implemented so that the drag and drop triggers an entity spawn on the tile location which doesn't involve using the 'r' key.
 
 
 # Creating and Using
