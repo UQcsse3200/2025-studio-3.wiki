@@ -26,6 +26,6 @@ Future changes for the grid class would be to implement additional methods to in
 # Testing
 Testing was done for the dynamic sizing of the grid by specifying placeholder/temporary constants for different grid dimensions. The results can be viewed below:
 5 x 10 grid (Level one grid dimensions)
-<img width="1920" height="1080" alt="5 x 10 grid" src="https://github.com/user-attachments/assets/834c71bd-546e-4d46-a6ba-efb52f5167e2" />
+<img width="1920" height="960" alt="5 x 10 grid" src="https://github.com/user-attachments/assets/834c71bd-546e-4d46-a6ba-efb52f5167e2" />
 7 x 14 grid (Temporary grid dimensions used for testing purpose)
-<img width="1920" height="1080" alt="7 x 14 grid" src="https://github.com/user-attachments/assets/a33f48bd-789a-4a5c-b490-0d0ba57c2530" />
+<img width="1920" height="960" alt="7 x 14 grid" src="https://github.com/user-attachments/assets/a33f48bd-789a-4a5c-b490-0d0ba57c2530" />
