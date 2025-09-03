@@ -25,3 +25,16 @@
 https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
 
 
+
+
+### 2. Robot reaches the end of the playing field/map
+**Purpose:** To verify that the game triggers a game-over state when the robot reaches the end.
+
+**Setup:**
+* Call ```spawnRobotAtTile(new GridPoint2(9,4), true, true); ```
+* Enable ```Wandertask``` for the robot entity to move to the left
+* Confirm ```checkGameOver()``` is called when robot reaches the end
+
+**Expected Outcome:** 
+* If the robot does not reach the end, the the GameOver condition should not be triggered
+* If the robot reaches the end, the player should be alerted an Game Over message via the terminal
