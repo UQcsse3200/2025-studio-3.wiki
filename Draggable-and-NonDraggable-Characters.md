@@ -2,10 +2,9 @@
 
 Draggable and NonDraggable Characters are UI components that allow characters to be placed on the game screen.
 
-- The Draggable character can be dragged around and will spawn an entity upon release of the left mouse. The character will be spawned based of the cursor location and not the image location. The cursor is constantly tracked and based of its position on the screen will determine what tile it spawns the entity on. There are dimension variables that are used to manually configure the tile locations for now.
+- The Draggable character can be dragged around and will spawn an entity upon release of the left mouse. The character will be spawned based of the cursor location and not the image location. The cursor is constantly tracked and based of its position on the screen will determine what tile it spawns the entity on. There are dimension variables that are used to manually configure the tile locations.
 - The Non-Draggable character is a fixed location image and cannot be dragged. It is a class that was being used by the draggable character so that the drag and drop functionality can be implemented. It is now being kept for possible new functionality.
 - The 'r' key on the keyboard can be pressed to remove a non-draggable character, it can also be used for the draggable characters but will most likely not be used.
-These classes were designed so that the removal and placement of units could be made possible by a drag and drop functionality. The offsets are not as functionally important now because entities are being spawned on the tile. However, these were crucial in setting up the drag and drop functionality. The offsets are currently being used to manually configure the inventory bar however.
 
 
 # Creating and Using
