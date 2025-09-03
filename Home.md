@@ -19,7 +19,6 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Achievements System](Achievements-System)
   * [Items](Items)
 * [Currency](Currency)
-* [Attacking System](Attacking System)
 * [Service Locator](Service-Locator)
 * [Loading Resources](Loading-Resources): Batch loading game resources through the Resource Service.
 * [Logging](Logging): 
