@@ -17,6 +17,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Shop](Shop)
   * [Skill Tree](Skill_Tree)
   * [Achievements System](Achievements-System)
+  * [Items](Items)
 * [Currency](Currency)
    
 * [Service Locator](Service-Locator)
