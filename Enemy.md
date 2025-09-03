@@ -1,5 +1,5 @@
 # Introduction
-The `NPCFactory` Class contains methods for creating different types of Non-Player Character (NPC) entities in the game. This documentation will cover the creation and behaviour of robots.
+The `RobotFactory` Class contains methods for creating different types of Robot entities in the game. This documentation will cover the creation and behaviour of robots.
 
 ## Key Features
 *  **Spawning:**
