@@ -28,6 +28,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Input Handling Overview](Input-Handling-Overview)
   * [Using the Input System](Using-the-Input-System)
 * [UI](UI): Rendering UI elements on the game screen.
+  * [Draggable and NonDraggable Characters](Draggable and NonDraggable Characters)
 * [Animations](Animations): Adding animations to entities.
   * [Creating Atlas Files and Animations](Creating-Atlas-Files-and-Animations): Step-by-step guide to creating animations
 * [Audio](Audio-System): Playing audio.
