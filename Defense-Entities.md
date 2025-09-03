@@ -12,7 +12,10 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 `DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. There are (so far) methods for creating a skeleton of a defence entity, and a specific method for creating our first defence entity, the `slingshooter`. These methods will call upon the base defender method, add and tweak necessary components and class attributes, as well as assigning the correct sprite to it. In future updates, there will be a method for creating each defence (NOT defence type, but specifically each unique defence) that we design. 
 
 ## Usage
-Using the aforementioned class, any game area class extending from `GameArea` (abstract) can use its `DefenceFactory` to generate a new defender entity and register it for usage with the `EntityService`. This is the basis for spawning entities. We have simply made our own class following this design pattern for our entities.
+Using the aforementioned class, any game area class extending from `GameArea` (abstract) can use its `DefenceFactory` to generate a new defender entity and register it for usage with the `EntityService`. This is the basis for spawning entities. We have simply made our own class following this design pattern for our entities. A simple usage example could be (in `ForestGameArea.java`)
+```java
+Entity slingShooter = DefenceFactory.createSlingShooter(robots);
+```
 
 ## Changing Stats
 There is now a new component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`, which basically just adds functionality for the extra stats we have come up with for our defences (type, range, state, attackSpeed, critical chance). 
