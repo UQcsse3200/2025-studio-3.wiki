@@ -1,0 +1,1 @@
+The `Attacking System` in game governs how the damage is mapped to the entities and how they interact with the hostile entities.
