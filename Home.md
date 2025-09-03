@@ -41,7 +41,8 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Game Area](Game-Areas)
   * [Level Game Area](Level-Game-Area)
   * [Inventory Bar](Inventory-Bar)
-
+* [Grid]
+  * [Tiles]
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * Persistence
