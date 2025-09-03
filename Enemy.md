@@ -129,27 +129,13 @@ In addition to the despawn event, the setHealth() method also triggers a dropCur
 
 ## Fail State
 When the robot reaches the left side, a message will appear on the terminal to alert the player that the game has ended. This is handled in the LevelGameArea.java where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end. This check condition happens after each frame via the render() method in MainGameArea.java. 
-An example: 
-public void checkGameOver() {
+```
+An example use in ```LevelGameArea.java``` is:
 
-        float cellWidth = gridWidth / levelOneCols;  // match the spawnGrid scale
-        float cellHeight = gridHeight / levelOneRows;
-        // calculate grid position from the world position
-        for (Entity robot : robots) {
-            Vector2 worldPos = robot.getPosition();
-            int gridX = (int) ((worldPos.x - xOffset) / cellWidth);
-            int gridY = (int) ((worldPos.y - yOffset) / cellHeight);
-            logger.info("Robot grid location: {}", gridX);
+```java
 
-            //check iff robot has reached the left boundary column (i.e the end)
-            if (gridX <= 0) {
-                logger.info("Game Over! Robot reached the end at position: {},{}", gridX, gridY);
-                System.out.println("Game Over! Robot reached the end at position");
-                return;
-            }
-        }
 
-    }
+
 
 
 ## UML Diagram
