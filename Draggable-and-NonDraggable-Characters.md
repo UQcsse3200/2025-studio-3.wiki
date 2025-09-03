@@ -77,12 +77,39 @@ A user can also get the values from a character using these functions:
     }
 ```
 
+A user also has the option to create a non-draggable character at a fixed location by doing:
+```Java
+private void testChar_2() {
+        Entity uiEntity = new Entity();
+        NonDraggableCharacter character = new NonDraggableCharacter();
+
+        character.setTexture("images/box_boy_leaf.png");
+        character.setOffsets(200f, 400f);
+        character.setScale(0.08f);
+
+        uiEntity.addComponent(character);
+        spawnEntity(uiEntity);
+    }
+```
 # Future Changes
 
- - Passing of the level map name to the area to allow loading of assets for specific levels without needing to load all at the same time. 
-
- - Functions to convert screen position to grid and reverse
+- Grid-based placement: Characters should snap to the underlying tile grid rather than free placement.
+- Highlighting drop zones: While dragging, valid placement areas could be highlighted for feedback.
+- Improved removal system: Instead of relying solely on the R key, right-click removal could be supported.
+- Better Dragging Control: Have the cursor be in the middle of the image not too the side of the image, this will give the user a better understanding of where the character will be placed.
 
 # Testing
 
-Unit Tests are provided for the GameArea abstract class. Initial testing of LevelGameArea has been conducted visually by running the program.
+core/src/test/com/csse3200/game/ui/terminal/DraggableCharacterTest and core/src/test/com/csse3200/game/ui/terminal/NonDraggableCharacterTest
+
+### Current Tests Cover
+- Setting and retrieving texture paths.
+- Setting and retrieving offsets (X and Y positions).
+- Setting and retrieving scale factors.
+- Verifying characters can be created
+
+### Visual Functionality Testing
+- Verifying that a NonDraggableCharacter is spawned when a DraggableCharacter is released.
+- Ensuring the R key removes characters only when the cursor is inside the image bounds.
+- Verifying that an image follows a cursor when being dragged.
+- Verifying that a character is only dragged when a cursor is placed on it.
