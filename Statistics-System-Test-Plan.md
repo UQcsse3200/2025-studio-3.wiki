@@ -15,4 +15,4 @@
 
 ![Settings Screen Recording - From Main Menu](https://github.com/user-attachments/assets/b7b1befe-bf70-495d-bca3-e425f84fadd7)
 
-    * The same visual testing strategy was implemented following changing `StatisticsScreen` to be accessible via the `ProfileScreen`.
+* The same visual testing strategy was implemented following changing `StatisticsScreen` to be accessible via the `ProfileScreen`.
