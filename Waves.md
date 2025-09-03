@@ -3,7 +3,7 @@ The Wave system controls the start, duration, end, and content of enemy waves in
 ## Core Classes
 
 ### `WaveManager`
-> The `WaveManager` class manages the main wave loop. It is responsible for starting a wave, timing enemy spawns, and ending the wave when the enemy count runs out.
+The `WaveManager` class manages the main wave loop. It is responsible for starting a wave, timing enemy spawns, and ending the wave when the enemy count runs out.
 
 **Key Methods**
 
@@ -17,7 +17,7 @@ The Wave system controls the start, duration, end, and content of enemy waves in
 ---
 
 ### `EntitySpawn`
-> The `EntitySpawn` class is responsible for the creation of enemy entities based on wave data.
+The `EntitySpawn` class is responsible for the creation of enemy entities based on wave data.
 
 **Key Methods**
 
@@ -30,7 +30,7 @@ The Wave system controls the start, duration, end, and content of enemy waves in
 ---
 
 ### `WaveFactory`
-> The `WaveFactory` class acts as a data provider, supplying the specific configuration for each wave from a predefined source.
+The `WaveFactory` class acts as a data provider, supplying the specific configuration for each wave from a predefined source.
 
 **Key Methods**
 
