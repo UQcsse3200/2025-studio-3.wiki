@@ -13,7 +13,7 @@ GridFactory is used for creating the tile entities with its associated component
 ```
 tile = GridFactory(imageStatus, scale, tileX, tileY);
 ```
-Where tileX and tileY are float values that represent the tile's location relative to the bottom left corner of the screen. Once the tile is created, it is added to the grid and spawned as an entity by the method spawnEntity().
+Where tileX and tileY are float values that represent the tile's location relative to the bottom left corner of the screen. Once the tile is created, it is added to the grid and spawned as an entity by the method spawnEntity().\n
 **Tiles are spawned from the bottom left corner and position (row = 0, col = 0) refers to the bottom left tile of the grid**
 
 ## Getters and Setters
