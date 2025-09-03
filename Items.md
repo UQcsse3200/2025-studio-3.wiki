@@ -1,8 +1,89 @@
 # Items System
 
 ## Overview
-Items are entities that can be purchased from the [Shop](Shop), using coins. These entities are single-use and will be *dragged-and-dropped* similar to the placeable defenses. Each item has a different effect and disappears from the game screen after triggering its relevant event on all the affected entities.
+Items are entities that can be purchased from the [Shop](Shop), using coins. These entities are single-use and will be 'dragged-and-dropped' similar to the placeable defenses. Each item has a different effect and disappears from the game screen after triggering its relevant event on all the affected entities.
 
 ## Key Components
-- 'aaa'
+* `Item` - Abstract base super class for all the following item components. Further details in `Implementation` below
+    * `BuffComponent` - doubles the maximum health of a defense unit
+    * `CoffeeComponent` - temporarily increases attack speed of a defense unit
+    * `EmpComponent` - temporarily disables (freezes) all enemies in a large radius
+    * `GrenadeComponent` - damages all enemies in a small radius after a short delay
+    * `NukeComponent` - destroys all entities on screen
+* `ItemFactory`- Creates item entities with the correct components (above)
 
+## Design
+
+## Implementation
+* `ItemFactory` - Consists of a private `createBaseItem()` function that creates an `Entity` object and adds relevant components:
+```java
+private static Entity createBaseItem() {
+    Entity item =
+        new Entity()
+            .addComponent(new PhysicsComponent())
+            .addComponent(new PhysicsMovementComponent())
+            .addComponent(new ColliderComponent())
+            .addComponent(new HitboxComponent().setLayer(PhysicsLayer.ALL));
+    PhysicsUtils.setScaledCollider(item, 0.9f, 0.4f);
+    return item;
+}
+```
+*Note: it may be discovered (when the items are fully implemented & functional), that they do not require components such as physics since they almost immediately un-render.*
+
+Each item has additional relevant components added to the `Entity` object, for example:
+```java
+public static Entity createNuke() {
+    return createBaseItem()
+        .addComponent(new TextureRenderComponent("images/item_nuke.png"))
+        .addComponent(new NukeComponent());
+}
+```
+* `Item` - Contains uninitialised fields `name` (UI display name), `eventName` (name of event triggered by use), `cost` (coin value) & `desc` (tooltip/shop description), each with a respective 'getter' (these fields are instantialised with relevant values by each item subclass). When any component belonging to the superclass `Item` is created (which happens on instantialisation of an item entity, as shown above), the entity of which it is added to begins listening for the event "dropped" (which is to be called when it is deployed on the game screen):
+```java
+@Override
+public void create() {
+    entity.getEvents().addListener("dropped", this::onDropped);
+}
+```
+When the event "dropped" is triggered, the following method triggers `eventName` to all target entities (explained in `Usage`):
+```java
+protected void onDropped(Entity[] entities) {
+    String event = getEventName();
+
+    for (Entity e : entities) {
+        e.getEvents().trigger(event);
+    }
+    entity.dispose();
+}
+```
+
+## Usage
+* Create items via `ItemFactory`:
+```java
+Entity coffee = ItemFactory.createCoffee();
+Entity buff = ItemFactory.createNuke();
+```
+* Access item properties:
+```java
+CoffeeComponent coffeeComp = coffee.getComponent(CoffeeComponent.class);
+float duration = coffeeComp.getDuration();
+```
+* Use an item:
+```java
+// Use window query / grid logic with relevant item range to determine affected entities.
+Entity[] targets = { enemyOne, enemyEtc };
+grenade.getEvents().trigger("dropped", targets);
+```
+* Implement custom behavior in receiving entities by listening for the item’s event:
+```java
+entity.getEvents().addListener("coffee_start", this::applyAttackSpeedBuff);
+```
+
+## Testing
+will update
+* visual testing (unit testing is not relevant since there are no setters and variables are fixed)
+    * calling "dropped" triggers the correct event on targets
+    * each factory method attaches correct component and texture
+
+## UML Diagrams
+will update
