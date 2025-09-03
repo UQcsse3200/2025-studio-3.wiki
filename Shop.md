@@ -65,3 +65,7 @@ Random random = new Random();
 ItemRegistry.ItemEntry randomEntry = ItemRegistry.ITEMS[random.nextInt(ItemRegistry.ITEMS.length)];
 Item randomItem = randomEntry.item();
 ```
+
+#### Test Plan
+
+The Shop was tested by visual testing given much of the underlying functionality is through other aspects such as Wallet and Shop Items which were separately tested. Visual testing was conducted by checking the Shop display and screen looks as expected, as well as opens on the button press from the profile screen. Further, that the coins display decreases upon clicking on an item to purchase it, and that the coins remain at the correct value even when exiting and re-entering the Shop screen, as well as that the purchased item then appears in the Inventory screen.
