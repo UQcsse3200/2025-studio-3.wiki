@@ -132,6 +132,7 @@ When the robot reaches the left side, a message will appear on the terminal to a
 ```
 
 Here is the function:
+
 ```java
 public void checkGameOver() {
 
