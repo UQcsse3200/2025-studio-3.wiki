@@ -32,5 +32,6 @@ Upon clicking each achievement, more information about the achievement will be p
 See [Achievements System Test Plan](Achievements-System-Test-plan)
 
 # UML Diagram
-to be updated
+<img width="1536" height="1024" alt="ggs" src="https://github.com/user-attachments/assets/93da2a13-dde5-4dd5-93fb-8786788c6ebf" />
+
 
