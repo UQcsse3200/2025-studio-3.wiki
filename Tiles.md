@@ -1,5 +1,5 @@
 # Introduction
-Tiles are the entities that make up the individual squares in the placeable [grid](Grid). Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile (currently not used).
+Tiles are the entities that make up the individual squares in the placeable [grid](Grid). Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile.
 
 # Assets
 Green tile variant:
@@ -16,15 +16,21 @@ Olive tile variant:
 ## Components
 
 ### TileStorageComponent
-Holds the unit placed on the tile
+Handles the unit placed on the tile (add/remove).
+
+### TileStatusComponent
+Similar functionality to TileStorageComponent, but will be removed in sprint two.
 
 ### TileHitboxComponent
 Holds the x and y values for the corners of the tile to check for collosions.
 Checks if given x and y values are within the tiles x and y values.
 
+### TileInputComponent
+Handles mouse clicking events for tiles.
+
 ## Initialising
 
-To create a tile use the createTile() method from GridFactory:
+To create a tile use the createTile() method from GridFactory the following variables are required:
 
 ###  **imageStatus:**
 is an int that is used to choose between the olive and green variants of the tile asset 0 is olive and 1 is green
@@ -56,7 +62,8 @@ How the tile is created in the GridFactory:
 ```
 
 # Future Changes
-Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the coordinate system
+* Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the coordinate system
+* Drag and drop of units onto tiles will be supported, however, just wasn't able to be finished for sprint one (task/grid-mouse-position has prototype)
 
 # Testing
-Testing has been done with unit tests.
+Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test.
