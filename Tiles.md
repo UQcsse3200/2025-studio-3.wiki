@@ -20,16 +20,16 @@ To create a tile use the createTile() method from GridFactory:
  * is an int that is used to choose between the olive and green variants of the tile asset 0 is olive and 1 is green
 
  **scale:**   
-    *  is a float that is used to scale the image, this will be used to scale the image based on based on the screen size of the user.
+*  is a float that is used to scale the image, this will be used to scale the image based on based on the screen size of the user.
 
  **x:**
-    * is a float which is the x value of where the tile has been placed so the tile hitbox component can be updated
+* is a float which is the x value of where the tile has been placed so the tile hitbox component can be updated
 
  **y:**      
-    * is a float which is the y value of where the tile has been placed so the tile hitbox component can be updated
+* is a float which is the y value of where the tile has been placed so the tile hitbox component can be updated
 
  **area:**     
-    * is a [LevelGameArea](Level Game Area) that is being used, if createTile() is called in a LevelGameArea then this can be used for area.
+* is a [LevelGameArea](Level Game Area) that is being used, if createTile() is called in a LevelGameArea then this can be used for area.
 
 ```
 GridFactory.createTile(imageStatus, scale, x, y, area);
