@@ -1,0 +1,1 @@
+The attacking system is designed to provide the entities with the attacking ability.
