@@ -14,3 +14,5 @@
     * While the `StatisticsScreen` was being implemented initially, it was made accessible via a button on the `MainMenuScreen`. Visual testing was used to check the 'Statistics' button on the `MainMenuScreen` changed the screen to the `StatisticsScreen` and that the screen was resizing effectively. Further, visual testing was used to check the `StatisticsDisplay` functionality by checking both the layout being displayed, that the statistics displayed matched the current statistics (by simulating different statistics in the `StatisticsDisplay` table), and that the 'Exit' button changed the screen back to the `MainMenuScreen`. For example, the screen functionality can be seen as follows:
 
 ![Settings Screen Recording - From Main Menu](https://github.com/user-attachments/assets/b7b1befe-bf70-495d-bca3-e425f84fadd7)
+
+    * The same visual testing strategy was implemented following changing `StatisticsScreen` to be accessible via the `ProfileScreen`.
