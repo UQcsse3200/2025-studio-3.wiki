@@ -102,7 +102,7 @@ when "creating"/loading the area. This spawns a standard robot, fast robot, and 
 
 
 ## Changing Robot Stats
-To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`. This is further explained in [Hit-Marker Component](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker)
+To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`. 
 
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
@@ -114,7 +114,8 @@ When a robot's health reaches zero, the setHealth() method within the CombatStat
 
 In addition to the despawn event, the setHealth() method also call addCoins to wallet when the robot dies. This event is handled by the Progression team, causing the robot to add a coin to the wallet. There is yet an animation for this.
 
-To provide feedback when a robot takes damage, the `hitmarker` event is triggered in the TouchAttackComponent when a collision occurs. This event is handled by the HitMarkerComponent, which briefly alters the robot's opacity.
+To provide feedback when a robot takes damage, the `hitmarker` event is triggered in the TouchAttackComponent when a collision occurs. This event is handled by the  [Hit-Marker Component](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker)
+which briefly alters the robot's opacity.
 
 ## Fail State
 When the robot reaches the left side of the map, a message will appear on the terminal to alert the player that the game has ended. This is handled in the ```LevelGameArea.java``` where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end. This check condition happens after each frame via the render() method in ```MainGameArea.java.``` 
