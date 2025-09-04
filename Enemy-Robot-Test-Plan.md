@@ -42,7 +42,7 @@ https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
 
 
 # Spawn Robot Tests
-## spawnAtTile_noCenter_placesAtBottomLeft
+### spawnAtTile_noCenter_placesAtBottomLeft
 **Purpose**: Verify that spawning on a grid cell without centering places the robot at the cell’s bottom-left corner in world coordinates.  
 **Expected Outcome**: The created `Entity` is the dummy from `RobotFactory`, and its position equals:  
 - `x = X_OFFSET + CELL * cell.x`  
@@ -50,7 +50,7 @@ https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
 with float tolerance `EPS`.
 
 
-## spawnAtTile_centered_alignsEntityCenterToCellCenter
+### spawnAtTile_centered_alignsEntityCenterToCellCenter
 **Purpose**: Ensure that when both `centerX` and `centerY` are `true`, the robot’s *center* aligns to the center of the target cell.  
 **Expected Outcome**: The robot’s **center** position equals:  
 - `centerX = X_OFFSET + CELL * cell.x + CELL/2`  
@@ -58,45 +58,45 @@ with float tolerance `EPS`.
 within `EPS`.
 
 
-## spawnAtFloat_setsExactWorldPosition
+### spawnAtFloat_setsExactWorldPosition
 **Purpose**: Confirm that spawning at explicit world coordinates bypasses grid math and sets the position exactly.  
 **Expected Outcome**: The returned `Entity` is the dummy, and `getPosition()` equals the provided `(x, y)` exactly (within `EPS`).
 
 
-## centerX_only_alignsX_center_keepsY_bottomLeft
+### centerX_only_alignsX_center_keepsY_bottomLeft
 **Purpose**: Validate partial centering: center on X only, keep Y at the cell’s bottom-left.  
 **Expected Outcome**:  
 - X center = `X_OFFSET + CELL * cell.x + CELL/2`  
 - Y position = `Y_OFFSET + CELL * cell.y`  
 
 
-## centerY_only_alignsY_center_keepsX_bottomLeft
+### centerY_only_alignsY_center_keepsX_bottomLeft
 **Purpose**: Validate partial centering: center on Y only, keep X at the cell’s bottom-left.  
 **Expected Outcome**:  
 - X position = `X_OFFSET + CELL * cell.x`  
 - Y center = `Y_OFFSET + CELL * cell.y + CELL/2`  
 
 
-## registersExactlyOnce_withSameInstance
+### registersExactlyOnce_withSameInstance
 **Purpose**: Verify that spawned robots are registered exactly once in the `EntityService`.  
 **Expected Outcome**: `EntityService.register()` is called once with the same dummy `Entity`.
 
 
-## corners_mapCorrectly
+### corners_mapCorrectly
 **Purpose**: Confirm that extreme grid corners map correctly to world coordinates.  
 **Expected Outcome**:  
 - Cell `(0,0)` spawns at `(X_OFFSET, Y_OFFSET)`  
 - Cell `(COLS-1, ROWS-1)` spawns at `(X_OFFSET + CELL*(COLS-1), Y_OFFSET + CELL*(ROWS-1))`  
 
 
-## multipleRobots_independentPositions
+### multipleRobots_independentPositions
 **Purpose**: Ensure that multiple robots spawn as distinct entities with independent positions.  
 **Expected Outcome**:  
 - Each `Entity` is unique (`!=`).  
 - Each robot’s center matches its own cell center coordinates.  
 
 
-## terrainNull_doesNotAffectOverlaySpawn
+### terrainNull_doesNotAffectOverlaySpawn
 **Purpose**: Ensure that spawning still works when the `terrain` field is explicitly `null`.  
 **Expected Outcome**: Calling `spawnOnCell` does not throw, and a robot is successfully created.  
 
