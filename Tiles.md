@@ -16,7 +16,7 @@ Olive tile variant:
 ## Components
 
 ### TileStorageComponent
-Handles the unit placed on the tile (add/remove). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
+Handles the unit placed on the tile (add/remove/storage). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
 
 ### TileStatusComponent
 Similar functionality to TileStorageComponent, but will be removed in sprint two.
