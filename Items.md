@@ -95,7 +95,7 @@ Entity.getEvents().trigger("dropped", new Entity[]{player});
 ```
 ![Recording 2025-09-04 124527](https://github.com/user-attachments/assets/5ebb57a4-e780-424e-b64f-df155e460fe4)
 
-*Note: couldn't get the recording to work, but the items were rendered and de-rendered correctly.
+*Note: couldn't get the recording to work, but the items were rendered and de-rendered correctly.*
 
 ## UML Diagrams
 ```mermaid
