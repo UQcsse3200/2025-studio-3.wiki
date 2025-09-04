@@ -16,32 +16,32 @@ Olive tile variant:
 ## Components
 
 ### TileStorageComponent
-Handles the unit placed on the tile (add/remove/storage). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
+Handles the unit placed on the tile (add/remove/storage). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code that further explains how to use the component.
 
 ### TileStatusComponent
 Similar functionality to TileStorageComponent, but will be removed in sprint two.
 
 ### TileHitboxComponent
-Holds the x and y values for the corners of the tile to check for collosions and checks if given x and y values are within the tiles x and y values. A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
+Holds the x and y values for the corners of the tile to check for collosions and checks if given x and y values are within the tiles x and y values. A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code that further explains how to use the component.
 
 ### TileInputComponent
 Handles mouse clicking events for tiles.
 
 ## Initialising
 
-To create a tile use the createTile() method from GridFactory the following variables are required:
+To create a tile using the createTile() method from GridFactory the following variables are required:
 
 ###  **imageStatus:**
-is an int that is used to choose between the olive and green variants of the tile asset 0 is olive and 1 is green
+is an int that is used to choose between the olive and green variants of the tile asset 0 is olive and 1 is green (allows for checkered pattern of tiles).
 
 ###  **scale:**   
 is a float that is used to scale the image, this will be used to scale the image based on based on the screen size of the user.
 
 ###  **x:**
-is a float which is the x value of where the tile has been placed so the tile hitbox component can be updated
+is a float which is the x value of where the tile has been placed so the tile hitbox component can be updated to store the hitbox of the tile.
 
 ###  **y:**      
-is a float which is the y value of where the tile has been placed so the tile hitbox component can be updated
+is a float which is the y value of where the tile has been placed so the tile hitbox component can be updated to store the hitbox of the tile.
 
 ###  **area:**     
 is a [LevelGameArea](Level Game Area) that is being used, if createTile() is called in a LevelGameArea then this can be used for area.
@@ -61,8 +61,8 @@ How the tile is created in the GridFactory:
 ```
 
 # Future Changes
-* Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the coordinate system
-* Drag and drop of units onto tiles will be supported, however, just wasn't able to be finished for sprint one (task/grid-mouse-position has prototype)
+* Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the different coordinate systems of the game
+* Drag and drop of units onto tiles will be supported, however, it just wasn't able to be finished for sprint one (branch task/grid-mouse-position has prototype)
 
 Video of prototype mentioned above:
 
