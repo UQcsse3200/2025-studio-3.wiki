@@ -16,14 +16,13 @@ Olive tile variant:
 ## Components
 
 ### TileStorageComponent
-Handles the unit placed on the tile (add/remove).
+Handles the unit placed on the tile (add/remove). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
 
 ### TileStatusComponent
 Similar functionality to TileStorageComponent, but will be removed in sprint two.
 
 ### TileHitboxComponent
-Holds the x and y values for the corners of the tile to check for collosions.
-Checks if given x and y values are within the tiles x and y values.
+Holds the x and y values for the corners of the tile to check for collosions and checks if given x and y values are within the tiles x and y values. A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code the further explains how to use the component.
 
 ### TileInputComponent
 Handles mouse clicking events for tiles.
