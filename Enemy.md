@@ -102,7 +102,7 @@ when "creating"/loading the area. This spawns a standard robot, fast robot, and 
 
 
 ## Changing Robot Stats
-To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`
+To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`. This is further explained in [Hit-Marker Component](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker)
 
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
