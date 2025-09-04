@@ -134,3 +134,8 @@ core/src/test/com/csse3200/game/ui/terminal/DraggableCharacterTest and core/src/
 - Verifying that a character is only dragged when a cursor is placed on it.
 - Verifying that a unit only spawns inside the grid when the cursor is released.
 - Verifying that releasing outside the grid does nothing.
+
+## Class UML Diagrams
+<img width="880" height="1118" alt="image" src="https://github.com/user-attachments/assets/7c143fab-bfc8-4423-868f-abea7f6bd814" />
+<img width="578" height="1126" alt="image" src="https://github.com/user-attachments/assets/15b502d2-3a17-4b05-a8ed-57f4a1695d8b" />
+
