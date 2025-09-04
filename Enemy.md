@@ -113,6 +113,47 @@ The robot's actions are governed by a priority-based task system. It will always
 When a robot's health reaches zero, the setHealth() method within the CombatStatsComponent triggers a despawnRobot event. This event is handled by the game area the robot is in, which then removes the robot's entity from the game world. This ensures that robots are properly cleaned up upon death. 
 
 In addition to the despawn event, the setHealth() method also call addCoins to wallet when the robot dies. This event is handled by the Progression team, causing the robot to add a coin to the wallet. There is yet an animation for this.
+Here is the function:
+
+```java
+public void setHealth(int health) {
+    if (health >= 0) {
+      this.health = health;
+    } else {
+      this.health = 0;
+    }
+//    logger.info(String.valueOf(this.health));
+
+    if (entity != null) {
+        if (this.health == 0) {
+            // 1) Decide coin amount (don’t rely on entity.getCoins() unless you KNOW it’s set)
+            int extraCoins = 3; // TODO: replace with your real drop logic
+
+            // 2) Progression stats (HudDisplay / coins.png reads this)
+            if (Persistence.profile() != null) {
+                int before = Persistence.profile().wallet().getCoins();
+                Persistence.profile().statistics().increaseKills();
+                Persistence.profile().wallet().addCoins(extraCoins);
+                Persistence.profile().statistics().increaseTotalCoinsEarnedBySpecific(extraCoins);
+                logger.info("[Death] wallet: {} + {} -> {}", before, extraCoins,
+                        Persistence.profile().wallet().getCoins());
+            } else {
+                logger.warn("[Death] Persistence.profile() is null; cannot update progression wallet/stats");
+            }
+
+            // 3) Gameplay currency service (SunlightHudDisplay reads this)
+            if (ServiceLocator.getCurrencyService() != null) {
+                ServiceLocator.getCurrencyService().add(extraCoins);
+                logger.info("[Death] CurrencyService +{}", extraCoins);
+            }
+
+            // 4) Now despawn
+            entity.getEvents().trigger("despawnRobot", entity);
+        }
+      entity.getEvents().trigger("updateHealth", this.health);
+    }
+  }
+```
 
 To provide feedback when a robot takes damage, the `hitmarker` event is triggered in the TouchAttackComponent when a collision occurs. This event is handled by the  [Hit-Marker Component](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker)
 which briefly alters the robot's opacity.
