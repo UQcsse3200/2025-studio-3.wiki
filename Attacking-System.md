@@ -19,6 +19,10 @@ Ensures disposing off projectiles(lasers) once they leave the game window preven
 `damageMappingSystem` is handling interactions between entities that yield damage. Whenever the entity collides the collision start event gets triggered and after applying damage the destroy event is triggered on the projectile.
 
 
+# Test
+
+Testing done by running the tests using `./gradlew test` and test files made for damageMappingSystem and ProjectileBoundComponent. 
+
 
 # UML Diagrams
 
