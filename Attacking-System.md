@@ -9,13 +9,13 @@ The `Attacking System` in game governs how the damage is mapped to the entities 
 
 
 # Implementation
-* createLaser()
+* ##createLaser()
 Responsible for defining initial properties of a laser(speed, size,collider scale) which is then used for the subsequent tasks.
-* spawnLaser()
+* ##spawnLaser()
 The spawnLaser function takes an entity as a parameter and is supposed to be called under the spawning function of the said entity.
-* ProjectileBoundsComponent
+* ##ProjectileBoundsComponent
 Ensures disposing off projectiles(lasers) once they leave the game window preventing unnecessary memory usage. 
-* damageMapping
+* ##damageMapping
 
 
 
