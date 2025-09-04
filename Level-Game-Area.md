@@ -1,6 +1,10 @@
 # Introduction
 
-Level Game Areas extend Game Areas by creating a tile map with exactly one tile.
+Level Game Areas extend Game Areas by creating a tile map with exactly one tile. The Class UML is below
+
+<img width="625" height="615" alt="image" src="https://github.com/user-attachments/assets/6595d90c-2942-45c1-a339-d78457749cf0" />
+
+
 The aim of game areas is to make it easy to create different levels for the Plants vs Zombies type gameplay. Each level requires a single 2304 × 1024 png map file with the game grid being a 5x10 tile area with each tile being 128x128 pixels beginning 256 pixels down and right from the top left corner like in the below (displayed at 1/4 size).
 
 <img width="576" height="256" alt="level-1-map-v1" src="https://github.com/user-attachments/assets/3cd63e3f-c96f-4a3f-8901-2bd1ef7bd840" />
