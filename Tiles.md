@@ -71,3 +71,5 @@ https://github.com/user-attachments/assets/132398f5-18ec-47a0-ac41-7779afefffff
 
 # Testing
 Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test. These tests are available in TileTest.java in source/core/src/test/com/csse3200/game/tile/TileTest.java.
+
+The testing done in TileTest.java is targeted at making sure the components TileHitboxComponent and TileStorageComponent are robust, by testing basic cases and some edge cases. Currently the components pass all tests.
