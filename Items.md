@@ -13,7 +13,8 @@ Items are entities that can be purchased from the [Shop](Shop), using coins. The
 * `ItemFactory`- Creates item entities with the correct components (above)
 
 ## Design
-The following placeholder textures are currently being usec:
+The following placeholder textures are currently being used:
+
 <img width="470" height="76" alt="image" src="https://github.com/user-attachments/assets/59b09843-9181-4111-a261-2bb7350dfc56" />
 
 
