@@ -40,6 +40,8 @@ https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
 ### 3. Damage indicator on the Robot Entities
 [Hit-Mark Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker-Test-Plan)
 
+### 4. Robot despawn on death
+[Robot despawn Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Test-plan-for-robot-despawn-on-death)
 
 # Spawn Robot Tests
 ### spawnAtTile_noCenter_placesAtBottomLeft
