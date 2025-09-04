@@ -41,3 +41,4 @@ private static Entity createBaseNPC(List<Entity> targets, BaseDefenceConfig conf
 
 
 # UML Diagram
+![UML Diagram](https://github.com/user-attachments/assets/d8e653e7-ceee-43ef-b826-269e82826e66)
