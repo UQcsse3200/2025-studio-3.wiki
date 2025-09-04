@@ -46,8 +46,6 @@
 
 [Grid](Grid)
  * [Tiles](Tiles)
- * [Inventory Unit Components](Inventory-Unit-Components)
- * [Tile Components](Tile-Components)
 
 
 [UI](UI)
