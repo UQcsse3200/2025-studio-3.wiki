@@ -65,7 +65,8 @@ How the tile is created in the GridFactory:
 * Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the coordinate system
 * Drag and drop of units onto tiles will be supported, however, just wasn't able to be finished for sprint one (task/grid-mouse-position has prototype)
 
+Video of prototype mentioned above:
 https://github.com/user-attachments/assets/132398f5-18ec-47a0-ac41-7779afefffff
 
 # Testing
-Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test.
+Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test. These tests are available in TileTest.Java in tile package in Tests.
