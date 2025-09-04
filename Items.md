@@ -13,6 +13,9 @@ Items are entities that can be purchased from the [Shop](Shop), using coins. The
 * `ItemFactory`- Creates item entities with the correct components (above)
 
 ## Design
+The following placeholder textures are currently being usec:
+<img width="470" height="76" alt="image" src="https://github.com/user-attachments/assets/59b09843-9181-4111-a261-2bb7350dfc56" />
+
 
 ## Implementation
 * `ItemFactory` - Consists of a private `createBaseItem()` function that creates an `Entity` object and adds relevant components:
@@ -80,7 +83,7 @@ entity.getEvents().addListener("coffee_start", this::applyAttackSpeedBuff);
 ```
 
 ## Testing
-The following Code was added to `ForestGameArea`, with the gif demonstrating the result.
+The following code was added to `ForestGameArea`, with the gif demonstrating the result. This was also tested with the other items, to ensure each item de-rendered after the appropriate time.
 ```java
 Entity entity = ItemFactory.createNuke();
 spawnEntityAt(entity, PLAYER_SPAWN, true, true);
