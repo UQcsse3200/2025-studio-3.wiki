@@ -73,3 +73,9 @@ https://github.com/user-attachments/assets/132398f5-18ec-47a0-ac41-7779afefffff
 Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test. These tests are available in TileTest.java in source/core/src/test/com/csse3200/game/tile/TileTest.java.
 
 The testing done in TileTest.java is targeted at making sure the components TileHitboxComponent and TileStorageComponent are robust, by testing basic cases and some edge cases. Currently the components pass all tests.
+
+# UML Diagram
+
+Below is the UML Diagram of the tile and grid:
+
+<img width="1850" height="942" alt="image" src="https://github.com/user-attachments/assets/3b795288-6913-44ea-8f3c-bffaaffe7b31" />
