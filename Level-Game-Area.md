@@ -5,14 +5,6 @@ The aim of game areas is to make it easy to create different levels for the Plan
 
 <img width="576" height="256" alt="level-1-map-v1" src="https://github.com/user-attachments/assets/3cd63e3f-c96f-4a3f-8901-2bd1ef7bd840" />
 
-
-## Temporary Work-around for screen positioning 
-To get an on screen pixel for a grid square use the following 
-
-1. Work out grid coordinates from bottom left in (x, y) format starting with (0,0) being the bottom left corner.
-1. Position in pixels is ( `(x * 128 )/ (1024 * ServiceLocator.getRenderService().getStage().getHeight()`, `(y * 128) / (1024 * ServiceLocator.getRenderService().getStage().getHeight()`)
-1. For the "playing area grid, start at (2, 1) for the bottom left tile
-
 # Creating and Using
 
 To create new levels for use in the game add the map image to assets and ensure it is loaded. Then add the name of the level map to the TerrainType enum in the Terrain Factory as follows.
@@ -39,15 +31,49 @@ switch (terrainType) {
         return null;
 }
 ```
+# Adding units to inventory
+ - When loading the level, each unit in the players inventory is created by the method `private void placeInventoryUnit(int pos, String image)`. The units should be added with `pos` sequential from 1. This value is used in placement and selection logic, 0 is reserved for when no unit is selected.
+
+# Spawning units on the grid
+ - The `public void spawnUnit(int position)` method currently places a dummy entity when triggered, this code can be amended to place the actual units when that functionality is completed. Pseudocode logic is given below for this:
+```
+1. Determine which unit type is selected using _selected_unit
+2. Create that unit in it's designated factory
+3. Get and set position coords (existing code)
+4. set scale to render as desired (existing code)
+5. call spawnEntity(unit)
+```
 
 # Future Changes
 
  - Passing of the level map name to the area to allow loading of assets for specific levels without needing to load all at the same time. 
-
- - Functions to convert screen position to grid and reverse
+ - Update of spawn logic as described above
+ - Dynamic loading of Inventory units
+ - Drag and Drop functionality
+ - Graphical improvements
 
 # Testing
 
-Unit Tests are provided for the GameArea abstract class. Initial testing of LevelGameArea has been conducted visually by running the program.
+Unit Tests are provided for the GameArea abstract class. 
+
+Initial testing of LevelGameArea has been conducted visually by running the program. Images and Videos of testing are provided below.
+
+1. Confirming location and scale of map, grid and inventory at various resolutions
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/02a5909b-32a6-48b2-bac0-49fb06709a4d" />
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/04eeaca0-be21-44b5-972a-0db16faf704f" />
+
+> Note: it was identified late that changing window size during the level causes scaling issues, this will be rectified in sprint 2.
+
+2. Click handlers for left and right click, on both inventory and grid and logic to control selection and placement.
+
+https://github.com/user-attachments/assets/264edaf6-2d88-4524-a2c2-dc4cd2fe8a63
+
+
+
+
+
+
 
 
