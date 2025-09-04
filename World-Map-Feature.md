@@ -67,6 +67,8 @@ The World Map is an interactive screen where players can move a placeholder char
    * Game switches to WorldMapScreen.
 
 
+
+
 **2. Navigating Map**
 
    * Player placeholder moves with WASD.
@@ -98,5 +100,5 @@ Since UI and rendering can’t be unit tested easily, testing was done through m
 
 * Pressing E logs the expected console message.
 
-🙌 Contribution by: Simar Wadhawan
-📅 Sprint 1 Goal: Achieved functional World Map with movement, locked/unlocked nodes, console messages, and integration with Main Menu.
+Contribution by: Simar Wadhawan
+Sprint 1 Goal: Achieved functional World Map with movement, locked/unlocked nodes, console messages, and integration with Main Menu.
