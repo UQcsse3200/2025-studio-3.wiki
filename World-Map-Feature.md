@@ -60,7 +60,7 @@ The World Map is an interactive screen where players can move a placeholder char
 
 # How It Works
 
-# **1. Main Menu → World Map**
+**1. Main Menu → World Map**
 
    * User clicks “World Map” button in the Main Menu.
 
