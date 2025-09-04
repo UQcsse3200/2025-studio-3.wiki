@@ -89,6 +89,7 @@ player.getEvents().addListener("nuke", () -> {
 });
 Entity.getEvents().trigger("dropped", new Entity[]{player});
 ```
+![sprint 1 visual2](https://github.com/user-attachments/assets/32dd6251-0da8-42a1-9fae-d47dbe7a208e)
 
 ## UML Diagrams
 ```mermaid
