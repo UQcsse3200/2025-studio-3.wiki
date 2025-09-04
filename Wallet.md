@@ -2,7 +2,8 @@ The Wallet class keeps track of a player's coins and skills points. This allows 
 
 # Key Components
 
-* `Wallet` class: functionality for storing and updating coins and skills points as the game progresses and the player purchases `Shop Items` or unlocks `Skills`.
+* `Wallet` class: functionality for storing and updating coins and skills points as the game progresses and the player purchases `Items` or unlocks `Skills`.
+* `HudDisplay` class: functionality for displaying the coins on the `MainGameScreen` (with `Profile` button).
 
 # Implementation
 
@@ -11,7 +12,7 @@ The Wallet class keeps track of a player's coins and skills points. This allows 
     * `coins` is updated when a player collects coins in-level (such as when an `Enemy` is killed), and when coins are spent in the `Shop` to purchase `Shop Items`
     * `skillsPoints` is updated when a player unlocks an `Achievement` (which grants the player skillsPoints), and when skillsPoints are spent to unlock `Skills` in the `SkillTree`
 * `Wallet` fields are utilised by the `Shop` class to facilitate the purchasing of `Shop Items` and by the `Skill Tree` class to facilitate the unlocking of `Skills`.
-* `Wallet` fields are displayed on the `SkillTreeScreen` and `ShopScreen`, as well as `MainGameMap` with the Profile button. Each class calls `Wallet` update methods to update the relevant `Wallet` field as needed, as well as implement calls to refresh the text displayed.
+* `Wallet` fields are displayed on the `SkillTreeScreen` and `ShopScreen`, as well as `MainGameScreen` with the Profile button (via `HudDisplay`). Each class calls `Wallet` update methods to update the relevant `Wallet` field as needed, as well as implement calls to refresh the text displayed.
 
 # Usage
 
