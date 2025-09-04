@@ -20,6 +20,7 @@
   * [Profile](Profile)
   * [Wallet](Wallet)
   * [Shop](Shop)
+    * [Items](Items)
   * [Skill Tree](Skill-Tree)
   * [Achievements System](Achievements-System)
 
