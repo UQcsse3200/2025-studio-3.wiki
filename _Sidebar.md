@@ -46,6 +46,9 @@
 
 [Grid](Grid)
  * [Tiles](Tiles)
+ * [Inventory Unit Components](Inventory-Unit-Components)
+ * [Tile Components](Tile-Components)
+
 
 [UI](UI)
 
@@ -63,6 +66,7 @@
   * [Game Screens](Game-Screens)
   * [Game Area](Game-Areas)
   * [Level Game Area](Level-Game-Area)
+  * [AreaAPI](AreaAPI)
 </details>
 
 
