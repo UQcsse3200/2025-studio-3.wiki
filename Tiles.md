@@ -66,6 +66,7 @@ How the tile is created in the GridFactory:
 * Drag and drop of units onto tiles will be supported, however, just wasn't able to be finished for sprint one (task/grid-mouse-position has prototype)
 
 Video of prototype mentioned above:
+
 https://github.com/user-attachments/assets/132398f5-18ec-47a0-ac41-7779afefffff
 
 # Testing
