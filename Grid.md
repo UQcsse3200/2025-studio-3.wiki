@@ -11,7 +11,7 @@ spawnGrid() takes in three parameters:
 
 GridFactory is used for creating the tile entities with its associated components and the grid factory is called as:
 ```
-tile = GridFactory(imageStatus, scale, tileX, tileY);
+tile = GridFactory.createTile(imageStatus, scale, tileX, tileY);
 ```
 Where tileX and tileY are float values that represent the tile's location relative to the bottom left corner of the screen. Once the tile is created, it is added to the grid and spawned as an entity by the method spawnEntity().
 
