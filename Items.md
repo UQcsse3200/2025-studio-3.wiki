@@ -86,4 +86,57 @@ will update
     * each factory method attaches correct component and texture
 
 ## UML Diagrams
-will update
+```mermaid
+classDiagram
+    class Item {
+        - String name
+        - String eventName
+        - float cost
+        - String desc
+        + create() void
+        + onDropped(Entity[] entities) void
+        + getName() String
+        + getEventName() String
+        + getCost() float
+        + getDesc() String
+    }
+
+    class BuffComponent {
+        - BuffComponent()
+    }
+
+    class CoffeeComponent {
+        - CoffeeComponent()
+    }
+
+    class EmpComponent {
+        - EmpComponent()
+        + onDropped(Entity[] entities) void
+    }
+
+    class GrenadeComponent {
+        + GrenadeComponent()
+        + onDropped(Entity[] entities) void
+    }
+
+    class NukeComponent {
+        - NukeComponent()
+        + onDropped(Entity[] entities) void
+    }
+
+    Item <|-- BuffComponent
+    Item <|-- CoffeeComponent
+    Item <|-- EmpComponent
+    Item <|-- GrenadeComponent
+    Item <|-- NukeComponent
+
+class ItemFactory {
+        - ItemFactory()
+        + createGrenade() Entity
+        + createCoffee() Entity
+        + createBuff() Entity
+        + createEmp() Entity
+        + createNuke() Entity
+        + createBaseItem() Entity
+    }
+```
