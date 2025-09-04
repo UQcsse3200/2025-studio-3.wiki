@@ -78,4 +78,5 @@ The testing done in TileTest.java is targeted at making sure the components Tile
 
 Below is the UML Diagram of the tile and grid:
 
-<img width="1850" height="942" alt="image" src="https://github.com/user-attachments/assets/3b795288-6913-44ea-8f3c-bffaaffe7b31" />
+<img width="925" height="471" alt="485247353-166ca122-65d4-4a8b-bcb3-4cd45879e3b8" src="https://github.com/user-attachments/assets/4da1bacd-857b-4999-b3d4-08caef0dd8c2" />
+
