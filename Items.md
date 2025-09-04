@@ -80,10 +80,15 @@ entity.getEvents().addListener("coffee_start", this::applyAttackSpeedBuff);
 ```
 
 ## Testing
-will update
-* visual testing (unit testing is not relevant since there are no setters and variables are fixed)
-    * calling "dropped" triggers the correct event on targets
-    * each factory method attaches correct component and texture
+The following Code was added to `ForestGameArea`, with the gif demonstrating the result.
+```java
+Entity entity = ItemFactory.createNuke();
+spawnEntityAt(entity, PLAYER_SPAWN, true, true);
+player.getEvents().addListener("nuke", () -> {
+    System.out.println("\n player has received nuke event \n");
+});
+Entity.getEvents().trigger("dropped", new Entity[]{player});
+```
 
 ## UML Diagrams
 ```mermaid
