@@ -47,7 +47,7 @@ is a float which is the y value of where the tile has been placed so the tile hi
 is a [LevelGameArea](Level Game Area) that is being used, if createTile() is called in a LevelGameArea then this can be used for area.
 
 ```
-GridFactory.createTile(imageStatus, scale, x, y, area);
+        Entity tile = GridFactory.createTile(imageStatus, scale, x, y, area);
 ```
 
 How the tile is created in the GridFactory:
