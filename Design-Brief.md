@@ -1,14 +1,11 @@
-# Studio 3 Design Brief 
-## Title
+# Overview
+*Title*
 The day we fought back	
-
-## Brief
+*Brief*
 Plants vs Zombies-style wave defence lane defence game in where you fight back from robot oppression.
-
-## Game Influences 
+*Game Influences*
 Plants vs Zombies
-
-## Art Style 
+*Art Style* 
 Simple Pixel Art. Less detail for sprint 1 and we can refine it later 
 
 ## Storyline:
