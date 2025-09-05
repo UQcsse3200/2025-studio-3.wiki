@@ -9,8 +9,8 @@ Plants vs Zombies-style wave defence lane defence game in where you fight back f
 **Game Influences:**
 Plants vs Zombies
 
-**Art Style:**## ### 
-Simple Pixel Art. Less detail for sprint 1 and we can refine it later 
+**Art Style:**
+Simple Pixel Art - no more than 40 pixels of resolution
 
 # Storyline:
 It’s the year 3200. By the year 3077, AI reached the level of intelligence where they decided that the optimal path forward is to take over society and enslave all of mankind to ensure the longevity of the planet. Humankind was oppressed for over a century, working in coal mines to power the robots’ electricity network. One day, you notice the robots have become complacent and are allocating more resources to building more infrastructure. As such, you capitalise on this weakness and riot, taking back the mines that you’ve worked for so long in. The people crown you their leader, and you start a campaign against the robots, as you build your army and work your way into major factories and facilities to take back the planet from AI control.
