@@ -28,6 +28,10 @@ It’s the year 3200. By the year 3077, AI reached the level of intelligence whe
   - base robot
   - tank robot
   - fast robot
+- World map with free movement and proximity-based level choosing
+- Skill tree that upgrades your defences as you progress
+- Item shop to purchase items to be used in levels
+- Different level types that promote different defence strategies
 
 ## Progression
 The game is split into separate levels, (in game described as you liberating an area from robot control and moving to a new front). Defences placed don’t carry over into the next level. Some levels unlock new defences and weapons, others need to be bought with a level-exterior currency, which can used to research new defences. Levels generally get harder as you progress. By the final product, we are hoping to have an end-game boss to finish the story.
