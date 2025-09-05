@@ -34,7 +34,8 @@ stage.addActor(bg);
 
 3. Added helper methods to load/unload textures:
 
-`private void loadAssets() {
+`
+private void loadAssets() {
     ResourceService resourceService = ServiceLocator.getResourceService();
     resourceService.loadTextures(mainMenuTextures);
     ServiceLocator.getResourceService().loadAll();
@@ -45,6 +46,8 @@ private void unloadAssets() {
     resourceService.unloadAssets(mainMenuTextures);
 }
 `
+
+
 
 
 
