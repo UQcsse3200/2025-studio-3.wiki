@@ -4,13 +4,15 @@ The game contains several screen which which each implement libgdx's [ScreenAdap
 Only one screen is shown at a time and `GDXGame.java` contains functionality for transitioning between screens. Screen transitions are triggered by the current screen. 
 
 Within the base game, there are 3 screens: Main Menu Screen, Main Game Screen, and Settings Screen. The Main Menu Screen is the starting screen.
+Screens can also be split into different Game Areas which can be used to create different levels and areas. Read more [here](./Game-Areas)!
 
+
+Generate an AI-designed image that can be reused for both the main screen and the settings page.
 <p align="center">
 <img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Main_Screen.png" width="1000">
 <img src="https://github.com/UQcsse3200/2025-studio-3/blob/feat/main_menu/assets/wiki/Settings_Screen.png" width="1000">
 </p>
 
-Screens can also be split into different Game Areas which can be used to create different levels and areas. Read more [here](./Game-Areas)!
 
 # Usage
 
