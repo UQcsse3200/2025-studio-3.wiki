@@ -16,25 +16,28 @@ Screens can also be split into different Game Areas which can be used to create 
 
 1. We added a utility method to make labels white:
 
-`private static void whiten(Label label) {
+```
+private static void whiten(Label label) {
     Label.LabelStyle st = new Label.LabelStyle(label.getStyle());
     st.fontColor = Color.WHITE;
     label.setStyle(st);
-}`
+}
+```
 
 2. We load the main menu background (images/bg.png) into the settings screen:
 
-`Texture bgTex = ServiceLocator.getResourceService()
+```
+Texture bgTex = ServiceLocator.getResourceService()
         .getAsset("images/bg.png", Texture.class);
 Image bg = new Image(new TextureRegionDrawable(new TextureRegion(bgTex)));
 bg.setFillParent(true);
 bg.setScaling(Scaling.fill);
 stage.addActor(bg);
-`
+```
 
 3. Added helper methods to load/unload textures:
 
-`
+```
 private void loadAssets() {
     ResourceService resourceService = ServiceLocator.getResourceService();
     resourceService.loadTextures(mainMenuTextures);
@@ -45,7 +48,7 @@ private void unloadAssets() {
     ResourceService resourceService = ServiceLocator.getResourceService();
     resourceService.unloadAssets(mainMenuTextures);
 }
-`
+```
 
 
 
