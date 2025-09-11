@@ -59,9 +59,15 @@ switch (terrainType) {
 
 # Testing
 
-Unit Tests are provided for the GameArea abstract class. 
+## Unit Tests
 
-Initial testing of LevelGameArea has been conducted visually by running the program. Images and Videos of testing are provided below.
+Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, with the following Jacoco report as of 11 Sep 25.
+
+<img width="1003" height="633" alt="image" src="https://github.com/user-attachments/assets/02ccd61f-3cb0-496b-9f2f-6659a08cf2cf" />
+
+## Game Testing
+
+Initial testing of LevelGameArea was conducted visually by running the program. Images and Videos of testing are provided below.
 
 1. Confirming location and scale of map, grid and inventory at various resolutions
 
