@@ -63,7 +63,7 @@ switch (terrainType) {
 
 Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, with the following Jacoco report as of 11 Sep 25.
 
-<img width="951" height="637" alt="image" src="https://github.com/user-attachments/assets/c59aa6d0-fcde-4053-8a5c-45d7d89291df" />
+<img width="955" height="642" alt="image" src="https://github.com/user-attachments/assets/e91c2ab7-57a4-43e8-89a8-a84ff31692a1" />
 
 ## Game Testing
 
