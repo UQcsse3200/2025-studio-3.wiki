@@ -1,5 +1,12 @@
 # Table of Contents
+
 [Home](./)
+
+## How to Play
+
+[Getting Started](Getting-Started)
+
+## How to Develop
 
 [Getting Started](Getting-Started)
 
@@ -79,8 +86,8 @@
   * [Settings](Settings)
 </details>
 
-## Troubleshooting
+<details>
+  <summary>Troubleshooting</summary>
 
-[MacOS Setup Guide](MacOS-Setup-Guide)
-
-## Test Plans
+  * [MacOS Setup Guide](MacOS-Setup-Guide)
+</details>
