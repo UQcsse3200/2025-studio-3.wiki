@@ -1,6 +1,4 @@
-# Table of Contents
-
-[Home](./)
+## [Home](./)
 
 ## How to Play
 
