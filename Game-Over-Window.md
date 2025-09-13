@@ -17,4 +17,5 @@ Pressing 'Q' will bring the player back to the main menu.
 ## Further reading:
 
 Window class documentation: [Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html).
+
 Creating UI: [UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI).  
