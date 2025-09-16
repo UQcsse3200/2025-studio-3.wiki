@@ -19,7 +19,7 @@ public class GdxGame extends Game {
     ServiceLocator.registerDialogService(new DialogService());
     //...
   }
-
+```
 Currently, the services registered globally are:
 
 * **GlobalResourceService**: This is an instance of the Resource Service used _sparingly_ for assets that must be loaded for the entire lifetime of the game. Things like menu assets and dialog assets are registered here.
