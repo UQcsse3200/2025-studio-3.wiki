@@ -1,1 +1,10 @@
-# 
+# Test Objectives
+- Ensure projectiles are spawned when entity enters attack mode
+- Ensure projectiles are spawned at the defense entity's location
+- Ensure projectiles collide with robots
+- Ensure projectiles apply damage on collision
+- Ensure projectiles de-spawn upon collision  
+
+# Method
+JUnit tests were implemented in `AttackTaskTest` class to validate the attack functionality of the projectile.  
+**DO WE ALSO NEED TO CHECK HEALTH?**
