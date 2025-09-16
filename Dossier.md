@@ -76,8 +76,12 @@ In the current implementation of the `DossierDisplay` class, to add a new robot/
 
 
 # Testing
+* To ensure the event listeners are working as intended, information about the different button presses were logged to the terminal. 
 * To test the Dossier display and screen functionality, visual testing was implemented.
     *  Visual testing was used to ensure all buttons worked as intended, resizing was correctly implemented and all information displayed was correct.
+
+
+Checking all functionality works as intended below:
 
 https://github.com/user-attachments/assets/30218e1a-454d-4a47-ab56-6be8251741dd
 
@@ -85,13 +89,9 @@ https://github.com/user-attachments/assets/30218e1a-454d-4a47-ab56-6be8251741dd
 **_Note: The images for each type of robot are all currently using placeholder images which is why it doesn't change after the button presses._**
 
 
-
-
 - DossierManagerTest.java
 
 
-
-
-# UML Diagrams
+# UML Diagram
 
 
