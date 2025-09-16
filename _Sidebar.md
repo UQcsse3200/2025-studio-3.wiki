@@ -67,9 +67,6 @@
 [Grid](Grid)
  * [Tiles](Tiles)
 
-
-[UI](UI)
-
 [Animations](Animations)
 
 [Audio](Audio)
