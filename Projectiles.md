@@ -1,4 +1,4 @@
-![alt](url)![alt](url)# Introduction
+Introduction
 The `ProjectileFactory` class creates projectiles for each defense entity. Once a projectile collides with an enemy entity, it applies damage and despawns. 
 
 A projectile specific to a defense entity is spawned in `LevelGameArea`, at the same position as that defense entity. It then moves right, towards the enemy entities and dies upon collision. 
