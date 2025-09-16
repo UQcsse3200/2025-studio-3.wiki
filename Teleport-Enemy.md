@@ -56,7 +56,7 @@ configs/Enemies.json contains a "teleportation" entry, e.g.:
 ```
 
 ## Testing
-
+See [TeleportTask Tests](https://github.com/UQcsse3200/2025-studio-3/wiki/TeleportTask-Tests)
 
 ## Resource Requirements 
 The atlas from atlasFilePath must be loaded before robot creation:
