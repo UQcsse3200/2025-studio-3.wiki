@@ -13,6 +13,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Robots](Enemy)
 * [Defences](Defense-Entities)
   * [Projectiles](Projectiles)
+  * [Defense Generators] (Defense-Generators)
 * Progression
   * [Statistics System](Statistics-System)
   * [Profile](Profile)
