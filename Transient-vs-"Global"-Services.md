@@ -26,6 +26,7 @@ Currently, the services registered globally are:
 * **DialogService**: See [Dialogs](Dialogs).
 * **MenuSpriteService**: See [Menu Map Sprites](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites)
 * **ProfileService**: See [Profile](Profile)
+* **ConfigService**: See [Config Service](Config Service)
 
 These services are registered once at game startup and persist throughout the entire game lifecycle.
 
