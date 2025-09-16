@@ -9,8 +9,7 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 - `LevelGameArea`: Spawns and de-spawns projectiles based on events. 
 
 # Projectile Designs
-
-[![alt](url)](https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fillustrations%2Frock-stone-pixel-art-nature-hard-7562944%2F&psig=AOvVaw2dZSXIOIKKfb_VgXrcpWOz&ust=1758106817890000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCLibzbSQ3Y8DFQAAAAAdAAAAABAE)
+![alt](https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fillustrations%2Frock-stone-pixel-art-nature-hard-7562944%2F&psig=AOvVaw2dZSXIOIKKfb_VgXrcpWOz&ust=1758106817890000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCLibzbSQ3Y8DFQAAAAAdAAAAABAE)
 
 # Projectile Creation and Usage
 ## Creation
