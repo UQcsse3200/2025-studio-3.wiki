@@ -13,11 +13,11 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 
 # Projectile Creation and Usage
 ## Creation
-`ProjectileFactory` has a method to create a projectile type for each defense type. Currently, only a sling shot, `createSlingShot()` has been implemented for the Sling Shooter defense entity. 
+`ProjectileFactory` has a method to create a projectile type for each defense type. Currently, only a sling shot, `createSlingShot()` has been implemented for the Sling Shooter defense entity.  
 Projectiles are spawned in `LevelGameArea` at the position of the defense entity. They are de-spawned when a collision occurs, triggered by an event listener. Velocity has not yet been implemented.
 ```java
   public Entity spawnProjectile(Vector2 spawnPos, float velocityX, float velocityY) {
-    Entity projectile = ProjectileFactory.createSlingShot(5, 3f); // damage value
+    Entity projectile = ProjectileFactory.createSlingShot(5, 3f); // damage value is set here
     projectile.setPosition(spawnPos.x, spawnPos.y + tileSize/2f);
 
     // Scale the projectile so it’s more visible
