@@ -1,11 +1,10 @@
 # Introduction
-The `ProjectileFactory` class creates projectiles for each defense entity. The damage a particular projectile does is added to the projectile entity via `ProjectileComponent`. Once a projectile collides with an enemy entity, it applies damage and despawns. 
+The `ProjectileFactory` class creates projectiles for each defense entity. Once a projectile collides with an enemy entity, it applies damage and despawns. 
 
 A projectile specific to a defense entity is spawned in `LevelGameArea`, at the same position as that defense entity. It then moves right, towards the enemy entities and dies upon collision. 
 
 # Key Features
 - `ProjectileFactory`: Handles creation of projectile entities. Each projectile has a `speed` (not yet implemented) and `damage`. Each projectile's damage is applied to enemies through the `TouchAttackComponent`. The projectile has a health of `1` added via `CombatStatsComponent` to ensure that the projectile can die after one collision.
-- `ProjectileComponent`: Stores the damage applied by each projectile. **CAN BE REMOVED??**
 - `AttackTask`: Triggers a fire event, which spawns a projectile in `LevelGameArea`. A projectile is fired every `fireCooldown` seconds.
 - `LevelGameArea`: Spawns and de-spawns projectiles based on events. 
 
@@ -33,6 +32,7 @@ Projectiles are spawned in `LevelGameArea` at the position of the defense entity
   }
 ```
 ## Usage
+A projectile entity is only spawned when the defense entity is in attack mode and a `fire` event is triggered. The projectile then moves right. Upon collision with a robot `TouchAttackComponent` is used to detect the collision, apply damage to the enemy and trigger an event to de-spawn the projectile.
 
 # UML Diagram
 <img width="843" height="910" alt="image" src="https://github.com/user-attachments/assets/625aa805-6296-4ef4-9d2d-c62ddb3b950b" />
