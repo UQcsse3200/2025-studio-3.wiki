@@ -32,8 +32,9 @@
 </details>
 
 <details>
-  <summary>[Service Locator](Service-Locator)></summary>
+  <summary>Service Locator</summary>
 
+  * [Service Locator](Service-Locator)
   * [Transient vs "Global" Services](https://github.com/UQcsse3200/2025-studio-3/wiki/Transient-vs-%22Global%22-Services)
 
 </details>
