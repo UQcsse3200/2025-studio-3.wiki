@@ -9,7 +9,7 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 - `LevelGameArea`: Spawns and de-spawns projectiles based on events. 
 
 # Projectile Designs
-<img width="1280" height="1280" alt="sling_projectile" src="https://github.com/user-attachments/assets/ef2b5461-9ae1-43df-876b-2962bc26ae2b" />
+<img width="128" height="128" alt="sling_projectile" src="https://github.com/user-attachments/assets/ef2b5461-9ae1-43df-876b-2962bc26ae2b" />
 
 
 # Projectile Creation and Usage
