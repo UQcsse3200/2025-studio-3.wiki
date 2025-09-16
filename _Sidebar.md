@@ -47,8 +47,16 @@
 
 </details>
 
+<details>
+  <summary>Assets</summary>
 
-[Loading Resources](Loading-Resources)
+  * [Loading Resources](Loading-Resources)
+  * [Audio](Audio)
+
+</details>
+
+
+
 
 [Logging](Logging)
 
@@ -69,7 +77,7 @@
 
 [Animations](Animations)
 
-[Audio](Audio)
+
 
 [AI](AI)
 
