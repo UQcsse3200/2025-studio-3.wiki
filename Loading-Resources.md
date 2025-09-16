@@ -29,3 +29,6 @@ public void dispose() {
 
 `ResourceService` is essentially a wrapper class for libgdx's [AssetManager](https://libgdx.badlogicgames.com/ci/nightlies/docs/api/com/badlogic/gdx/assets/AssetManager.html). The main reasons for having a wrapper class are to make it easier to load resources in batches, support the addition of loading screens, and to improve logging.
 
+# Global Resources
+
+We have added a global resource service for assets that are used everywhere. To use these assets, call the globalResourceService instead.
