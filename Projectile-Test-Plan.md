@@ -1,5 +1,7 @@
 # Test Objectives
 - Ensure projectiles are spawned when entity enters attack mode
+- Ensure multiple projectiles are spawned from one defense entity
+- Ensure each defense entity shoots projectiles at an enemy in its attack range
 - Ensure projectiles are spawned at the defense entity's location
 - Ensure projectiles collide with robots
 - Ensure projectiles apply damage on collision
