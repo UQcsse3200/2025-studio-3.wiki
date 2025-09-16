@@ -1,4 +1,4 @@
-![alt](url)# Introduction
+![alt](url)![alt](url)# Introduction
 The `ProjectileFactory` class creates projectiles for each defense entity. Once a projectile collides with an enemy entity, it applies damage and despawns. 
 
 A projectile specific to a defense entity is spawned in `LevelGameArea`, at the same position as that defense entity. It then moves right, towards the enemy entities and dies upon collision. 
@@ -9,7 +9,8 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 - `LevelGameArea`: Spawns and de-spawns projectiles based on events. 
 
 # Projectile Designs
-![alt](https://www.google.com/url?sa=i&url=https%3A%2F%2Fpixabay.com%2Fillustrations%2Frock-stone-pixel-art-nature-hard-7562944%2F&psig=AOvVaw2dZSXIOIKKfb_VgXrcpWOz&ust=1758106817890000&source=images&cd=vfe&opi=89978449&ved=0CBMQjRxqFwoTCLibzbSQ3Y8DFQAAAAAdAAAAABAE)
+<img width="1280" height="1280" alt="sling_projectile" src="https://github.com/user-attachments/assets/ef2b5461-9ae1-43df-876b-2962bc26ae2b" />
+
 
 # Projectile Creation and Usage
 ## Creation
