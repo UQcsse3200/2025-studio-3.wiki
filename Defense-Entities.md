@@ -15,6 +15,7 @@ The basic furnace sprite:
 
 
 
+
 # Entity Creation
 `DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. There are (so far) methods for creating a skeleton of a defence entity, and a specific method for creating each defence entity, including the `slingshooter` and the `furnace`. These methods will call upon the base defender method which adds the necessary hitbox and collider components, and then tweaks necessary components and class attributes, as well as assigning the correct sprite to it. In future updates, there will be a method for creating more defence entities that we design. 
 
