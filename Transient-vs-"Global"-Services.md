@@ -25,6 +25,7 @@ Currently, the services registered globally are:
 * **GlobalResourceService**: This is an instance of the Resource Service used _sparingly_ for assets that must be loaded for the entire lifetime of the game. Things like menu assets and dialog assets are registered here.
 * **DialogService**: See [Dialogs](Dialogs).
 * **MenuSpriteService**: See [Menu Map Sprites](https://github.com/UQcsse3200/2025-studio-3/wiki/Menu-Map-Sprites)
+* **ProfileService**: See [Profile](Profile)
 
 These services are registered once at game startup and persist throughout the entire game lifecycle.
 
