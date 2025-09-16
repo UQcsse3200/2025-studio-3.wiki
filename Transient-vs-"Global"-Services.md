@@ -1,6 +1,6 @@
 # Transient vs "Global" Services
 
-Following on from the docs in [Service Locator](Service Locator), by default most services registered with the `ServiceLocator` are transient; they are initialized and disposed of within the lifecycle of a particular screen. This makes sense for a number of services, including:
+Following on from the docs in [[Service Locator](Service Locator)](https://github.com/UQcsse3200/2025-studio-3/wiki/Service-Locator), by default most services registered with the `ServiceLocator` are transient; they are initialized and disposed of within the lifecycle of a particular screen. This makes sense for a number of services, including:
 
 * **ResourceService**: Most assets are screen-dependent and should be disposed of after leaving the screen;
 * **EntityService**: Entities almost _always_ have a lifecycle of within the particular screen;
