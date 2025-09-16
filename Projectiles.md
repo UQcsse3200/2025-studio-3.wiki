@@ -9,5 +9,30 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 - `AttackTask`: Triggers a fire event, which spawns a projectile in `LevelGameArea`. A projectile is fired every `fireCooldown` seconds.
 - `LevelGameArea`: Spawns and de-spawns projectiles based on events. 
 
-# UML
+# Projectile Designs
+
+# Projectile Creation and Usage
+## Creation
+`ProjectileFactory` has a method to create a projectile type for each defense type. Currently, only a sling shot, `createSlingShot()` has been implemented for the Sling Shooter defense entity. 
+Projectiles are spawned in `LevelGameArea` at the position of the defense entity. They are de-spawned when a collision occurs, triggered by an event listener. Velocity has not yet been implemented.
+```java
+  public Entity spawnProjectile(Vector2 spawnPos, float velocityX, float velocityY) {
+    Entity projectile = ProjectileFactory.createSlingShot(5, 3f); // damage value
+    projectile.setPosition(spawnPos.x, spawnPos.y + tileSize/2f);
+
+    // Scale the projectile so it’s more visible
+    projectile.scaleHeight(30f); // set the height in world units
+    projectile.scaleWidth(30f); // set the width in world units
+
+    projectile.addComponent(new MoveRightComponent()); // pass velocity
+    projectile.getEvents().addListener("despawnSlingshot", (Entity e) -> {
+      requestDespawn(e);
+    });
+    spawnEntity(projectile); // adds to area and entity service
+    return projectile;
+  }
+```
+## Usage
+
+# UML Diagram
 <img width="843" height="910" alt="image" src="https://github.com/user-attachments/assets/625aa805-6296-4ef4-9d2d-c62ddb3b950b" />
