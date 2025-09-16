@@ -1,15 +1,39 @@
 # Introduction
-The `DefenceFactory` Class contains methods for creating different types of defense entities. This documentation covers the creation and behaviour of all defense entities available in the game.
+The `DefenceFactory` Class contains methods for creating different types of defence entities. In particular, there two types of human defence entities, the 'defenders' and the 'generators'.  This documentation covers the creation and behaviour of all defence entities available in the game.
 
 # Key Features
-- **Creation**: `create` methods in the `DefenceFactory` create each type of available defense entity. The configuration for defense entities are loaded in from a JSON file **FILE**
-- **Enemy Detection**: The `TargetDetectionTasks` Class is an abstract class implemented by `IdleTask` and `AttackTask`. These tasks detect enemy entities. The defense entity remains idle if the enemy is outside the attack range, else it attacks the enemy.
+- **Creation**: `create` methods in the `DefenceFactory` create each type of available defence entity. The configuration for defence entities are loaded in from a JSON file `Defences.json`
+- **Enemy Detection**: The `TargetDetectionTasks` Class is an abstract class implemented by `IdleTask` and `AttackTask`. These tasks detect enemy entities. The defence entity remains idle if the enemy is outside the attack range, else it attacks the enemy.
 - **Entity Death**: As soon a defence entity is spawned, it is listening for a death event that is triggered by the health being set to zero.
 
-# Defense Entity Designs
+# Defence Entity Designs
+The basic sling shooter sprite:
+
+![sling_shooter](https://github.com/user-attachments/assets/d34a2b71-26ab-4526-959d-50083466ea33)
+
+The basic furnace sprite:
+
+
 
 # Entity Creation
-`DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. There are (so far) methods for creating a skeleton of a defence entity, and a specific method for creating our first defence entity, the `slingshooter`. These methods will call upon the base defender method, add and tweak necessary components and class attributes, as well as assigning the correct sprite to it. In future updates, there will be a method for creating each defence (NOT defence type, but specifically each unique defence) that we design. 
+`DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. There are (so far) methods for creating a skeleton of a defence entity, and a specific method for creating each defence entity, including the `slingshooter` and the `furnace`. These methods will call upon the base defender method which adds the necessary hitbox and collider components, and then tweaks necessary components and class attributes, as well as assigning the correct sprite to it. In future updates, there will be a method for creating more defence entities that we design. 
+
+The `DefenceFactory` Class has a method `createBaseDefender()` that creates a basic defence entity. Any further entities must have their necessary components and tasks added in their `create` method.
+```java
+public static Entity createBaseDefender() {
+
+    Entity defender =
+        new Entity()
+            .addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBody))
+            .addComponent(new ColliderComponent())
+            .addComponent(new HitboxComponent().setLayer(PhysicsLayer.NPC))
+            .addComponent(new HitMarkerComponent());
+
+    defender.getComponent(PhysicsComponent.class).setBodyType(BodyDef.BodyType.StaticBody);
+    PhysicsUtils.setScaledCollider(npc, 0.9f, 0.4f);
+    return defender;
+  }
+```
 
 ## Usage
 Using the aforementioned class, any game area class extending from `GameArea` (abstract) can use its `DefenceFactory` to generate a new defender entity and register it for usage with the `EntityService`. This is the basis for spawning entities. We have simply made our own class following this design pattern for our entities. A simple usage example could be (in `ForestGameArea.java`)
@@ -18,26 +42,29 @@ Entity slingShooter = DefenceFactory.createSlingShooter(robots);
 ```
 
 ## Changing Stats
-There is now a new component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`, which basically just adds functionality for the extra stats we have come up with for our defences (type, range, state, attackSpeed, critical chance). 
+There is a component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`.  This adds specific attributes for the  'defender' type defence entities.  Currently the extra stats we have come up with for our defences include type, range, state, attackSpeed, and critical chance.  This is how they may be set using the stats in the config file:
+```java
+// attach stat component to the entity
+defender
+    .addComponent(
+        new DefenderStatsComponent(
+            config.getHealth(),
+            config.getAttack(),
+            config.getRangeType(),
+            config.getRange(),
+            config.getAttackState(),
+            config.getAttackSpeed(),
+            config.getCritChance()))
+```
+Similarly, there also exists a class for `GeneratorStatsComponent`
+Notably, there also exists `set` functions which allow for these attributes to be updated simultaneously with gameplay.
 
 # Enemy Detection
+Defender type entities have the capacity to detect when a enemy is within their range.  When this occurs, they switch from their idle to their attack state, and begin attacking the robots.
+
+
 ## Usage
-To allow a defense entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
-The `DefenceFactory` Class has a method `createBaseDefender(Entity enemy)` that creates a basic defense entity. This base entity must have the tasks added.
-```java
-private static Entity createBaseNPC(List<Entity> targets, BaseDefenceConfig config)
-    AITaskComponent detectionTasks = new AITaskComponent()
-        .addNewTask(new IdleTask(targets, config.range));
-        .addNewTask(new AttackTask(targets, config.range));
-
-    Entity defender = new Entity()
-        .addComponent(new PhysicsComponent())
-        .addComponent(new HitboxComponent().setLayer(PhysicsLayer.NPC))
-        .addComponent(detectionTasks);
-
-    PhysicsUtils.setScaledCollider(defender, 0.9f, 0.4f);
-    return defender;
-```
+To allow a defence entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
 
 
 # UML Diagram
