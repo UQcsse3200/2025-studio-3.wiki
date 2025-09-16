@@ -5,7 +5,7 @@ To help incorporate a game over display into the game, a window has been created
 The `GameOverWindow` class has been implemented to creating and displaying the window and to take the player back to the main menu. `GameOverWindow` extends `UIComponent`.
 
 ## Adding the window
-Applying this window is done by adding a...
+The 
 
 ## Usages
 The `GameOverWindow` class listens for the game over condition to be true. This will activate the onGameOver() method to display the window. The visibility is tracked using the private variable isDisplayed.
@@ -19,3 +19,9 @@ Pressing 'Q' will bring the player back to the main menu.
 Window class documentation: [Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html).
 
 Creating UI: [UI](https://github.com/UQcsse3200/2025-studio-3/wiki/UI).  
+
+Threading: [Threading](https://libgdx.com/wiki/app/threading).
+
+Application framework: [Application](https://libgdx.com/wiki/app/the-application-framework).
+
+Application interface: [Application interface](https://javadoc.io/static/com.badlogicgames.gdx/gdx/1.12.1/com/badlogic/gdx/Application.html).
