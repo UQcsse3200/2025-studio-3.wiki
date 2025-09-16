@@ -1,26 +1,35 @@
 # TeleportTask Tests
 
-Unit tests for `TeleportTask` ensure teleport logic behaves correctly under fixed conditions.
+Unit tests for `TeleportTask` verify cooldown handling, probability edges, lane constraints, and invariants.
 
 ---
 
 ## Setup
 - Uses **JUnit 5**.
-- Registers a fixed `GameTime` (`0.5s/frame`) via `ServiceLocator` for deterministic cooldowns.
-- Cleans up services after each test.
+- Fixed timestep (`0.5s/frame`) via a custom `GameTime` in `ServiceLocator`.
+- Cleans up services before/after each test.
 
 ---
 
 ## Test Cases
 
-- **teleportsAfterCooldown:**  
-  With `cooldown=1s`, `chance=1`, unlimited teleports → entity changes to a different lane after 2 updates.
+- **teleportsAfterCooldown**  
+  With `cooldown=1s`, `chance=1` → entity switches to a different lane after 2 updates.
 
-- **stopsAfterMaxTeleports:**  
-  With `maxTeleports=1` → entity teleports once, then stays fixed across further updates.
+- **stopsAfterMaxTeleports**  
+  With `maxTeleports=1` → entity teleports once, then remains in the same lane.
 
-- **doesNotTeleportWhenChanceZero:**  
-  With `chance=0` → entity never teleports, Y remains constant.
+- **doesNotTeleportWhenChanceZero**  
+  With `chance=0` → entity never teleports, Y stays constant.
+
+- **noTeleportWithSingleLane**  
+  With only one lane in `laneYs` → teleport never occurs.
+
+- **maintainsXCoordinateOnTeleport**  
+  X stays unchanged during teleport; Y changes to one of the lanes.
+
+- **chanceOneAttemptsOverMultipleWindowsYEndsInLaneSet**  
+  With `chance=1` across multiple cooldowns → final Y always ends in the valid lane set.
 
 ---
 
