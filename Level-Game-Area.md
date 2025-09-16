@@ -42,6 +42,7 @@ switch (terrainType) {
 private void placeDeckUnit(Supplier<Entity> supplier, String image)
 ```
 `spawnDeck()` makes multiple calls to the above function with unique suppliers (fancy lambda functions) and a path to the entity's image that will be placed in the deck.
+`deckUnitCount` is initialised to `0` at the start of spawn deck, which is used to calculate where to place the sprite on the screen.
 
 # Spawning units on the grid
  - The `public void spawnUnit(int position)` method currently places a dummy entity when triggered, this code can be amended to place the actual units when that functionality is completed. Pseudocode logic is given below for this:
