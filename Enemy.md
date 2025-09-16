@@ -108,8 +108,16 @@ To create a **variant robot** with different stats like health and attack, creat
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
 - `MoveLeftTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
 - `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it. DISCLAIMER: This is not implemented yet! This should be what happens in the future but not right now.
+- `TeleportTask:` This task periodically attempts to teleport the robot to a different **lane (Y-position)** while keeping its X constant.  
+  - Controlled by `cooldownSec` (seconds between teleport attempts), `chance` (0–1 probability), and `maxTeleports` (cap or unlimited).  
+  - Uses automatic **lane discovery**: scans tiles with `TileStorageComponent` to find valid Y positions. At least 2 lanes are required.  
+  - Teleportation is **deterministic at boundaries** (chance = 0 means never, chance = 1 means always when cooldown elapses).  
+  - Each successful teleport resets the cooldown and increments the teleport counter.  
+
+For a full breakdown of teleport configuration, lane discovery, factory integration, and testing, see the [Teleport Enemy](./Teleport-Enemy) page.
 
 ## Death, Currency & Hit Flash
+
 When a robot's health reaches zero, the setHealth() method within the CombatStatsComponent triggers a [despawnRobot event](https://github.com/UQcsse3200/2025-studio-3/wiki/Robot-Despawn-Component). This event is handled by the game area the robot is in, which then removes the robot's entity from the game world. This ensures that robots are properly cleaned up upon death. 
 
 In addition to the despawn event, the setHealth() method also call addCoins to wallet when the robot dies. This event is handled by the Progression team, causing the robot to add a coin to the wallet. There is yet an animation for this.
