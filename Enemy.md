@@ -137,7 +137,7 @@ To provide feedback when a robot takes damage, the `hitmarker` event is triggere
 which briefly alters the robot's opacity.
 
 ## Fail State
-When the robot reaches the left side of the map, a message will appear on the terminal to alert the player that the game has ended. This is handled in the ```LevelGameArea.java``` where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end. This check condition happens after each frame via the render() method in ```MainGameArea.java.``` 
+When the robot reaches the left side of the map, a message will appear on the terminal to alert the player that the game has ended. This is handled in the ```LevelGameArea.java``` where a checkGameOver condition is implemented to keep track of the enemy's position and if they have reached the end, a trigger event is triggered to display the gameover window-- more details can be found in . This check condition happens after each frame via the render() method in ```MainGameArea.java.``` 
 
 Here is the function:
 
