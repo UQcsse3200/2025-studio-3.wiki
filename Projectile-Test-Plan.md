@@ -9,4 +9,3 @@
 
 # Method
 JUnit tests were implemented in `AttackTaskTest` class to validate the attack functionality of the projectile.  
-**DO WE ALSO NEED TO CHECK HEALTH?**
