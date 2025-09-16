@@ -14,6 +14,8 @@ Pressing 'Q' will bring the player back to the main menu.
 
 ## UML diagram
 
+<img width="880" height="758" alt="Class Diagram0" src="https://github.com/user-attachments/assets/6f2428dc-d8f4-4b88-b071-ede1c4e93dd1" />
+
 ## Further reading:
 
 Window class documentation: [Window](https://javadoc.io/doc/com.badlogicgames.gdx/gdx/1.9.1/com/badlogic/gdx/scenes/scene2d/ui/Window.html).
