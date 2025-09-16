@@ -168,5 +168,5 @@ public void checkGameOver() {
 <img width="1159" height="576" alt="sequence" src="https://github.com/user-attachments/assets/b2d9f470-c040-4a36-9527-f590b54e91ea" />
 
 ## UML Diagram
-<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/387f6e61-baae-49c9-b9c2-4a2201286260" />
+<img width="600" height="600" alt="Screenshot 2025-09-16 231812" src="https://github.com/user-attachments/assets/49d16a13-58cd-48e4-8826-41ca342d719c" />
 
