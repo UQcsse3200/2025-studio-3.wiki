@@ -14,24 +14,6 @@ A dialog system has been developed so that you can display messages to the user 
 
 ## Quick Start
 
-### Service Registration
-
-First, register the DialogService in your screen initialization:
-
-```java
-ServiceLocator.registerDialogService(new DialogService());
-```
-
-Second, ensure the dialog asset is loaded in the screen:
-
-```java
-private static final String[] screenTextures = {
-  "images/dialog.png"
-};
-```
-
-### Triggering a Dialog
-
 ```java
 // Get the service instance
 DialogService dialogService = ServiceLocator.getDialogService();
