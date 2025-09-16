@@ -36,8 +36,12 @@ switch (terrainType) {
         return null;
 }
 ```
-# Adding units to inventory
- - When loading the level, each unit in the players inventory is created by the method `private void placeInventoryUnit(int pos, String image)`. The units should be added with `pos` sequential from 1. This value is used in placement and selection logic, 0 is reserved for when no unit is selected.
+# Adding units to Deck (in-level Inventory)
+ - When `LevelGameArea` is created, `spawnDeck()` is called, which in turn places a sprite into the deck using the following method
+``` java
+private void placeDeckUnit(Supplier<Entity> supplier, String image)
+```
+`spawnDeck()` makes multiple calls to the above function with unique suppliers (fancy lambda functions) and a path to the entity's image that will be placed in the deck.
 
 # Spawning units on the grid
  - The `public void spawnUnit(int position)` method currently places a dummy entity when triggered, this code can be amended to place the actual units when that functionality is completed. Pseudocode logic is given below for this:
@@ -53,7 +57,6 @@ switch (terrainType) {
 
  - Passing of the level map name to the area to allow loading of assets for specific levels without needing to load all at the same time. 
  - Update of spawn logic as described above
- - Dynamic loading of Inventory units
  - Drag and Drop functionality
  - Graphical improvements
 
