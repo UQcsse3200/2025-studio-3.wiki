@@ -142,26 +142,27 @@ When the robot reaches the left side of the map, a message will appear on the te
 Here is the function:
 
 ```java
-public void checkGameOver() {
-
-        float cellWidth = gridWidth / levelOneCols;  // match the spawnGrid scale
-        float cellHeight = gridHeight / levelOneRows;
-        // calculate grid position from the world position
-        for (Entity robot : robots) {
-            Vector2 worldPos = robot.getPosition();
-            int gridX = (int) ((worldPos.x - xOffset) / cellWidth);
-            int gridY = (int) ((worldPos.y - yOffset) / cellHeight);
-            logger.info("Robot grid location: {}", gridX);
-
-            //check if robot has reached the left boundary column (i.e the end)
-            if (gridX <= 0) {
-                logger.info("Game Over! Robot reached the end at position: {},{}", gridX, gridY);
-                System.out.println("Game Over! Robot reached the end at position");
-                return;
-            }
-        }
-
+/** Checks the game over condition when a robot reaches the end of the grid */
+  public void checkGameOver() {
+    // check if the game is already over
+    if (isGameOver) {
+      return; // game is already over don't check again
     }
+    // calculate the robot's position
+    for (Entity robot : robots) {
+      Vector2 worldPos = robot.getPosition();
+      int gridX = (int) ((worldPos.x - xOffset) / tileSize);
+
+      // check if robot has reached the end
+      if (gridX <= -1) {
+        isGameOver = true;
+        logger.info("GAME OVER - Robot reached the left edge at grid x: {}", gridX);
+        // Window activation trigger
+        gameOverEntity.getEvents().trigger("gameOver");
+      }
+    }
+  }
+}
 ```
 
 ## Sequence Diagram
