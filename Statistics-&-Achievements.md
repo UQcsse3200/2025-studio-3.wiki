@@ -9,9 +9,6 @@ The Statistics & Achievements system is a comprehensive tracking and achievement
 * **`Statistics` class**: Core data management for storing and updating player statistics with automatic achievement checking
 * **`StatisticsDisplay` class**: UI component that renders a formatted table of player statistics on screen
 * **`StatisticsScreen` class**: Game screen containing the statistics display with navigation controls
-* **Achievement integration**: Automatic achievement unlocking based on statistic thresholds
-* **Profile integration**: Statistics are linked to player profiles for persistence across sessions
-* **Dialog service integration**: Achievement popup notifications when milestones are reached
 
 ## Implementation
 
