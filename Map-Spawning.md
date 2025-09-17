@@ -8,32 +8,32 @@ The aim of this implementation is to simplify the map loading process by cutting
 # Creating and Using
 
 This method generates the game map as a single image entity, scaling it to match the specified world dimensions and optionally positioning it either at the bottom-left corner or centered in the world. It returns the fully prepared entity ready for rendering in the game.
+Also, it can be used by mapping the level integer to a TerrainFactory.TerrainType (currently supporting levels 1 and 2). If an unsupported level is provided, it logs an error and returns null.
 
-``` public Entity createLevelOneMap(float worldWidth, float worldHeight, boolean bottomLeft) {
-    // Ensure the texture is loaded
-    if (!resourceService.containsAsset(MAP_IMAGE, Texture.class)) {
-      resourceService.loadTextures(new String[] {MAP_IMAGE});
-      resourceService.loadAll();
+``` public Entity createLevelMap(int level) {
+    TerrainFactory.TerrainType terrainType;
+
+    switch (level) {
+      case 1:
+        terrainType = TerrainFactory.TerrainType.LEVEL_ONE_MAP;
+        break;
+      case 2:
+        terrainType = TerrainFactory.TerrainType.LEVEL_TWO_MAP;
+        break;
+      default:
+        logger.error("Unsupported level: {}", level);
+        return null;
     }
 
-    Texture texture = resourceService.getAsset(MAP_IMAGE, Texture.class);
-    if (texture == null) {
-      logger.error("Failed to load map texture: {}", MAP_IMAGE);
+    TerrainComponent terrain = terrainFactory.createTerrain(terrainType);
+    if (terrain == null) {
+      logger.error("Failed to create map terrain for level {}", level);
       return null;
     }
 
-    TextureRenderComponent renderComponent = new TextureRenderComponent(texture);
-    Entity mapEntity = new Entity().addComponent(renderComponent);
-
-    // Scale the entity to fit the world dimensions
-    float scaleX = worldWidth / texture.getWidth();
-    float scaleY = worldHeight / texture.getHeight();
-    mapEntity.setScale(scaleX, scaleY);
-
-    // Position the map
-    if (bottomLeft) {
-      mapEntity.setPosition(0f, 0f);
-    } else {
-      mapEntity.setPosition(worldWidth / 2f, worldHeight / 2f);
-    }
+    Entity mapEntity = new Entity().addComponent(terrain);
+    logger.debug("Map entity for level {} created successfully", level);
+    return mapEntity;
+  }
+}
 ```
