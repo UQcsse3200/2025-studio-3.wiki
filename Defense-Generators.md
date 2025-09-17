@@ -16,5 +16,10 @@ Defense generators assist players in generating sufficient in-game currency to p
    * A new entity with associated `CurrencyGeneratorComponent` can be initialised which will increase currency via scrap metal spawn animation
    * via `getCurrencyService`, scrap metal can be added directly to the display using the `add` function
 
+## UML Diagrams
+### Defence Entity
+<img width="800" height="600" alt="DefencesUML" src="https://github.com/user-attachments/assets/fe76ab1a-a9dd-49da-9df9-db5468fe176d" />
 
+### Currency System
+<img width="800" height="600" alt="CurrencyUML" src="https://github.com/user-attachments/assets/17f610de-9d4f-46d6-9fec-cc7ea61ee82f" />
 
