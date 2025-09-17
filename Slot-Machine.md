@@ -12,8 +12,7 @@ weighted gameplay effects (freeze enemies, fog, destroy, gain/lose resources, su
     Produces `int[] reels` and the chosen `Effect`.
 
 - **SlotSymbols**:
-  Maps symbol ids ⇆ atlas regions (e.g. `sym_coin`, `sym_ingot`, `sym_furnace`,
-    `sym_freeze`,`sym_destroy`, ).
+  Maps symbol ids ⇆ atlas regions (e.g. `sym_coin`, `sym_freeze`,`sym_destroy`).
  
 - **SlotMachineDisplay**:
   LibGDX UI: frame + three reels; controls spin → sequential stop; detects triple;
