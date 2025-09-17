@@ -38,8 +38,8 @@ The slot machine is a stand-alone level you enter from the map. It renders a fra
 
 2. **Spin → Stop → Resolve**：
 Spin: user taps the spin button ⇒ SlotMachineDisplay.spin() starts tweened rotation on all 3 reels.
-Stop: reels stop sequentially SlotSymbols.id → atlas region。
-Resolve: after last reel stops
+Stop: reels stop sequentially SlotSymbols.id → atlas region.
+Resolve: after last reel stops.
 
 3. **Effects Catalogue**
 
