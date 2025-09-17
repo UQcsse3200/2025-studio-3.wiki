@@ -1,62 +1,129 @@
-# Persistence
+# Persistence System
 
-Persistence is a static utility class that enables a number of functions. These include:
+## Introduction
 
-* Saving profiles;
-* Loading profiles;
-* Fetching the names of savefiles; and
-* Reading, writing and deleting savefiles.
+The Persistence system provides a static utility class for managing game save files and profile data across sessions. It handles saving and loading player profiles, managing save file slots, and organizing save data with timestamps and slot information. The system maintains up to three save slots and uses a structured file format to ensure reliable data persistence and easy retrieval of player progression data.
 
-### Functionality
+## Key Components
 
-By way of brief summary, saving and loading works by the game maintaining an active Profile for the user. The profile tracks the user's out of game progression, ie. wallet, statistics, achievements, inventory and skills. This will likely be extended later to track the user's progression with levels, and unlocked defenses.
+* **`Persistence` class**: Static utility class for save file operations and profile management
+* **`Savefile` class**: Data structure representing individual save files with metadata
+* **`FileLoader` integration**: Handles actual file I/O operations for saving and loading
 
-Profiles are saved and loaded using the game engine's FileLoader. These are written to files in the format:
+## Implementation
+
+The Persistence system uses a static utility pattern with external file storage for save data. Save files are stored in a structured format with profile name, timestamp, and slot information. The system supports up to three save slots and uses regex parsing to validate and organize save files. All operations are performed through the FileLoader utility to ensure consistent file handling across the game.
+
+```mermaid
+classDiagram
+    class Persistence {
+        -String ROOT_DIR
+        -String SAVE_FILE_PATTERN
+        +load(savefile) Pair~Profile, Integer~
+        +create(profileName, slot) Pair~Profile, Integer~
+        +fetch() List~Savefile~
+        +save(slot, profile) void
+        -getPath(save) String
+        -ensureDirectoryExists() void
+        -parseSavefile(file) Savefile
+    }
+    
+    class Savefile {
+        -String name
+        -Long date
+        -int slot
+        +Savefile(name, date, slot)
+        +fromString(savefileString) Savefile
+        +toString() String
+        +getName() String
+        +getDate() Long
+        +getSlot() int
+        +getDisplayName() String
+        +getDisplayDate() String
+        +createName() String
+    }
+    
+    class FileLoader {
+        +readClass(class, path, location) T
+        +writeClass(object, path, location) void
+    }
+    
+    class Profile {
+        +getName() String
+        +getWallet() Wallet
+        +getInventory() Inventory
+        +getStatistics() Statistics
+    }
+    
+    Persistence --> FileLoader : uses
+    Persistence --> Savefile : manages
+    Persistence --> Profile : loads/saves
 ```
-<savename>$<unixtimestamp>.json
+
+## Usage
+
+### Key Public Methods
+
+**`load(Savefile savefile)`** - Loads a profile from a specific savefile. Use this to restore a player's progress from a previous session.
+
+**`create(String profileName, int slot)`** - Creates a new profile with the specified name and saves it to the given slot. Use this when starting a new game.
+
+**`fetch()`** - Retrieves all available savefiles organized by slot. Use this to display the save/load menu with available saves.
+
+**`save(int slot, Profile profile)`** - Saves a profile to a specific slot. Use this to persist the current game state.
+
+### Savefile Methods
+
+**`getName()`** - Gets the raw name of the savefile. Use this for internal operations.
+
+**`getDisplayName()`** - Gets the display name (shows "Autosave" for UUID-based names). Use this for UI display.
+
+**`getDate()`** - Gets the timestamp of the savefile. Use this for sorting by date.
+
+**`getDisplayDate()`** - Gets a formatted date string. Use this for UI display.
+
+**`getSlot()`** - Gets the slot number (1-3). Use this to organize saves by slot.
+
+**`createName()`** - Creates a unique UUID name. Use this for autosave functionality.
+
+### Example Usage
+
+```java
+// Create a new profile
+Pair<Profile, Integer> result = Persistence.create("Player1", 1);
+Profile newProfile = result.getKey();
+int slot = result.getValue();
+
+// Load an existing save
+Savefile savefile = new Savefile("Player1", 1234567890L, 1);
+Pair<Profile, Integer> loaded = Persistence.load(savefile);
+Profile loadedProfile = loaded.getKey();
+
+// Get all available saves
+List<Savefile> saves = Persistence.fetch();
+for (int i = 0; i < saves.size(); i++) {
+    Savefile save = saves.get(i);
+    if (save != null) {
+        System.out.println("Slot " + (i+1) + ": " + save.getDisplayName());
+    }
+}
+
+// Save current profile
+Persistence.save(1, currentProfile);
 ```
-There are a max of three of these files that can be stored, indicative of the three slots on the menus. These files have the class Savefile for instantiation when needing to be loaded and analysed.
 
-### Methods
+## File Format
 
-`fetch()`: used to obtain a list of savefiles\
-`delete(savefile)`: used to delete a savefile\
-`load(savefile)`: used to load a specific savefile into the current game's profile\
-`load()`: used to create a new profile - also creates an autosave in the background\
-`save()`: saves the current profile\
-`profile()`: getter for the currently loaded profile, null if not loaded\
-`getPath()` & `ensureDirectoryExists()`: helper methods for I/O
+Save files are stored in the format: `<profilename>$<unixtimestamp>$<slot>.json`
 
-SaveFiles also have a number of methods that can be used for various purposes:
+Example: `Player1$1703123456789$1.json`
 
-`getName()` & `getDate()`: getters for the savefile attributes\
-`getDisplayName()` & `getDisplayDate()`: returns pretty versions of the attributes. Returns "autosave" for any UUID save files.
-`createName()`: creates a UUID for the name of the savefile when not chosen by user.
+This format allows for:
+- Easy identification of save files
+- Chronological sorting by timestamp
+- Slot-based organization
+- Automatic cleanup of old saves in the same slot
 
-### Implementation (UML Diagram)
+## Testing
 
-<img width="854" height="650" alt="Persistence Class" src="https://github.com/user-attachments/assets/25bfce27-0fd0-4f0e-a40e-465a73791930" />
-
-### Testing Plan
-
-#### SaveFileTest.java
-These tests verify the core functionality of the Savefile class, including object construction, serialization/deserialization from strings, and display formatting. They ensure proper handling of both UUID-based autosaves and regular named saves, while validating date formatting and string conversion operations.
-
-**Test breakdown:**
-
-- `testConstructor()`: Verifies that the constructor correctly stores the provided name and date values
-- `testFromStringValid()`: Tests successful deserialization of a properly formatted string into a Savefile object
-- `testToString()`: Validates that object serialization produces the expected string format with name and date separated by '$'
-- `testGetDisplayNameWithUUID()`: Confirms that UUID-based names are displayed as "Autosave" instead of the raw UUID string
-- `testGetDisplayNameWithRegularName()`: Ensures regular non-UUID names are displayed unchanged
-- `testGetDisplayDate()`: Verifies that timestamp conversion produces a human-readable date format in the expected pattern
-
-#### PersistenceTest.java 
-These tests verify the Persistence class's ability to handle game save operations, including loading profiles from save files, saving current game state, and fetching available save files. They focus on proper file path construction, external storage interaction, and integration with the FileLoader utility.
-
-**Test breakdown:**
-
-- `testProfile()`: Verifies that the loaded profile is correctly stored and accessible via the profile() method after a load operation
-- `testLoad()`: Tests that loading a savefile constructs the correct file path and properly retrieves the profile using FileLoader
-- `testSave()`: Ensures that saving the current profile creates a properly formatted filename with timestamp and writes to external storage
-- `testFetch()`: Validates that the system can retrieve and parse save file metadata from the external storage directory
+The Persistence system includes comprehensive unit testing through `PersistenceTest` and `SavefileTest` classes. The tests cover profile loading and saving operations, savefile parsing and validation, display formatting for both UUID and regular names, and error handling for invalid file formats. The testing ensures reliable save/load functionality and proper handling of edge cases like missing files and corrupted data.

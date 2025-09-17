@@ -1,44 +1,140 @@
-# Profile
+# Profile System
 
-The Profile system acts as the persistent storage of a player’s progression data. The profile serves as the backbone for out-of-game progression by storing all relevant information about the player’s state across sessions. Basically just a registry or facility to handle things such as the player’s inventory, skills, achievements, stats, unlocked defenses, progression and wallet.
+## Introduction
 
-### Implementation
+The Profile system serves as the central data container for all player progression and persistent data across game sessions. It acts as a registry that manages the player's wallet, inventory, skills, achievements, statistics, arsenal, and current level information. The profile is the backbone of the game's progression system, ensuring that player data persists between sessions and can be easily accessed throughout the game.
 
-The Profile is a Class that is instantiated either with a default value set or with values coming from the Persistence system from a Savefile. It stores a name, a Wallet, Skills, an Inventory, Achievements and Statistics. It will later likely store an Arsenal of unlocked defenses and a Progression class to maintain track of their progression through the game. 
+## Key Components
 
-### Visual Interface
+* **`Profile` class**: Core data container for all player progression information
+* **`Wallet` integration**: Manages player currency and skill points
+* **`Inventory` integration**: Tracks collected items
+* **`Statistics` integration**: Records player achievements and statistics
+* **`Arsenal` integration**: Manages unlocked defence structures
+* **`SkillSet` integration**: Handles skill tree progression
 
-<img width="630" height="390" alt="image" src="https://github.com/user-attachments/assets/288ea70d-157e-45ea-b723-354bf71a3a79" />
+## Implementation
+
+The Profile system uses a composition pattern where the Profile class contains instances of various progression systems. It supports both default initialization for new players and parameterized construction for loading saved data. The system integrates with the Persistence layer for save/load operations and provides a centralized interface for accessing all player-related data throughout the game.
+
+```mermaid
+classDiagram
+    class Profile {
+        -String name
+        -Wallet wallet
+        -Inventory inventory
+        -SkillSet skillset
+        -Statistics statistics
+        -Arsenal arsenal
+        -String currentLevel
+        +Profile()
+        +Profile(name, wallet, inventory, skillset, statistics, arsenal, currentLevel)
+        +getName() String
+        +setName(name) void
+        +getCurrentLevel() String
+        +setCurrentLevel(currentLevel) void
+        +getWallet() Wallet
+        +getInventory() Inventory
+        +getSkillset() SkillSet
+        +getStatistics() Statistics
+        +getArsenal() Arsenal
+    }
+    
+    class Wallet {
+        +getCoins() int
+        +addCoins(amount) void
+        +getSkillPoints() int
+        +addSkillPoints(amount) void
+    }
+    
+    class Inventory {
+        +addItem(itemKey) void
+        +removeItem(itemKey) void
+        +contains(itemKey) boolean
+        +getKeys() List~String~
+    }
+    
+    class Statistics {
+        +getStatistic(key) int
+        +setStatistic(key, value) void
+        +incrementStatistic(key) void
+        +isAchievementUnlocked(key) boolean
+    }
+    
+    class Arsenal {
+        +unlockDefence(defenceKey) void
+        +lockDefence(defenceKey) void
+        +contains(defenceKey) boolean
+        +getKeys() List~String~
+    }
+    
+    class SkillSet {
+        +getUnlockedSkills() List~String~
+        +unlockSkill(skillKey) void
+    }
+    
+    Profile --> Wallet : contains
+    Profile --> Inventory : contains
+    Profile --> Statistics : contains
+    Profile --> Arsenal : contains
+    Profile --> SkillSet : contains
+```
+
+## Usage
+
+### Key Public Methods
+
+**`getName()`** - Gets the player's profile name. Use this for display purposes and save file identification.
+
+**`setName(String name)`** - Sets the player's profile name. Use this when creating a new profile or updating the name.
+
+**`getCurrentLevel()`** - Gets the player's current level identifier. Use this to determine which level to load.
+
+**`setCurrentLevel(String currentLevel)`** - Sets the player's current level. Use this when progressing through levels.
+
+**`getWallet()`** - Gets the player's wallet for currency management. Use this to access coins and skill points.
+
+**`getInventory()`** - Gets the player's inventory for item management. Use this to add/remove items.
+
+**`getStatistics()`** - Gets the player's statistics for tracking progress. Use this for achievement systems.
+
+**`getArsenal()`** - Gets the player's arsenal for defence management. Use this to check unlocked defences.
+
+**`getSkillset()`** - Gets the player's skill set for skill tree management. Use this for skill progression.
+
+### Example Usage
+
+```java
+// Get profile from ProfileService
+Profile profile = ServiceLocator.getProfileService().getProfile();
+
+// Access player data
+String playerName = profile.getName();
+int coins = profile.getWallet().getCoins();
+boolean hasSword = profile.getInventory().contains("sword");
+
+// Update player data
+profile.getWallet().addCoins(100);
+profile.getInventory().addItem("potion");
+profile.getStatistics().incrementStatistic("enemiesKilled");
+
+// Check progression
+if (profile.getArsenal().contains("turret")) {
+    // Player can place turrets
+}
+
+// Update level progress
+profile.setCurrentLevel("level2");
+```
+
+## Visual Interface
+
+The Profile system is accessible through the main game interface:
+
+<img width="630" height="390" alt="Profile Interface" src="https://github.com/user-attachments/assets/288ea70d-157e-45ea-b723-354bf71a3a79" />
 
 Accessed by pressing the profile icon from the main map screen (created in `HudDisplay`).
 
-### Interface
+## Testing
 
-In order to access the inventory, wallet etc. you have to interface through the profile. ie:
-```
-Persistence.profile().wallet().getCoins()
-```
-### Methods
-- `getName()`: Returns the name of the profile.  
-- `setName(String name)`: Updates the profile’s name.  
-- `wallet()`: Retrieves the profile’s wallet.  
-- `inventory()`: Retrieves the profile’s inventory.  
-- `skillset()`: Retrieves the profile’s skill set.  
-- `achievements()`: Retrieves the profile’s achievement manager.  
-- `statistics()`: Retrieves the profile’s statistics.  
-
-### UML Diagram
-
-<img width="890" height="700" alt="Profile" src="https://github.com/user-attachments/assets/45f26bb6-3a45-427d-a3f9-82a631475a8c" />
-
-### Testing Plan
-
-#### ProfileTest.java
-
-These tests verify the `Profile` class's ability to correctly initialize, store, and update player profile information, including wallet balances, inventory, skills, achievements, and statistics. They ensure both default and parameterized constructors work as intended, and that setter methods update state properly.
-
-**Test breakdown:**
-
-* `testProfileDefaultConstructor()`: Verifies that a profile created with the default constructor initializes with non-null values for all components, sets a default player name, and starts the wallet with 100 coins and 10 skill points.
-* `testProfileParameterizedConstructor()`: Tests that a profile created with explicit parameters (name, wallet, inventory, skillset, achievements, statistics) correctly stores those values and reflects the expected wallet state.
-* `testProfileSetName()`: Ensures that calling `setName()` updates the profile’s name field correctly and can be retrieved using `getName()`.
+The Profile system includes comprehensive unit testing through `ProfileTest` class, covering both default and parameterized constructor initialization, proper storage and retrieval of all component data, and setter method functionality. The tests verify that all progression systems (wallet, inventory, statistics, arsenal, skillset) are correctly initialized and accessible through the Profile interface, ensuring reliable data management across different game scenarios.
