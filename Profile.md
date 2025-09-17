@@ -7,11 +7,6 @@ The Profile system serves as the central data container for all player progressi
 ## Key Components
 
 * **`Profile` class**: Core data container for all player progression information
-* **`Wallet` integration**: Manages player currency and skill points
-* **`Inventory` integration**: Tracks collected items
-* **`Statistics` integration**: Records player achievements and statistics
-* **`Arsenal` integration**: Manages unlocked defence structures
-* **`SkillSet` integration**: Handles skill tree progression
 
 ## Implementation
 
