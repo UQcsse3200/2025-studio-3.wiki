@@ -27,3 +27,11 @@ Two new mini games were developed and integrated into the existing game framewor
 * `CollisionComponent` : Handles collision detection between the ball, paddle, and walls, applying vector reflections for realistic bounces.
 * `PaddleComponent` :  Defines paddle properties such as size, position, and movement constraints.
 * ` PaddleInputComponent` :Captures player input (keys) and updates paddle movement accordingly.
+
+### Implementation
+
+* Ball movement uses velocity reversal on walls and paddle collisions to simulate bouncing mechanics.
+* Paddle input is processed frame-by-frame via PaddleInputComponent for responsive horizontal movement.
+* Score increments when the ball hits walls or the paddle; the number of successful paddle hits is tracked in BallComponent.
+* Game-over occurs when the ball falls below the paddle. Upon game-over, WallPongGameOverScreen is shown with score, survival time, and paddle hit count.
+* UI elements for score and survival time are displayed during gameplay using LibGDX Labels.
