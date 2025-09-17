@@ -1,67 +1,112 @@
-The Statistics system will involve keeping track of a player's various game statistics to be viewable by the player and in order to inform unlocking of `Achievements`.
+# Statistics System
 
-# Key Components
+## Introduction
 
-* `Statistics` class: functionality for storing and updating statistics as the game progresses.
-* `StatisticsDisplay` class: UI component that renders a table of player Statistics on screen.
-* `StatisticsScreen` class: [Game Screen](Game-Screens) containing the player's `Statistics`.
-* Statistics button and listener implemented within `ProfileDisplay` and `ProfileDisplayActions`
+The Statistics system is a comprehensive tracking and achievement management system that monitors player progress throughout the game. It maintains cumulative data such as enemies killed, shots fired, levels completed, coins collected, and skill points earned. The system automatically unlocks achievements when players reach specific milestones and integrates with the game's progression systems to reward players with skill points and display achievement notifications.
 
-# Design
+## Key Components
 
-The current Statistics Screen design is based off the base Settings Screen:
+* **`Statistics` class**: Core data management for storing and updating player statistics with automatic achievement checking
+* **`StatisticsDisplay` class**: UI component that renders a formatted table of player statistics on screen
+* **`StatisticsScreen` class**: Game screen containing the statistics display with navigation controls
+* **Achievement integration**: Automatic achievement unlocking based on statistic thresholds
+* **Profile integration**: Statistics are linked to player profiles for persistence across sessions
+* **Dialog service integration**: Achievement popup notifications when milestones are reached
 
-<img width="633" height="418" alt="Settings Screen" src="https://github.com/user-attachments/assets/72f3406a-5f8b-451f-88ea-cf169ecfbde1" />
+## Implementation
 
-# Implementation
+The Statistics system follows a modular architecture where the core `Statistics` class manages data persistence and achievement logic, while UI components handle presentation. The system integrates with the game's service locator pattern to access configuration services for achievement definitions and dialog services for notifications. Statistics are automatically initialized with default values and can be updated through various methods that trigger achievement checks. The system uses a HashMap for efficient statistic storage and an ArrayList for tracking unlocked achievements.
 
-* `Statistics` is initialised in the `Profile` class upon creation of new user.
-* `Statistics` are updated as the player progresses through the game:
-    * `kills` is to be updated each time a player kills an `Enemy Robot` in-level
-    * `shotsFired` is to be updated each time each player's `Defence` entity shoots in-level
-    * `levelsPassed` is to be updated each level a player successfully completes
-    * `numDefencesUnlocked` is to be updated each time a player receives access to a new `Defence`
-    * `totalCoinsEarned` is to be updated each time a player earns coins in the game (at the same time the coins are added to the `Wallet`)
-* `Statistics` are utilised by the `Achievements` class to inform various achievements a player can complete (which in turn grant `skillsPoints` to the player to unlock `Skills`).
-* `Statistics` are viewable on the `StatisticsScreen` by the player which is accessible via the `ProfileScreen`.
+```mermaid
+classDiagram
+    class Statistics {
+        -Map~String, Integer~ stats
+        -List~String~ achievements
+        +Statistics()
+        +Statistics(stats, achievements)
+        +getStatistic(key) int
+        +getAllStatistics() Map
+        +setStatistic(key, value) void
+        +incrementStatistic(key, amount) void
+        +isAchievementUnlocked(key) boolean
+        -checkAchievements(key, value) void
+        -unlockAchievement(key, config) void
+    }
+    
+    class StatisticsDisplay {
+        -GdxGame game
+        -Table rootTable
+        +StatisticsDisplay(game)
+        +create() void
+        -addActors() void
+        -makeStatisticsTable() Table
+    }
+    
+    class StatisticsScreen {
+        -GdxGame game
+        +StatisticsScreen(game)
+        +create() void
+        -createUI() void
+    }
+    
+    class ConfigService {
+        +getAchievementConfigs() Map
+    }
+    
+    class DialogService {
+        +achievement(name, desc, points, tier) void
+    }
+    
+    class Profile {
+        +getStatistics() Statistics
+    }
+    
+    Statistics --> ConfigService : uses
+    Statistics --> DialogService : uses
+    Statistics --> Profile : belongs to
+    StatisticsDisplay --> Statistics : displays
+    StatisticsScreen --> StatisticsDisplay : contains
+```
 
-# Usage
+## Usage
 
-* `Statistics` can be updated as follows:
-    * `kills` can be updated with `setKills(int kills)` or increased by 1 with `increaseKills()`
-    * `shotsFired` can be updated with `setShotsFired(int shotsFired)` or increased by 1 with `increaseShotsFired()`
-    * `levelsPassed` can be updated with `setLevelsPassed(int levelsPassed)` or increased by 1 with `increaseLevelsPassed()`
-    * `numDefencesUnlocked` can be updated with `setNumDefencesUnlocked(int numDefencesUnlocked)`, increased by 1 with `increaseNumDefencesUnlocked()`, or increased by a set number with `increaseNumDefencesUnlockedBySpecific(int extraDefences)`
-    * `totalCoinsEarned` can be updated with `setTotalCoinsEarned(int totalCoinsEarned)`, increased by 1 with `increaseTotalCoinsEarned()`, or increased by a set number with `increaseTotalCoinsEarnedBySpecific(int extraCoins)`
-* `StatisticsScreen` can be implemented from another screen via a button as follows:
+### Key Public Methods
 
-    * After creating a 'Statistics' button in your screen display class, add a listener:
-    ```
-        [statisticsBtn].addListener(
-            new ChangeListener() {
-            @Override
-              public void changed(ChangeEvent changeEvent, Actor actor) {
-              logger.debug("Statistics button clicked");
-              entity.getEvents().trigger("statistics");
-            }
-        });
-    ```
-    * In your screen actions class, add the listener in your create() function:
-    ```
-        entity.getEvents().addListener("statistics", this::onStatistics);
-    ```
-    * In the same class add a method to switch the screen to the StatisticsScreen:
-    ```
-        private void onStatistics() {
-            logger.info("Launching statistics screen");
-            game.setScreen(GdxGame.ScreenType.STATISTICS);
-        }
-    ```
+**`getStatistic(String key)`** - Retrieves the current value of a specific statistic. Use this to display current progress or check milestone thresholds.
 
-# Testing
+**`setStatistic(String key, int newValue)`** - Sets a statistic to a specific value and triggers achievement checks. Use this when you know the exact value to set.
 
-See [Statistics System Test Plan](Statistics-System-Test-Plan)
+**`incrementStatistic(String key, int amount)`** - Increases a statistic by a specified amount and triggers achievement checks. Use this for cumulative updates like adding coins or counting kills.
 
-# UML Diagrams
+**`incrementStatistic(String key)`** - Increments a statistic by 1. Use this for simple counting operations.
 
-<img width="569" height="800" alt="CleanShot 2025-09-02 at 21 56 18" src="https://github.com/user-attachments/assets/a970d143-53af-4509-84bc-73c25fb32bcc" />
+**`getAllStatistics()`** - Returns a copy of all current statistics. Use this for displaying complete statistics tables or saving game state.
+
+**`isAchievementUnlocked(String achievementKey)`** - Checks if a specific achievement has been unlocked. Use this to conditionally display achievement-related UI elements.
+
+**`getUnlockedAchievements()`** - Returns a list of all unlocked achievement keys. Use this to display the player's achievement progress.
+
+### Example Usage
+
+```java
+// Get player statistics
+Statistics stats = ServiceLocator.getProfileService().getProfile().getStatistics();
+
+// Track enemy kills
+stats.incrementStatistic("enemiesKilled");
+
+// Track coins collected
+stats.incrementStatistic("coinsCollected", 50);
+
+// Check achievement status
+if (stats.isAchievementUnlocked("firstKill")) {
+    // Show special UI for first kill achievement
+}
+
+// Display all statistics
+Map<String, Integer> allStats = stats.getAllStatistics();
+```
+
+## Testing
+
+The Statistics system includes comprehensive unit testing through `StatisticsTest` class, covering constructor initialization, statistic updates, achievement unlocking logic, and edge cases like null inputs and negative values. Visual testing was conducted to verify the `StatisticsScreen` displays correctly with proper layout and navigation. Integration testing involved running the complete game flow to ensure statistics update properly during gameplay and that achievement notifications appear correctly when milestones are reached. The test suite validates both the core functionality and the user interface components, ensuring reliable operation across different game scenarios.
