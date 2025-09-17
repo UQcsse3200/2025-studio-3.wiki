@@ -8,7 +8,7 @@ The aim of game areas is to make it easy to create different levels for the Plan
 
 # Class UML Diagram
 
-<img width="672" height="517" alt="LevelGameGridUML" src="https://github.com/user-attachments/assets/fda53dff-bb7e-4c06-89cc-7a1fb85afc6a" />
+<img width="650" height="473" alt="LevelGameGridUML" src="https://github.com/user-attachments/assets/636dd9ff-ce08-4a01-a193-56ce237a5398" />
 
 
 # Creating and Using
