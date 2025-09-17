@@ -71,17 +71,19 @@ Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, wit
 
 ## Game Testing
 
-Initial testing of LevelGameArea was conducted visually by running the program. Images and Videos of testing are provided below.
+The base level game config was tested by changing the default map file path before the game is run.
 
-1. Confirming location and scale of map, grid and inventory at various resolutions
+Level 1 Map:
 
 <img width="600" alt="Level 1 Map" src="https://github.com/user-attachments/assets/daafceec-3c90-4403-a8fd-5220f3eaab72" />
 
+Level 2 Map:
+
 <img width="600" alt="Level 2 Map" src="https://github.com/user-attachments/assets/99ae6ea2-eb55-452c-9a4e-b9fa504569af" />
 
-2. Click handlers for left and right click, on both inventory and grid and logic to control selection and placement.
+2. The video below presents the drag and drop feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit.
 
-https://github.com/user-attachments/assets/264edaf6-2d88-4524-a2c2-dc4cd2fe8a63
+https://github.com/user-attachments/assets/af181cbc-ec7c-4a47-9705-b5257a4a83a1
 
 
 
