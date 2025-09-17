@@ -27,8 +27,8 @@
   * [Shop](Shop)
   * [Items](Items)
   * [Skill Tree](Skill-Tree)
-  * [Arsenal](Arsenal-System)
-  * [Inventory](Inventory-System)
+  * [Arsenal](Arsenal)
+  * [Inventory](Inventory)
 
 </details>
 
