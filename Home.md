@@ -22,6 +22,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [Items](Items)
   * [Skill Tree](Skill-Tree)
   * [Achievements System](Achievements-System)
+  * [Item Effects Service](Item-Effects-Service)
 * [Currency](Currency)
 * [Attacking System](Attacking-System)
 * [Service Locator](Service-Locator)
