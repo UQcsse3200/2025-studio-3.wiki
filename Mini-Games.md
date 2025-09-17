@@ -8,9 +8,9 @@ Two new mini games were developed and integrated into the existing game framewor
 
 ## Key Components
 
-*###  Lane System: Predefined paths (usually 3–5 lanes) for player movement.
-*###  Player Controller: Handles lane-switching inputs (e.g., left/right arrow keys or swipe gestures).
-* ### Obstacle Spawner: Periodically generates obstacles at random lanes and speeds.
-* ### Collision Detection: Detects when the player collides with an obstacle (game over) or collects a pickup.
-* ### Scoring System: Increments score based on time survived or items collected.
-* ### Difficulty Scaling: Obstacle speed and spawn frequency increase over time.
+* `Lane System`: Predefined paths (usually 3–5 lanes) for player movement.
+* `Player Controller`: Handles lane-switching inputs (e.g., left/right arrow keys or swipe gestures).
+* `Obstacle Spawner`: Periodically generates obstacles at random lanes and speeds.
+* `Collision Detection`: Detects when the player collides with an obstacle (game over) or collects a pickup.
+* `Scoring System`: Increments score based on time survived or items collected.
+* `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
