@@ -64,10 +64,6 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
 
 ## Testing
 
-This section documents the **actual unit tests** currently in the repo for the slot machine, how to run them, what they guarantee about our logic, and what to add next.
-
----
-
 ### 1) Current Unit Tests — `SlotEngineTest`
 
 **Location:** `com.csse3200.game.components.slot.SlotEngineTest`  
