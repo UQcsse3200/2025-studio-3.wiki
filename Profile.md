@@ -1,4 +1,4 @@
-# Profile System
+# Profile
 
 ## Introduction
 
