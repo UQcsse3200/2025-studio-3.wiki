@@ -1,15 +1,12 @@
-# ProfileService System
+# Profile Service
 
 ## Introduction
 
-The ProfileService system provides a centralized service-based interface for managing player profiles and save operations. It acts as a wrapper around the Persistence layer, offering a clean service-oriented API for profile creation, loading, saving, and management. The service maintains the current active profile state and provides methods for slot-based save management, making it easier for other systems to interact with player data.
+The Profile Service provides a centralized service-based interface for managing player profiles and save operations. It acts as a wrapper around the Persistence layer, offering a clean service-oriented API for profile creation, loading, saving, and management. The service maintains the current active profile state and provides methods for slot-based save management, making it easier for other systems to interact with player data.
 
 ## Key Components
 
 * **`ProfileService` class**: Core service for profile management and save operations
-* **`Persistence` integration**: Handles actual file I/O operations through the Persistence layer
-* **`Savefile` integration**: Manages save file metadata and organization
-* **`Profile` integration**: Maintains the current active profile state
 
 ## Implementation
 
