@@ -10,7 +10,7 @@ The Profile Service provides a centralized service-based interface for managing 
 
 ## Implementation
 
-The ProfileService follows a service-oriented architecture where it maintains the current profile state and provides a clean interface for all profile-related operations. It wraps the static Persistence methods with instance-based operations, tracks the active profile and current slot, and provides validation for slot-based operations. The service integrates with the ServiceLocator pattern for easy access throughout the game.
+The Profile Service follows a service-oriented architecture where it maintains the current profile state and provides a clean interface for all profile-related operations. It wraps the static Persistence methods with instance-based operations, tracks the active profile and current slot, and provides validation for slot-based operations. The service integrates with the ServiceLocator pattern for easy access throughout the game.
 
 ```mermaid
 classDiagram
@@ -121,7 +121,7 @@ System.out.println("Used slots: " + usedSlots + "/3");
 
 ## Service Integration
 
-The ProfileService integrates with the ServiceLocator pattern and should be registered during game initialization:
+The Profile Service integrates with the ServiceLocator and should be registered during game initialization:
 
 ```java
 // Register the service
@@ -141,4 +141,4 @@ The service includes proper error handling for common scenarios:
 
 ## Testing
 
-The ProfileService system includes comprehensive unit testing through `ProfileServiceTest` class, covering profile creation and loading operations, save functionality across different slots, slot management and validation, and error handling for edge cases. The tests use mocking to isolate the service from file I/O operations and verify that all profile management operations work correctly with proper state tracking and validation.
+The Profile Service includes comprehensive unit testing through `ProfileServiceTest` class, covering profile creation and loading operations, save functionality across different slots, slot management and validation, and error handling for edge cases. The tests use mocking to isolate the service from file I/O operations and verify that all profile management operations work correctly with proper state tracking and validation.
