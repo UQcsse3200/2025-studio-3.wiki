@@ -2,12 +2,12 @@
 
 The aim of this implementation is to simplify the map loading process by cutting away the tiling logic.
 
-<img width="576" height="256" alt="level-1-map-v1" src="https://github.com/user-attachments/assets/3cd63e3f-c96f-4a3f-8901-2bd1ef7bd840" />
+<img width="600" alt="Level 1 Map" src="https://github.com/user-attachments/assets/daafceec-3c90-4403-a8fd-5220f3eaab72" />
 
 
 # Creating and Using
 
-To create the map as a single image
+This method generates the game map as a single image entity, scaling it to match the specified world dimensions and optionally positioning it either at the bottom-left corner or centered in the world. It returns the fully prepared entity ready for rendering in the game.
 
 ``` public Entity createLevelOneMap(float worldWidth, float worldHeight, boolean bottomLeft) {
     // Ensure the texture is loaded
