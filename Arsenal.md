@@ -1,4 +1,4 @@
-# Arsenal System
+# Arsenal
 
 ## Introduction
 
