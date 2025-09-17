@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The Profile system serves as the central data container for all player progression and persistent data across game sessions. It acts as a registry that manages the player's wallet, inventory, skills, achievements, statistics, arsenal, and current level information. The profile is the backbone of the game's progression system, ensuring that player data persists between sessions and can be easily accessed throughout the game.
+The Profile serves as the central data container for all player progression and persistent data across game sessions. It acts as a registry that manages the player's wallet, inventory, skills, achievements, statistics, arsenal, and current level information. The profile is the backbone of the game's progression system, ensuring that player data persists between sessions and can be easily accessed throughout the game.
 
 ## Key Components
 
@@ -121,14 +121,6 @@ if (profile.getArsenal().contains("turret")) {
 // Update level progress
 profile.setCurrentLevel("level2");
 ```
-
-## Visual Interface
-
-The Profile system is accessible through the main game interface:
-
-<img width="630" height="390" alt="Profile Interface" src="https://github.com/user-attachments/assets/288ea70d-157e-45ea-b723-354bf71a3a79" />
-
-Accessed by pressing the profile icon from the main map screen (created in `HudDisplay`).
 
 ## Testing
 
