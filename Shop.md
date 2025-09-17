@@ -1,71 +1,138 @@
-# Shop
+# Shop System
 
-Shop allows players to purchase items. These are stored in an inventory once purchased. This interfaces with the wallet to confirm the cost is within the number of coins the player has.
+## Introduction
 
-## Visuals
+The Shop system provides a user interface for players to purchase items using their in-game currency. It displays a rotating selection of items with randomized availability, handles purchase transactions through wallet integration, and manages the transfer of purchased items to the player's inventory. The system ensures proper currency validation and provides visual feedback for successful purchases and insufficient funds.
 
-<img width="625" height="390" alt="Screenshot 2025-09-02 at 7 25 30 pm" src="https://github.com/user-attachments/assets/57f1736e-120c-486f-913b-6e1cb0d4a30f" />
+## Key Components
 
-<img width="625" height="390" alt="Screenshot 2025-09-02 at 10 02 41 pm" src="https://github.com/user-attachments/assets/0a9d1333-4655-4878-a005-ea014dc49802" />
+* **`ShopScreen` class**: Main game screen containing the shop interface
+* **`ShopDisplay` class**: UI component that renders the shop interface and item selection
+* **`ShopActions` class**: Handles user interactions and navigation within the shop
+* **`ShopRandomizer` class**: Utility for generating randomized item selections
+* **`ItemRegistry` class**: Central catalog of available items with metadata
 
-## Core Classes
+## Implementation
 
-### `Inventory` Class
+The Shop system follows a screen-based architecture where the ShopScreen manages the overall shop experience, while ShopDisplay handles the visual presentation of items and currency. The system uses a randomization approach to provide varied item selections, integrates with the Wallet system for currency validation, and connects to the Inventory system for item storage. The ItemRegistry provides a centralized catalog of available items with their associated metadata and asset paths.
 
-The `Inventory` class is a simple container that manages a list of `Item` objects owned by the player.
-
-#### Methods
-| Method | Return Type | Description |
-| :--- | :--- | :--- |
-| `Inventory()` | - | Constructor. Initialises an empty list of items. |
-| `addItem(Item item)` | `void` | Adds the specified `Item` to the inventory. |
-| `removeItem(Item item)` | `void` | Removes the specified `Item` from the inventory. |
-| `get()` | `List<Item>` | **Getter.** Returns the entire list of items in the inventory. |
-| `getItem(String itemName)` | `Item` | Searches for and returns an item by its exact name. Returns `null` if no item is found. |
-
-#### Usage Example
-```java
-// Getting the player's inventory from their profile
-Inventory playerInventory = Persistence.profile().inventory();
-
-// Adding a new coffee item (assuming you have a reference to it)
-playerInventory.addItem(coffeeItem);
-
-// Getting a specific item
-Item grenade = playerInventory.getItem("grenade");
-if (grenade != null) {
-    // Use the grenade
-    playerInventory.removeItem(grenade);
-}
+```mermaid
+classDiagram
+    class ShopScreen {
+        -GdxGame game
+        -Renderer renderer
+        -String[] shopTextures
+        -String[] itemTextures
+        +ShopScreen(game)
+        +render(delta) void
+        +resize(width, height) void
+        +dispose() void
+        -loadAssets() void
+        -createUI() void
+    }
+    
+    class ShopDisplay {
+        -ImageButton[] itemSlots
+        -String[] itemKeys
+        -Label timerLabel
+        -Table mainTable
+        -ImageButton closeButton
+        +ShopDisplay()
+        +create() void
+        +update() void
+        -addActors() void
+        -createShopUI() void
+        -updateTimer() void
+    }
+    
+    class ShopActions {
+        -GdxGame game
+        +ShopActions(game)
+        +create() void
+        -onBack() void
+    }
+    
+    class ShopRandomizer {
+        +getShopItemIndexes(seed, min, max, dateTime) int[]
+    }
+    
+    class ItemRegistry {
+        +ITEMS ItemEntry[]
+        +ItemEntry record
+    }
+    
+    class Wallet {
+        +getCoins() int
+        +purchaseShopItem(cost) boolean
+    }
+    
+    class Inventory {
+        +addItem(itemKey) void
+        +contains(itemKey) boolean
+    }
+    
+    ShopScreen --> ShopDisplay : contains
+    ShopScreen --> ShopActions : contains
+    ShopDisplay --> ShopRandomizer : uses
+    ShopDisplay --> ItemRegistry : uses
+    ShopDisplay --> Wallet : validates purchases
+    ShopDisplay --> Inventory : adds purchased items
 ```
 
-### `ItemRegistry` Class
+## Usage
 
-The `ItemRegistry` is a **singleton-like** utility class that acts as a central catalog for all items available in the game. It uses a public static array to define each item's key, object instance, and associated image asset path.
+### Key Public Methods
 
-#### Inner Class: `ItemEntry`
-A record holding the data for a single item type.
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `key` | `String` | A unique identifier for the item (e.g., `"nuke"`). |
-| `item` | `Item` | An instance of the item's component (e.g., `NukeComponent`). |
-| `assetPath` | `String` | The file path to the item's texture/image. |
+**`ShopScreen(GdxGame game)`** - Creates a new shop screen instance. Use this to initialize the shop interface.
 
-#### Usage Example
-The registry is primarily used by other systems (like the Shop) to load textures and get item references.
+**`ShopDisplay()`** - Creates the shop display component. Use this to render the shop UI elements.
+
+**`ShopActions(GdxGame game)`** - Creates shop action handlers. Use this to manage user interactions.
+
+**`ShopRandomizer.getShopItemIndexes(String seed, int min, int max, LocalDateTime dateTime)`** - Generates randomized item indexes for shop selection. Use this to create varied item offerings.
+
+**`ItemRegistry.ITEMS`** - Access the static array of available items. Use this to iterate through all purchasable items.
+
+### Example Usage
+
 ```java
-// Loop through all items to load their textures
+// Create shop screen
+ShopScreen shopScreen = new ShopScreen(game);
+
+// Access shop display
+ShopDisplay display = new ShopDisplay();
+display.create();
+
+// Generate random shop items
+int[] itemIndexes = ShopRandomizer.getShopItemIndexes("player123", 0, 10, LocalDateTime.now());
+
+// Access item registry
 for (ItemRegistry.ItemEntry entry : ItemRegistry.ITEMS) {
-    String path = entry.assetPath();
-    // ... load the texture from 'path'
+    String itemKey = entry.key();
+    String assetPath = entry.assetPath();
+    // Load item texture and display
 }
 
-// Get a random item for the shop
-Random random = new Random();
-ItemRegistry.ItemEntry randomEntry = ItemRegistry.ITEMS[random.nextInt(ItemRegistry.ITEMS.length)];
-Item randomItem = randomEntry.item();
+// Check wallet before purchase
+Wallet wallet = ServiceLocator.getProfileService().getProfile().getWallet();
+if (wallet.getCoins() >= itemCost) {
+    boolean success = wallet.purchaseShopItem(itemCost);
+    if (success) {
+        // Add item to inventory
+        Inventory inventory = ServiceLocator.getProfileService().getProfile().getInventory();
+        inventory.addItem(itemKey);
+    }
+}
 ```
 
-#### Test Plan
+## Visual Interface
 
-The Shop was tested by visual testing given much of the underlying functionality is through other aspects such as Wallet and Shop Items which were separately tested. Visual testing was conducted by checking the Shop display and screen looks as expected, as well as opens on the button press from the profile screen. Further, that the coins display decreases upon clicking on an item to purchase it, and that the coins remain at the correct value even when exiting and re-entering the Shop screen, as well as that the purchased item then appears in the Inventory screen.
+The Shop system provides an intuitive interface for item purchasing:
+
+<img width="625" height="390" alt="Shop Interface" src="https://github.com/user-attachments/assets/57f1736e-120c-486f-913b-6e1cb0d4a30f" />
+
+<img width="625" height="390" alt="Shop with Items" src="https://github.com/user-attachments/assets/0a9d1333-4655-4878-a005-ea014dc49802" />
+
+## Testing
+
+The Shop system includes comprehensive testing through `ShopRandomizerTest` for randomization functionality and visual testing for the complete user experience. Unit tests verify that the randomizer generates correct array sizes, maintains index ranges, and provides consistent results with the same seed. Visual testing ensures the shop display renders correctly, purchase transactions work properly with wallet integration, currency updates are reflected accurately, and purchased items appear in the inventory. The testing covers the complete purchase flow from item selection to inventory storage.
