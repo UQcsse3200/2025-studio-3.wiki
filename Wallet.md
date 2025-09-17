@@ -7,9 +7,6 @@ The Wallet system manages a player's in-game currency and skill points, providin
 ## Key Components
 
 * **`Wallet` class**: Core data management for storing and updating coins and skill points
-* **`MainMapNavigationMenu` class**: UI component displaying wallet balance in the top-right corner
-* **`ShopScreen` integration**: Displays wallet balance during item purchases
-* **`SkillTreeScreen` integration**: Shows skill points for skill unlocking
 
 ## Implementation
 
