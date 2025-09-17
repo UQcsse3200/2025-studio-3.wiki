@@ -24,8 +24,6 @@ Place a trigger when the game over condition is met:
 if(gameOver) {
   gameOverEntity.getEvents().trigger("gameOver");
 }
-
-  }
 ```
 
 ## Usages
