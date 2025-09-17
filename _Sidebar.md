@@ -21,7 +21,7 @@
 <details>
   <summary>Progression</summary>
 
-  * [Statistics System](Statistics-System)
+  * [Statistics & Achievements](Statistics-&-Achievements)
   * [Profile](Profile)
   * [Wallet](Wallet)
   * [Shop](Shop)
