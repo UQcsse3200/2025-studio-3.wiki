@@ -10,7 +10,6 @@ The Shop system provides a comprehensive user interface for players to purchase 
 * **`ShopDisplay` class**: Core UI component rendering the shop interface with item slots and timer
 * **`ShopActions` class**: Handles navigation and user interactions within the shop
 * **`ShopRandomizer` class**: Utility for generating randomized item selections based on player and time
-* **`MainMapNavigationMenu` class**: Displays current wallet balance in the shop interface
 
 ## Implementation
 
@@ -130,9 +129,7 @@ display.update(); // Updates countdown timer display
 
 The Shop system provides an intuitive interface with hourly rotating items:
 
-<img width="625" height="390" alt="Shop Interface" src="https://github.com/user-attachments/assets/57f1736e-120c-486f-913b-6e1cb0d4a30f" />
-
-<img width="625" height="390" alt="Shop with Items" src="https://github.com/user-attachments/assets/0a9d1333-4655-4878-a005-ea014dc49802" />
+![CleanShot 2025-09-17 at 00 12 45](https://github.com/user-attachments/assets/cf0117a8-6ca1-40da-bd98-5a7a4cd89eb2)
 
 ## Testing
 
