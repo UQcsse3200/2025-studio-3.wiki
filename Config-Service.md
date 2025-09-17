@@ -165,8 +165,8 @@ public class BaseItemConfig {
 ```
 
 **Important Notes:**
-- Register the service with ServiceLocator in the main game screen
-- Include a separate name attribute within config objects (not just the key)
+- The service is registered as a global service currently
+- Ensure to include a separate name attribute within config objects (not just the key)
 - The service loads all configs at registration but can be extended for deferred loading
 
 ## Testing
