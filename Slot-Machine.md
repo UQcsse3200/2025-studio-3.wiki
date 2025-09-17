@@ -1,8 +1,9 @@
 ## Introduction
 
+A **Hero triple** additionally drops a visual **hero card**，and it should support dragging. Additionally, it can be "planted" on the map (the planting function is to be developed).
 A **special level** entered **from the world map**. Players spin three reels to trigger
 weighted gameplay effects (freeze enemies, fog, destroy, gain/lose resources, summon enemy, etc.).
-A **Hero triple** additionally drops a visual **hero card**.
+
 
 ## Key Components
 
@@ -29,7 +30,7 @@ A **Hero triple** additionally drops a visual **hero card**.
 
 ## Implementation
 
-The slot machine is a stand-alone level you enter from the map. It renders a frame and three reels, spins them with easing, stops sequentially, resolves the outcome by weight, applies a gameplay effect (freeze/destroy/gain/summon…), and optionally drops a hero card when the triple symbol is the hero.
+The slot machine is a stand-alone level you enter from the map. It renders a frame and three reels, spins them with easing, stops sequentially, resolves the outcome by weight, drops a hero card when the triple symbol is the hero, and applies a gameplay effect (freeze/destroy/gain/summon…)
 
 
 1. **Enter Level**：  
@@ -63,30 +64,41 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
 
 ## Testing
 
-- **Unit tests — SlotEngine**
-  - **Weighted distribution**: with a fixed RNG seed, long-run frequencies roughly follow `defaultWeight`.
-  - **Triple detection**: arrays like `{x,x,x}` are true; otherwise false.
-  - **Hero triple path**: on `HERO_ID` triple, `dropTripleCards(...)` is invoked once and `applyEffect(...)` still runs.
+This section documents the **actual unit tests** currently in the repo for the slot machine, how to run them, what they guarantee about our logic, and what to add next.
 
-- **Unit tests — SlotEffect (with mocks)**
-  - **Gain resources**: services called with correct deltas.
-  - **Freeze enemy**: enemies receive a `frozen` flag; cleared after duration; AI/movement paused while active.
-  - **Destroy enemy**: selected enemies are disposed; no NPE on empty selection.
-  - **Summon enemy**: spawner creates the configured count within nav bounds.
+---
 
-- **Integration tests — UI/flow**
-  - **Spin → Stop → Resolve**: spin button disables during animation; reels stop L→M→R; effect applied; button re-enabled.
-  - **Card drop**: with hero triple, at least one `CardActor` appears, animates, and self-disposes.
-  - **Persistence**: leaving the slot level keeps currency/resource/state deltas.
+### 1) Current Unit Tests — `SlotEngineTest`
 
-- **Asset integrity checks**
-  - **Reel atlas**: every used `sym_*` region exists in `core/assets/images/slot_reels.atlas`.
-  - **Card mapping**: any id that should show a card resolves to a file under `images/slot/cards/`.
+**Location:** `com.csse3200.game.components.slot.SlotEngineTest`  
+**Scope:** pure logic (no assets), deterministic with fixed RNG seeds.
 
-- **Edge cases**
-  - Weights are positive; zero/negative are ignored or rejected.
-  - Effect handlers catch/log exceptions; the level never crashes.
-  - Missing atlas region shows a fallback glyph; the effect still applies.
+### 2) Always triggers branch
+- **Test name:** `alwaysTriggers`
+- **Setup:** `SlotEngine.SlotConfig` with `triggerProbability = 1.0`; `Random(1234)`
+- **Assertions (20 spins):**
+  - `isEffectTriggered()` is **true** for every spin.
+  - `getEffect()` is **present** for every spin.
+  - `reels` are **all equal** (a triple).
+  - Each value in `reels` **equals** the chosen effect’s `id`.
+- **Guarantee:** When configured to always trigger, the engine:
+  - produces a triple,
+  - returns a non-empty effect,
+  - and keeps **symbol ids consistent with `Effect.id`**.
+
+### 3) Never triggers branch
+- **Test name:** `neverTriggers`
+- **Setup:** `SlotEngine.SlotConfig` with `triggerProbability = 0.0`; `Random(5678)`
+- **Assertions (20 spins):**
+  - `isEffectTriggered()` is **false** for every spin.
+  - `getEffect()` is **empty** for every spin.
+  - `reels` are **not** a triple.
+- **Guarantee:** When configured to never trigger, the engine:
+  - does not return an effect,
+  - and does not produce a triple.
+
+
+
 
  
 
