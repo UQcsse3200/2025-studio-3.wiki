@@ -1,8 +1,8 @@
-# Wallet System
+# Wallet
 
 ## Introduction
 
-The Wallet system manages a player's in-game currency and skill points, providing the foundation for the game's economy and progression mechanics. It tracks both coins and skill points with default starting values (30 coins, 1 skill point), handles currency transactions for shop purchases and skill unlocks, and ensures proper validation to prevent negative values. The system integrates with various game systems to support purchasing items, unlocking skills, and displaying current balances throughout the game interface.
+The Wallet manages a player's in-game currency and skill points, providing the foundation for the game's economy and progression mechanics. It tracks both coins and skill points with default starting values (30 coins, 1 skill point), handles currency transactions for shop purchases and skill unlocks, and ensures proper validation to prevent negative values. The system integrates with various game systems to support purchasing items, unlocking skills, and displaying current balances throughout the game interface.
 
 ## Key Components
 
