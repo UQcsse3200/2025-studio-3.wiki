@@ -94,14 +94,6 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
   - **Reel atlas**: every used `sym_*` region exists in `core/assets/images/slot_reels.atlas`.
   - **Card mapping**: any id that should show a card resolves to a file under `images/slot/cards/`.
 
-- **Manual smoke checklist**
-  - Most effects are observable within ~50 spins.
-  - Freeze/fog durations feel correct and revert.
-  - Destroy never soft-locks waves.
-  - Double furnace ends cleanly (no permanent buff leak).
-  - Summoned enemies spawn at valid entries.
-  - No missing textures or flicker; FPS is stable while spinning.
-
 - **Edge cases**
   - Weights are positive; zero/negative are ignored or rejected.
   - Effect handlers catch/log exceptions; the level never crashes.
