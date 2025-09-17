@@ -20,7 +20,10 @@
 
 
 
-https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
+
+https://github.com/user-attachments/assets/1ff5afb6-9e05-4f23-bd0a-bc99d093176b
+
+
 
 
 
@@ -36,6 +39,11 @@ https://github.com/user-attachments/assets/47a89b00-426c-493c-a833-4ceb8de2f585
 **Expected Outcome:** 
 * If the robot does not reach the end, the the GameOver condition should not be triggered
 * If the robot reaches the end, the player should be alerted an Game Over message via the terminal
+* Example showcase is shown in the video below:
+
+https://github.com/user-attachments/assets/ef450691-e077-4a5d-b90f-9d182eb364b0
+
+
 
 ### 3. Damage indicator on the Robot Entities
 [Hit-Mark Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Hit-Marker-Test-Plan)

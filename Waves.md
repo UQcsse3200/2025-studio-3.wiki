@@ -32,7 +32,7 @@ The `EntitySpawn` class is responsible for the creation of enemy entities based 
 | :--- | :--- |
 | `EntitySpawn(wave)` | Spawns enemies using a default weight configuration. |
 | `EntitySpawn(wave, robotWeight)` | Spawns enemies with a fixed weight, determining spawn quantity. |
-| `spawnEnemies()` | Builds and returns an array of enemy entities based on weight and wave variables. |
+| `spawnEnemiesFromConfig()` | Builds and returns an array of enemy entities based on weight and wave variables. |
 
 ---
 
