@@ -2,19 +2,19 @@
 
 ## Introduction
 
-The Shop system provides a user interface for players to purchase items using their in-game currency. It displays a rotating selection of items with randomized availability, handles purchase transactions through wallet integration, and manages the transfer of purchased items to the player's inventory. The system ensures proper currency validation and provides visual feedback for successful purchases and insufficient funds.
+The Shop system provides a comprehensive user interface for players to purchase items using their in-game currency. It features a rotating selection of three randomly generated items that reset hourly, handles complete purchase transactions with wallet validation, and manages item transfer to the player's inventory. The system includes real-time countdown timers, purchase confirmation dialogs, and comprehensive statistics tracking for all transactions.
 
 ## Key Components
 
-* **`ShopScreen` class**: Main game screen containing the shop interface
-* **`ShopDisplay` class**: UI component that renders the shop interface and item selection
-* **`ShopActions` class**: Handles user interactions and navigation within the shop
-* **`ShopRandomizer` class**: Utility for generating randomized item selections
-* **`ItemRegistry` class**: Central catalog of available items with metadata
+* **`ShopScreen` class**: Main game screen managing shop services and UI creation
+* **`ShopDisplay` class**: Core UI component rendering the shop interface with item slots and timer
+* **`ShopActions` class**: Handles navigation and user interactions within the shop
+* **`ShopRandomizer` class**: Utility for generating randomized item selections based on player and time
+* **`MainMapNavigationMenu` class**: Displays current wallet balance in the shop interface
 
 ## Implementation
 
-The Shop system follows a screen-based architecture where the ShopScreen manages the overall shop experience, while ShopDisplay handles the visual presentation of items and currency. The system uses a randomization approach to provide varied item selections, integrates with the Wallet system for currency validation, and connects to the Inventory system for item storage. The ItemRegistry provides a centralized catalog of available items with their associated metadata and asset paths.
+The Shop system uses a layered architecture where ShopScreen manages service registration and asset loading, while ShopDisplay handles the complete UI presentation including item randomization, purchase flow, and timer management. The system integrates with ConfigService for item data, ProfileService for wallet and inventory access, and DialogService for purchase confirmations. Items are randomized using a combination of player name and current time to ensure varied selections that reset hourly.
 
 ```mermaid
 classDiagram
@@ -29,6 +29,7 @@ classDiagram
         +dispose() void
         -loadAssets() void
         -createUI() void
+        -unloadAssets() void
     }
     
     class ShopDisplay {
@@ -43,6 +44,9 @@ classDiagram
         -addActors() void
         -createShopUI() void
         -updateTimer() void
+        -initializeShopItems() void
+        -onItemSlotClicked(slotIndex, itemTexture) void
+        -onPurchaseClicked(itemKey) void
     }
     
     class ShopActions {
@@ -56,78 +60,75 @@ classDiagram
         +getShopItemIndexes(seed, min, max, dateTime) int[]
     }
     
-    class ItemRegistry {
-        +ITEMS ItemEntry[]
-        +ItemEntry record
+    class ConfigService {
+        +getItemConfigs() BaseItemConfig[]
+        +getItemKeys() String[]
+        +getItemConfig(key) BaseItemConfig
     }
     
-    class Wallet {
-        +getCoins() int
-        +purchaseShopItem(cost) boolean
+    class ProfileService {
+        +getProfile() Profile
     }
     
-    class Inventory {
-        +addItem(itemKey) void
-        +contains(itemKey) boolean
+    class DialogService {
+        +warning(title, message, onConfirm, onCancel) void
+        +error(title, message) void
+        +info(title, message) void
     }
     
     ShopScreen --> ShopDisplay : contains
     ShopScreen --> ShopActions : contains
     ShopDisplay --> ShopRandomizer : uses
-    ShopDisplay --> ItemRegistry : uses
-    ShopDisplay --> Wallet : validates purchases
-    ShopDisplay --> Inventory : adds purchased items
+    ShopDisplay --> ConfigService : loads item data
+    ShopDisplay --> ProfileService : accesses wallet/inventory
+    ShopDisplay --> DialogService : shows purchase dialogs
 ```
 
 ## Usage
 
 ### Key Public Methods
 
-**`ShopScreen(GdxGame game)`** - Creates a new shop screen instance. Use this to initialize the shop interface.
+**`ShopScreen(GdxGame game)`** - Initializes the shop screen with all required services and loads assets. Use this to create the complete shop experience.
 
-**`ShopDisplay()`** - Creates the shop display component. Use this to render the shop UI elements.
+**`ShopDisplay()`** - Creates the shop display component with randomized items and timer. Use this to render the interactive shop interface.
 
-**`ShopActions(GdxGame game)`** - Creates shop action handlers. Use this to manage user interactions.
+**`ShopActions(GdxGame game)`** - Handles navigation events like returning to the world map. Use this to manage user interactions.
 
-**`ShopRandomizer.getShopItemIndexes(String seed, int min, int max, LocalDateTime dateTime)`** - Generates randomized item indexes for shop selection. Use this to create varied item offerings.
+**`ShopRandomizer.getShopItemIndexes(String seed, int min, int max, LocalDateTime dateTime)`** - Generates three randomized item indexes for shop selection. Use this to create varied item offerings that change based on player and time.
 
-**`ItemRegistry.ITEMS`** - Access the static array of available items. Use this to iterate through all purchasable items.
+**`updateTimer()`** - Updates the countdown display showing time until shop reset. Use this to provide real-time feedback to players.
+
+**`onItemSlotClicked(int slotIndex, String itemTexture)`** - Handles item selection and shows purchase dialog. Use this to process user item selection.
+
+**`onPurchaseClicked(String itemKey)`** - Processes the complete purchase transaction including wallet validation and inventory updates. Use this to finalize purchases.
 
 ### Example Usage
 
 ```java
-// Create shop screen
+// Create shop screen with all services
 ShopScreen shopScreen = new ShopScreen(game);
 
-// Access shop display
+// Shop display automatically initializes with random items
 ShopDisplay display = new ShopDisplay();
-display.create();
+display.create(); // Sets up UI and randomizes items
 
-// Generate random shop items
-int[] itemIndexes = ShopRandomizer.getShopItemIndexes("player123", 0, 10, LocalDateTime.now());
+// Items are automatically randomized using player name and current time
+String playerName = ServiceLocator.getProfileService().getProfile().getName();
+int[] itemIndexes = ShopRandomizer.getShopItemIndexes(
+    playerName, 0, allItemKeys.length - 1, LocalDateTime.now());
 
-// Access item registry
-for (ItemRegistry.ItemEntry entry : ItemRegistry.ITEMS) {
-    String itemKey = entry.key();
-    String assetPath = entry.assetPath();
-    // Load item texture and display
-}
+// Purchase flow is handled automatically through click listeners
+// When player clicks item, it shows confirmation dialog
+// On confirmation, it validates wallet, processes payment, adds to inventory
+// and updates statistics (purchasesMade, itemsCollected, coinsSpent)
 
-// Check wallet before purchase
-Wallet wallet = ServiceLocator.getProfileService().getProfile().getWallet();
-if (wallet.getCoins() >= itemCost) {
-    boolean success = wallet.purchaseShopItem(itemCost);
-    if (success) {
-        // Add item to inventory
-        Inventory inventory = ServiceLocator.getProfileService().getProfile().getInventory();
-        inventory.addItem(itemKey);
-    }
-}
+// Timer updates automatically every frame
+display.update(); // Updates countdown timer display
 ```
 
 ## Visual Interface
 
-The Shop system provides an intuitive interface for item purchasing:
+The Shop system provides an intuitive interface with hourly rotating items:
 
 <img width="625" height="390" alt="Shop Interface" src="https://github.com/user-attachments/assets/57f1736e-120c-486f-913b-6e1cb0d4a30f" />
 
@@ -135,4 +136,4 @@ The Shop system provides an intuitive interface for item purchasing:
 
 ## Testing
 
-The Shop system includes comprehensive testing through `ShopRandomizerTest` for randomization functionality and visual testing for the complete user experience. Unit tests verify that the randomizer generates correct array sizes, maintains index ranges, and provides consistent results with the same seed. Visual testing ensures the shop display renders correctly, purchase transactions work properly with wallet integration, currency updates are reflected accurately, and purchased items appear in the inventory. The testing covers the complete purchase flow from item selection to inventory storage.
+The Shop system includes comprehensive testing through `ShopRandomizerTest` for randomization functionality and extensive visual testing for the complete user experience. Unit tests verify that the randomizer generates exactly 3 item indexes, maintains proper index ranges, provides consistent results with the same seed and time, and produces different results with different seeds. Visual testing ensures the shop display renders correctly with proper item positioning, purchase transactions work seamlessly with wallet integration, currency displays update in real-time, purchase confirmation dialogs function properly, and purchased items appear correctly in the inventory. The testing covers the complete purchase flow from item selection through confirmation to inventory storage and statistics updates.
