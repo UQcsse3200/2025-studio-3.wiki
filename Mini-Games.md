@@ -1,3 +1,5 @@
+## Introduction
+
 Two new mini games were developed and integrated into the existing game framework:
 
 * `Lane Runner` – A fast-paced game where the player must navigate a character through lanes while avoiding obstacles and collecting points.
