@@ -26,7 +26,6 @@ A **Hero triple** additionally drops a visual **hero card**.
 
 - **SlotMachineArea / SlotMachineScreen**:
   The **special level** shell: asset load/unload, focus/input routing, return-to-map transition.
----
 
 ## Implementation
 
@@ -70,5 +69,43 @@ Spawns an enemy wave.
 - **HERO_CARD**:
 When a **triple** of the hero symbol appears, play **card drop** and  grant
     a hero-related reward.
+
+## Testing
+
+- **Unit tests — SlotEngine**
+  - **Weighted distribution**: with a fixed RNG seed, long-run frequencies roughly follow `defaultWeight`.
+  - **Triple detection**: arrays like `{x,x,x}` are true; otherwise false.
+  - **Hero triple path**: on `HERO_ID` triple, `dropTripleCards(...)` is invoked once and `applyEffect(...)` still runs.
+
+- **Unit tests — SlotEffect (with mocks)**
+  - **Gain/Lose resources**: services called with correct deltas; floor at zero for losses.
+  - **Freeze enemy**: enemies receive a `frozen` flag; cleared after duration; AI/movement paused while active.
+  - **Fog event**: fog overlay becomes active; auto-deactivates on timeout.
+  - **Destroy enemy**: selected enemies are disposed; no NPE on empty selection.
+  - **Double furnace**: multiplier increases then resets after duration.
+  - **Summon enemy**: spawner creates the configured count within nav bounds.
+
+- **Integration tests — UI/flow**
+  - **Spin → Stop → Resolve**: spin button disables during animation; reels stop L→M→R; effect applied; button re-enabled.
+  - **Card drop**: with hero triple, at least one `CardActor` appears, animates, and self-disposes.
+  - **Persistence**: leaving the slot level keeps currency/resource/state deltas.
+
+- **Asset integrity checks**
+  - **Reel atlas**: every used `sym_*` region exists in `core/assets/images/slot_reels.atlas`.
+  - **Card mapping**: any id that should show a card resolves to a file under `images/slot/cards/`.
+
+- **Manual smoke checklist**
+  - Most effects are observable within ~50 spins.
+  - Freeze/fog durations feel correct and revert.
+  - Destroy never soft-locks waves.
+  - Double furnace ends cleanly (no permanent buff leak).
+  - Summoned enemies spawn at valid entries.
+  - No missing textures or flicker; FPS is stable while spinning.
+
+- **Edge cases**
+  - Weights are positive; zero/negative are ignored or rejected.
+  - Effect handlers catch/log exceptions; the level never crashes.
+  - Missing atlas region shows a fallback glyph; the effect still applies.
+
  
 
