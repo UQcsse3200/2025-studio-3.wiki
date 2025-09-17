@@ -25,9 +25,10 @@
   * [Profile](Profile)
   * [Wallet](Wallet)
   * [Shop](Shop)
-    * [Items](Items)
+  * [Items](Items)
   * [Skill Tree](Skill-Tree)
-  * [Achievements System](Achievements-System)
+  * [Arsenal](Arsenal-System)
+  * [Inventory](Inventory-System)
 
 </details>
 
