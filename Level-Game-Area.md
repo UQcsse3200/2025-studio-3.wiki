@@ -75,11 +75,9 @@ Initial testing of LevelGameArea was conducted visually by running the program. 
 
 1. Confirming location and scale of map, grid and inventory at various resolutions
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/02a5909b-32a6-48b2-bac0-49fb06709a4d" />
+<img width="1440" height="900" alt="Screenshot 2025-09-18 at 2 21 20 am" src="https://github.com/user-attachments/assets/daafceec-3c90-4403-a8fd-5220f3eaab72" />
 
-<img width="600" alt="image" src="https://github.com/user-attachments/assets/04eeaca0-be21-44b5-972a-0db16faf704f" />
-
-> Note: it was identified late that changing window size during the level causes scaling issues, this will be rectified in sprint 2.
+<img width="1440" height="900" alt="Screenshot 2025-09-18 at 2 22 58 am" src="https://github.com/user-attachments/assets/99ae6ea2-eb55-452c-9a4e-b9fa504569af" />
 
 2. Click handlers for left and right click, on both inventory and grid and logic to control selection and placement.
 
