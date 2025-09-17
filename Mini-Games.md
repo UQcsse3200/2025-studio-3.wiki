@@ -23,8 +23,8 @@ Two new mini games were developed and integrated into the existing game framewor
 
 ### Key Components
 
-* `BallComponent`: Defines ball behaviour, velocity, and physics interactions.
-* `CollisionComponent` : Handles collision detection between the ball, paddle, and walls, applying vector reflections for realistic bounces.
+* `BallComponent`: Defines ball behaviour, velocity, and tracks score and paddle hits.
+* `CollisionComponent` : Handles collision detection between the ball, paddle, and walls, reverses velocity on collision to simulate bouncing.
 * `PaddleComponent` :  Defines paddle properties such as size, position, and movement constraints.
 * ` PaddleInputComponent` :Captures player input (keys) and updates paddle movement accordingly.
 
