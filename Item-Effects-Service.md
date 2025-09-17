@@ -87,7 +87,7 @@ Vector2 spawnPosition = new Vector2(100, 100);
 Vector2 bottomCorner = new Vector2(800, 50);
 effectsService.playEffect("buff", spawnPosition, 32, bottomCorner);
 
-OR
+AND ALSO
 
 // Create custom effect
 TextureAtlas customAtlas = ServiceLocator.getResourceService().getAsset("images/custom.atlas", TextureAtlas.class);
@@ -102,6 +102,12 @@ ItemEffectsService.spawnEffect(
     new Vector2(400, 100), // final position (if not moving animation, this variable will not do anything)
     30f // 30 second duration
 );
+
+AND
+
+    // Check if a spawned entity from the in-level Deck is an Item
+    ItemComponent item = newEntity.getComponent(ItemComponent.class);
+
 ```
 
 ## Effect Lifecycle
@@ -121,3 +127,5 @@ ItemEffectsService.spawnEffect(
 The ItemEffectsService was tested with visual testing to verify that the effects spawn correctly (scaled, correct Item's effect, animation visually cohesive), move to the right place (if moving animation) and dispose correctly. Prior to the functionality to place Items on the grid being implemented, the Item Effects were tested by temporarily spawning them upon placement of a Human entity. Further, after Item placing was implemented, and subsequently the connection to the player's Inventory established in creating the Deck (from which Defences and Items are selected to be placed), the Item Effects were visually tested upon placing of an Item, both with Items in the Inventory and after none remained. Additional loggers were also used throughout the code during testing to keep track of the various calls and entry into if conditions etc.
 
 A separate test file was also created to test the effects work correctly by mocking the game so the class could be tested without real rendering. For example, a mocked engine was made via ServiceLocator (with mocked ResourceService, EntityService, GameTime and RenderService) and a mock application to intercept disposal calls. Entity registration was intercepted to call entity.create() so the update Component ran during tests. Time was controlled via stubbing GameTime.getDeltaTime() and a step helper to advance the effects through their phases. The last registered Entity was used to check the initial position, scale, and presence of the animation, as well as the linear movement and final position.
+
+ItemComponent was tested with general unit tests to check each ItemComponent returns the correct type for the current Items with effects implemented. This was also visually tested in-game and via logger notes as Items are correctly recognised from the Deck.
