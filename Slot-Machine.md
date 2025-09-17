@@ -11,15 +11,15 @@ A **Hero triple** additionally drops a visual **hero card**.
     Produces `int[] reels` and the chosen `Effect`.
 
 - **SlotSymbols**:
-  Maps symbol ids ⇆ atlas regions (e.g. `sym_coin`, `sym_ingot`, `sym_furnace`, `sym_lose`,
-    `sym_freeze`, `sym_fog`, `sym_destroy`, `sym_slinger`).
+  Maps symbol ids ⇆ atlas regions (e.g. `sym_coin`, `sym_ingot`, `sym_furnace`,
+    `sym_freeze`,`sym_destroy`, ).
  
 - **SlotMachineDisplay**:
   LibGDX UI: frame + three reels; controls spin → sequential stop; detects triple;
     invokes `applyEffect(..)` and `dropTripleCards(..)` when needed.
   
 - **SlotEffect**:
-  Where gameplay impacts are implemented (award currency/metals, freeze, fog, destroy, lose, summon, etc.).
+  Where gameplay impacts are implemented (award metals, freeze, destroy, summon, etc.).
 
 - **CardActor**:
   Lightweight Actor to render a card and play drop/fade animations (used by Hero triple).
@@ -29,7 +29,7 @@ A **Hero triple** additionally drops a visual **hero card**.
 
 ## Implementation
 
-The slot machine is a stand-alone level you enter from the map. It renders a frame and three reels, spins them with easing, stops sequentially, resolves the outcome by weight, applies a gameplay effect (freeze/fog/destroy/gain/lose/summon…), and optionally drops a hero card when the triple symbol is the hero.
+The slot machine is a stand-alone level you enter from the map. It renders a frame and three reels, spins them with easing, stops sequentially, resolves the outcome by weight, applies a gameplay effect (freeze/destroy/gain/summon…), and optionally drops a hero card when the triple symbol is the hero.
 
 
 1. **Enter Level**：  
@@ -48,20 +48,11 @@ Increases currency (via CurrencyService).
 - **GAIN_METALS**:
   Awards ingots/metals to progression/storage.
 
-- **LOSE_METALS**:
-Deducts a portion of metals.
-
 - **FREEZE_ENEMY**:
  Applies a timed freeze to active enemies.
 
-- **FOG_EVENT**:
- Spawns fog / reduces visibility for a period.
-
 - **DESTROY_ENEMY**:
 Immediately destroys enemy units.
-
-- **DOUBLE_FURNACE**:
-Temporarily doubles production/effect of a furnace/producer.
 
 - **SUMMON_ENEMY**:
 Spawns an enemy wave.
@@ -78,11 +69,9 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
   - **Hero triple path**: on `HERO_ID` triple, `dropTripleCards(...)` is invoked once and `applyEffect(...)` still runs.
 
 - **Unit tests — SlotEffect (with mocks)**
-  - **Gain/Lose resources**: services called with correct deltas; floor at zero for losses.
+  - **Gain resources**: services called with correct deltas.
   - **Freeze enemy**: enemies receive a `frozen` flag; cleared after duration; AI/movement paused while active.
-  - **Fog event**: fog overlay becomes active; auto-deactivates on timeout.
   - **Destroy enemy**: selected enemies are disposed; no NPE on empty selection.
-  - **Double furnace**: multiplier increases then resets after duration.
   - **Summon enemy**: spawner creates the configured count within nav bounds.
 
 - **Integration tests — UI/flow**
