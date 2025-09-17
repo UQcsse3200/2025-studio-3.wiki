@@ -12,4 +12,4 @@ JUnit tests were implemented in `AttackTaskTest` class to validate the attack fu
 
 # Visual Testing
 Projectiles despawn when they collide with a robot. It applies damage to the robot as well (as seen by the robot entity flickering upon collision with a sling shot).
-<img width="800" height="525" alt="image" src="https://github.com/user-attachments/assets/3f9b98c6-2df9-406f-b9fd-7824c970a965" />
+![ezgif-28401b872e3379](https://github.com/user-attachments/assets/39fba509-15de-4a2b-a21d-64226da30385)
