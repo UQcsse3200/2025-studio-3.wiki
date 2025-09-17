@@ -1,16 +1,118 @@
-# Config Service 
+# Config Service
 
-The config service in theory will solve some of the issues being run into with confusion around configs / loading multiple files / needing to access config data across multiple areas in the game.
+## Introduction
 
-As I don't want to break any existing code, none of the existing configs have been migrated other than items.
+The Config Service centralizes the management of game configuration data, solving issues around config loading, file management, and cross-system data access. It loads all configuration files at registration and provides a unified interface for accessing item, defence, enemy, and achievement configurations throughout the game. The service is designed to be extensible and can defer loading of non-crucial configs if needed.
 
-## TLDR
+## Key Components
 
-Config service loads all configs from the config json files when registered. I envision this to be after loading a game or creating a new save. Although it's currently set up to load all of them at registration, it's extensible enough to defer loading non-crucial configs until later if we choose to do so.
+* **`ConfigService` class**: Core service for loading and managing all game configurations
+* **Base Config classes**: `BaseItemConfig`, `BaseDefenceConfig`, `BaseEntityConfig`, `BaseAchievementConfig` for structured data
+* **Deserialized Config wrappers**: Helper classes for JSON deserialization with FileLoader
+* **FileLoader integration**: Handles loading configuration data from JSON files
 
-## Integration guide
+## Implementation
 
-Each particular type of config (ie Items, Defences, Enemies, Levels, Waves) etc should have its own config file. It should be a json file with a top level property called "config". Every item must also have a key or id, eg "item1" in this example:
+The Config Service follows a centralized architecture where all configuration data is loaded at service registration and stored in HashMap collections for efficient access. The service uses the FileLoader with deserialized wrapper classes to handle JSON parsing, providing a clean separation between data loading and business logic. Each config type has its own dedicated methods for retrieval, supporting both individual item access and bulk operations. An example of an integration, with Items, is shown below.
+
+```mermaid
+classDiagram
+    class ConfigService {
+        -Map~String, BaseDefenceConfig~ defenceConfigs
+        -Map~String, BaseEntityConfig~ enemyConfigs
+        -Map~String, BaseItemConfig~ itemConfigs
+        -Map~String, BaseAchievementConfig~ achievementConfigs
+        +ConfigService()
+        +loadItemConfigs(filename) Map
+        +loadDefenceConfigs(filename) Map
+        +loadEnemyConfigs(filename) Map
+        +loadAchievementConfigs(filename) Map
+        +getItemConfig(key) BaseItemConfig
+        +getDefenceConfig(key) BaseDefenceConfig
+        +getEnemyConfig(key) BaseEntityConfig
+        +getAchievementConfig(key) BaseAchievementConfig
+        +getItemConfigs() BaseItemConfig[]
+        +getDefenceConfigs() BaseDefenceConfig[]
+        +getEnemyConfigs() BaseEntityConfig[]
+        +getAchievementConfigs() Map
+    }
+    
+    class BaseItemConfig {
+        -String name
+        -String description
+        -String eventName
+        -int cost
+        +getName() String
+        +getDescription() String
+        +getEventName() String
+        +getCost() int
+    }
+    
+    class DeserializedItemConfig {
+        -HashMap~String, BaseItemConfig~ config
+        +setConfig(config) void
+        +getConfig() Map
+    }
+    
+    class FileLoader {
+        +readClass(class, filename) T
+    }
+    
+    ConfigService --> FileLoader : uses
+    ConfigService --> BaseItemConfig : manages
+    DeserializedItemConfig --> BaseItemConfig : wraps
+```
+
+## Usage
+
+### Key Public Methods
+
+**`getItemConfig(String key)`** - Retrieves a specific item configuration by key. Use this to get detailed item information for display or gameplay logic.
+
+**`getDefenceConfig(String key)`** - Retrieves a specific defence configuration by key. Use this to get defence properties for placement and behavior.
+
+**`getEnemyConfig(String key)`** - Retrieves a specific enemy configuration by key. Use this to spawn enemies with correct properties.
+
+**`getAchievementConfig(String key)`** - Retrieves a specific achievement configuration by key. Use this for achievement system integration.
+
+**`getItemConfigs()`** - Returns all item configurations as an array. Use this to iterate through all available items.
+
+**`getDefenceConfigs()`** - Returns all defence configurations as an array. Use this to display available defences.
+
+**`getEnemyConfigs()`** - Returns all enemy configurations as an array. Use this for enemy spawning systems.
+
+**`getAchievementConfigs()`** - Returns all achievement configurations as a map. Use this for achievement tracking and validation.
+
+### Example Usage
+
+```java
+// Get ConfigService from ServiceLocator
+ConfigService configService = ServiceLocator.getConfigService();
+
+// Get specific item configuration
+BaseItemConfig swordConfig = configService.getItemConfig("sword");
+if (swordConfig != null) {
+    System.out.println("Sword cost: " + swordConfig.getCost());
+}
+
+// Get all available items
+BaseItemConfig[] allItems = configService.getItemConfigs();
+for (BaseItemConfig item : allItems) {
+    System.out.println("Item: " + item.getName());
+}
+
+// Check if defence is available
+BaseDefenceConfig turretConfig = configService.getDefenceConfig("turret");
+if (turretConfig != null) {
+    // Allow player to place turret
+}
+```
+
+## Integration Guide
+
+### Config File Structure
+
+Each config type should have its own JSON file with a top-level "config" property. Every item must have a unique key:
 
 ```json
 {
@@ -31,14 +133,11 @@ Each particular type of config (ie Items, Defences, Enemies, Levels, Waves) etc 
 }
 ```
 
-You'll need to create or update your Base config (ie BaseItemConfig or BaseDefenceConfig). It should have the fields as protected and have getter and setter methods (this is not strictly necessary but it will appease SonarCloud and is fine for serialisation). It also needs to have a DeserialisedXConfig subclass that acts as a wrapper of the config for when read by the FileLoader. It's not the most elegant solution, but its needed to make the FileLoader work. You can copy this one and just change the type to be the BaseXConfig. Example below (comments omitted):
+### Base Config Class Structure
+
+Create Base config classes with protected fields and getter/setter methods. Include a DeserializedXConfig subclass for FileLoader compatibility:
 
 ```java
-package com.csse3200.game.entities.configs;
-
-import java.util.HashMap;
-import java.util.Map;
-
 public class BaseItemConfig {
   private String name;
   private String description;
@@ -49,33 +148,15 @@ public class BaseItemConfig {
     // Used for JSON deserialization
   }
 
-  public String getName() {
-    return name;
-  }
-
-  public String getDescription() {
-    return description;
-  }
-
-  public String getEventName() {
-    return eventName;
-  }
-
-  public int getCost() {
-    return cost;
-  }
-
+  // Getters and setters...
+  
   public static class DeserializedItemConfig {
     private HashMap<String, BaseItemConfig> config;
-
-    public DeserializedItemConfig() {
-      this.config = new HashMap<>();
-    }
-
+    
     public void setConfig(Map<String, BaseItemConfig> config) {
       this.config = new HashMap<>(config);
     }
-
+    
     public Map<String, BaseItemConfig> getConfig() {
       return config;
     }
@@ -83,18 +164,11 @@ public class BaseItemConfig {
 }
 ```
 
-Lastly the service needs to be registered with the service locator in the main game screen / wherever needed.
+**Important Notes:**
+- Register the service with ServiceLocator in the main game screen
+- Include a separate name attribute within config objects (not just the key)
+- The service loads all configs at registration but can be extended for deferred loading
 
-## How to use
+## Testing
 
-The way I've written it currently is that you can access a specific config's data by calling:
-```java
-getItemConfig(key)
-```
-This would return the BaseItemConfig for that item. 
-
-You can then also get all items by calling:
-```java
-getItemConfigs()
-```
-This returns an array of config objects, **without** the key. For this reason, **I recommend having a separate name attribute within the config object, rather than it being the key only**.
+The Config Service includes unit testing through `ConfigServiceTest` class, covering valid config file loading, missing file handling, and invalid file error cases. The tests verify that configurations are loaded correctly with proper data validation and that error conditions are handled gracefully. Integration testing ensures the service works correctly with the FileLoader and ServiceLocator systems across different game scenarios.
