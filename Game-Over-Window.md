@@ -6,6 +6,13 @@ The `GameOverWindow` class has been implemented to creating and displaying the w
 
 ## Adding the window
 Add a listen to the game over condition.
+```Java
+public static Entity createEntity() {
+  Entity entity =
+      new Entity()
+           .addComponent(new LevelPopupDisplay(menuSpriteData));
+}
+```
 
 ## Usages
 The `GameOverWindow` class listens for a trigger that activates when the game over condition to be true. This will activate the onGameOver() method to display the window. The visibility is tracked using the private variable isDisplayed.
