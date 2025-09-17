@@ -1,8 +1,8 @@
-# Statistics System
+# Statistics & Achievements
 
 ## Introduction
 
-The Statistics system is a comprehensive tracking and achievement management system that monitors player progress throughout the game. It maintains cumulative data such as enemies killed, shots fired, levels completed, coins collected, and skill points earned. The system automatically unlocks achievements when players reach specific milestones and integrates with the game's progression systems to reward players with skill points and display achievement notifications.
+The Statistics & Achievements system is a comprehensive tracking and achievement management system that monitors player progress throughout the game. It maintains cumulative data such as enemies killed, shots fired, levels completed, coins collected, and skill points earned. The system automatically unlocks achievements when players reach specific milestones and integrates with the game's progression systems to reward players with skill points and display achievement notifications.
 
 ## Key Components
 
