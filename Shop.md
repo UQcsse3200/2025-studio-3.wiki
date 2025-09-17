@@ -1,8 +1,8 @@
-# Shop System
+# Shop
 
 ## Introduction
 
-The Shop system provides a comprehensive user interface for players to purchase items using their in-game currency. It features a rotating selection of three randomly generated items that reset hourly, handles complete purchase transactions with wallet validation, and manages item transfer to the player's inventory. The system includes real-time countdown timers, purchase confirmation dialogs, and comprehensive statistics tracking for all transactions.
+The Shop provides a comprehensive user interface for players to purchase items using their in-game currency. It features a rotating selection of three randomly generated items that reset hourly, handles complete purchase transactions with wallet validation, and manages item transfer to the player's inventory. The system includes real-time countdown timers, purchase confirmation dialogs, and comprehensive statistics tracking for all transactions.
 
 ## Key Components
 
@@ -81,48 +81,6 @@ classDiagram
     ShopDisplay --> ConfigService : loads item data
     ShopDisplay --> ProfileService : accesses wallet/inventory
     ShopDisplay --> DialogService : shows purchase dialogs
-```
-
-## Usage
-
-### Key Public Methods
-
-**`ShopScreen(GdxGame game)`** - Initializes the shop screen with all required services and loads assets. Use this to create the complete shop experience.
-
-**`ShopDisplay()`** - Creates the shop display component with randomized items and timer. Use this to render the interactive shop interface.
-
-**`ShopActions(GdxGame game)`** - Handles navigation events like returning to the world map. Use this to manage user interactions.
-
-**`ShopRandomizer.getShopItemIndexes(String seed, int min, int max, LocalDateTime dateTime)`** - Generates three randomized item indexes for shop selection. Use this to create varied item offerings that change based on player and time.
-
-**`updateTimer()`** - Updates the countdown display showing time until shop reset. Use this to provide real-time feedback to players.
-
-**`onItemSlotClicked(int slotIndex, String itemTexture)`** - Handles item selection and shows purchase dialog. Use this to process user item selection.
-
-**`onPurchaseClicked(String itemKey)`** - Processes the complete purchase transaction including wallet validation and inventory updates. Use this to finalize purchases.
-
-### Example Usage
-
-```java
-// Create shop screen with all services
-ShopScreen shopScreen = new ShopScreen(game);
-
-// Shop display automatically initializes with random items
-ShopDisplay display = new ShopDisplay();
-display.create(); // Sets up UI and randomizes items
-
-// Items are automatically randomized using player name and current time
-String playerName = ServiceLocator.getProfileService().getProfile().getName();
-int[] itemIndexes = ShopRandomizer.getShopItemIndexes(
-    playerName, 0, allItemKeys.length - 1, LocalDateTime.now());
-
-// Purchase flow is handled automatically through click listeners
-// When player clicks item, it shows confirmation dialog
-// On confirmation, it validates wallet, processes payment, adds to inventory
-// and updates statistics (purchasesMade, itemsCollected, coinsSpent)
-
-// Timer updates automatically every frame
-display.update(); // Updates countdown timer display
 ```
 
 ## Visual Interface
