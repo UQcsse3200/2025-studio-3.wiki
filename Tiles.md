@@ -1,15 +1,5 @@
 # Introduction
-Tiles are the entities that make up the individual squares in the placeable [grid](Grid). Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile. Currently it also handles if it is clicked for placing units, but that is planned to change.
-
-# Assets
-Green tile variant:
-
-<img width="250" height="250" alt="green_tile" src="https://github.com/user-attachments/assets/98c0a323-f9f6-4ba4-ac68-7f5d7bc16cd8" />
-
-Olive tile variant:
-
-<img width="250" height="250" alt="olive_tile" src="https://github.com/user-attachments/assets/dd7b7989-a805-459d-8f6a-56e39f822f8a" />
-
+Tiles are the entities that make up the individual squares in the placeable [grid](Grid). Each tile holds the status of if a unit is placed on it or not, as well as the "hitbox" of the tile for determining if given coordinates are within the tile. Currently it also handles if it is clicked for placing units.
 
 # Usage
 
@@ -17,9 +7,6 @@ Olive tile variant:
 
 ### TileStorageComponent
 Handles the unit placed on the tile (add/remove/storage). A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code that further explains how to use the component.
-
-### TileStatusComponent
-Similar functionality to TileStorageComponent, but will be removed in sprint two.
 
 ### TileHitboxComponent
 Holds the x and y values for the corners of the tile to check for collosions and checks if given x and y values are within the tiles x and y values. A list of the methods within the component are shown in the UML diagram at the bottom of this page, additionally comments are provided in the code that further explains how to use the component.
@@ -61,15 +48,11 @@ How the tile is created in the GridFactory:
 ```
 
 # Future Changes
-* Currently the checking of the "hitbox" is not correctly implemented as it has been difficult working with the different coordinate systems of the game
-* Drag and drop of units onto tiles will be supported, however, it just wasn't able to be finished for sprint one (branch task/grid-mouse-position has prototype)
-
-Video of prototype mentioned above:
-
-https://github.com/user-attachments/assets/132398f5-18ec-47a0-ac41-7779afefffff
+* Currently the tiles are invisible and the map background has the tile pattern, in the future the tiles will have the assets to make it look the same as the map so the grid can be dynamically sized.
 
 # Testing
-Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test. These tests are available in TileTest.java in source/core/src/test/com/csse3200/game/tile/TileTest.java.
+Testing has been done with unit tests, as the tile itself doesn't have many visual aspects to test. These tests are available in 
+TileStorageComponentTest.java and TileHitboxComponentTest.java in source/core/src/test/com/csse3200/game/tile/TileStorageComponentTest.java and source/core/src/test/com/csse3200/game/tile/TileHitboxComponentTest.java respectively.
 
 The testing done in TileTest.java is targeted at making sure the components TileHitboxComponent and TileStorageComponent are robust, by testing basic cases and some edge cases. Currently the components pass all tests.
 
