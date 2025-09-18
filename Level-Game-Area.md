@@ -13,7 +13,7 @@ Note that in the below diagram, the level game area class does not include metho
 <img width="621" height="321" alt="Level Game Area UML" src="https://github.com/user-attachments/assets/a73001eb-858a-497a-855b-b0536ed84425" />
 
 # Adding units to Deck (in-level Inventory)
- - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are currently hardcoded, however item implementation is done through the `ProfileService`.
+ - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are currently hardcoded, however item implementation is done through the `ProfileService`. The created unitList and itemList are then passed to the `HotbarDisplay` component to be created on screen.
 
 ``` java
 private void displayUI() {
@@ -26,7 +26,13 @@ private void displayUI() {
         ServiceLocator.getProfileService().getProfile().getInventory().getKeys()) {
       if (itemKey.equals("grenade")) {
         itemList.put("images/items/grenade.png", ItemFactory::createGrenade);
-// truncated here
+
+// More code here
+
+    ui.addComponent(new GameAreaDisplay("Level One"))
+        .addComponent(new HotbarDisplay(this, tileSize, unitList, itemList));
+
+    spawnEntity(ui);
  
 ```
 
