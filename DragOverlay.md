@@ -83,6 +83,6 @@ Overall, these tests ensure that the overlay properly shows, tracks, scales, hid
 - Verifying that right click functionality works to remove a character and stop dragging
 
 ## Class UML Diagrams
-<img width="1152" height="912" alt="image" src="https://github.com/user-attachments/assets/b7b85dac-1c4c-4734-a933-fcbb4e6e9e17" />
+<img width="650" height="550" alt="image" src="https://github.com/user-attachments/assets/b7b85dac-1c4c-4734-a933-fcbb4e6e9e17" />
 
 
