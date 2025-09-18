@@ -23,13 +23,13 @@ The videos below show the hotbar working correctly with different resolutions fo
 * be the correct size depending on the resolution
 * have the correct hitbox/interaction with the images in the hotbar slots based on resolution
 
-Fullscreen game:
+Fullscreen game test:
 
-https://github.com/user-attachments/assets/976354fd-b662-41ed-91ad-306a649e578f
+https://github.com/user-attachments/assets/0ea4a5a7-88d9-4cfb-9fb4-9c76667417e1
 
-Windowed game:
+Windowed game test:
 
-https://github.com/user-attachments/assets/b86e8225-8697-4e81-ab49-f0c4dac3b80b
+https://github.com/user-attachments/assets/86d61979-d07b-4e03-9b35-5e48d903aabe
 
 
 
