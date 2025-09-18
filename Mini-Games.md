@@ -96,7 +96,7 @@ Key Features: Shows final score, survival time, obstacles dodged, a performance 
 * Game-over occurs when the ball falls below the paddle. Upon game-over, WallPongGameOverScreen is shown with score, survival time, and paddle hit count.
 * UI elements for score and survival time are displayed during gameplay using LibGDX Labels.
 
-### Test Plan
+##3. Test Plan
 This test plan defines the testing strategy for the Wall Pong minigame. It ensures correct ball movement, wall/paddle collisions, scoring, and player input handling. The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
 
 * ### Test Components
