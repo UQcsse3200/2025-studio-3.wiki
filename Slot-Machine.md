@@ -63,12 +63,12 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
 
 ## Testing
 
-### 1) Current Unit Tests — `SlotEngineTest`
+### A) Current Unit Tests — `SlotEngineTest`
 
 **Location:** `com.csse3200.game.components.slot.SlotEngineTest`  
 **Scope:** pure logic (no assets), deterministic with fixed RNG seeds.
 
-### 2) Always triggers branch
+#### 1) Always triggers branch
 - **Test name:** `alwaysTriggers`
 - **Setup:** `SlotEngine.SlotConfig` with `triggerProbability = 1.0`; `Random(1234)`
 - **Assertions (20 spins):**
@@ -81,7 +81,7 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
   - returns a non-empty effect,
   - and keeps **symbol ids consistent with `Effect.id`**.
 
-### 3) Never triggers branch
+#### 2) Never triggers branch
 - **Test name:** `neverTriggers`
 - **Setup:** `SlotEngine.SlotConfig` with `triggerProbability = 0.0`; `Random(5678)`
 - **Assertions (20 spins):**
@@ -91,6 +91,50 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
 - **Guarantee:** When configured to never trigger, the engine:
   - does not return an effect,
   - and does not produce a triple.
+
+### B）Tests for UI / Non-Deterministic Parts
+
+Some classes are not practical to unit test due to rendering, user-interaction, or randomness. We validate them with manual or integration tests as described below.
+
+### `CardActor.java` 
+**Why not unit test:** Purely visual; behaviour depends on stage layout, render timing, and atlas assets.
+
+**How to verify:**
+- Open the level with the slot UI and spawn cards.
+- Check that the card:
+  - Loads the correct texture from `images/slot/cards/*`.
+  - Scales and clamps width/height within the expected bounds.
+  - Positions correctly relative to the slot frame and keeps aspect ratio on window resize.
+- Trigger the “hero card” drop and confirm the slide/fall animation plays smoothly.
+
+### `SlotMachineDisplay.java` 
+**Why not unit test:** UI component driven by stage events and user input; relies on rendering and timed animations.
+
+**How to verify:**
+- Click the slot icon to open/close the popup; ensure focus and input are captured/released correctly.
+- Press **Spin** and observe:
+  - Reels spin and stop in sequence; result banner appears.
+  - When a **triple** occurs, `dropTripleCards(...)`  is invoked and the corresponding animation plays.
+  - Currency HUD updates appropriately when effects award/consume currency.
+- Resize the window; confirm all slot elements keep alignment and scale correctly.
+
+### `SlotEffect.java` 
+**Why not unit test:** Outcomes depend on RNG, world state, and multi-system interactions.
+
+**How to verify:**
+- **Gain Coins / Gain Metals:** Spin until triggered; confirm wallet/resources increase by the configured amount.
+- **Freeze Enemy:** Spawn enemies, trigger freeze; enemies stop moving/attacking for the duration, then resume.
+- **Destroy Enemy:** Trigger and confirm at least one on-screen enemy despawns with correct effects/sound.
+- **Summon Enemy**:Spin until triggered;Spawns an enemy wave.
+- **Hero Card Drop:** On hero triple, the card actor spawns and drops with the expected animation and lands in the UI slot.
+
+> Tip: Use a high trigger probability in a local config or a developer toggle to reproduce each effect quickly during testing.
+
+### General Integration Checks
+- **Assets:** No missing textures or atlas regions.
+- **Logs:** No errors/warnings during open, spin, stop, and effect application.
+- **Performance:** Reels and drop animations remain smooth; no GC spikes or frame hitches.
+
 
 
 
