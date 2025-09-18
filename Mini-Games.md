@@ -9,8 +9,6 @@ Two new mini games were developed and integrated into the existing game framewor
 ## 1. Lane Runner
 The Lane Runner mini-game challenges players to dodge incoming obstacles across multiple lanes while accumulating points.
 
-
-
 ### Key Components
 
 * `Lane System`: Predefined paths (usually 3–5 lanes) for player movement.
@@ -20,7 +18,23 @@ The Lane Runner mini-game challenges players to dodge incoming obstacles across 
 * `Scoring System`: Increments score based on time survived or items collected.
 * `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
 
+### Implementation
 
+`LaneRunnerScreen.java`: This is the main screen where you play the Lane Runner game. It runs the game loop, displays the player and obstacles, keeps track of your score and time, and ends the game when you get hit.
+
+`LaneRunnerPlayerFactory.java`: This class acts as a blueprint for creating the player character. It sets up the player with its correct image, size, controls, and starting position in the middle lane.
+
+`MiniGameInputComponent.java`: This component listens for your keyboard presses. During the game, it tells the player to move left or right. On the game-over screen, it handles the input for the "Play Again" or "Main Menu" options.
+
+`LaneManager.java`: This class defines the layout of the running lanes. It calculates how many lanes there are, how wide each one is, and exactly where the center of each lane is, which is crucial for placing the player and obstacles correctly.
+
+`ObstacleManager.java`: This class manages everything related to the obstacles. It's responsible for spawning new obstacles at the top, moving them down the screen, and constantly checking if one has collided with the player.
+
+`LaneRunnerGameOverScreen.java`: This is the screen you see after the game ends. It acts as a container for displaying your final results and providing navigation options.
+
+`LaneRunnerGameOverDisplay.java`: This class builds the visual elements of the game-over screen. It puts your final score, how many obstacles you dodged, a performance rating, and the "Play Again" / "Main Menu" buttons on the screen.
+
+`LaneRunnerGameOverActions.java`: This class contains the logic for the buttons on the game-over screen. It tells the game to either restart Lane Runner or switch back to the main menu when an option is chosen.
 
 <img width="3544" height="5660" alt="LaneRunnerScreen " src="https://github.com/user-attachments/assets/b0283cee-9173-491b-976d-2e520720f886" />
 
