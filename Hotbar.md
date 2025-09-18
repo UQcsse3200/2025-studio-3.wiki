@@ -10,12 +10,14 @@ Hotbar image:
 # Usage
 To use the hotbar properly the items and units that are wanted to be displayed on the hotbar should be put in the unitList and itemList in the levelgamearea, which consists of the key being the image path for the item or unit and the value being the supplier of the unit or item.
 
+unitList and itemList are hashmaps that have the type Map<String, Supplier<Entity>>, using .put(imagePathString, entitySupplier) will add that unit or item to the hotbar.
+
 # Future Changes
 * Increasing hotbar slots as currently only 6 items and units can fit into the hotbar slots (which works for sprint two but will need to be improved in the future)
 * A separate hotbar for items that is collapsible into the unit hotbar so that more units and items can be displayed without extra screen clutter 
 
 # Testing
-The videos below show the hotbar working correctly with different resolutions to do the following:
+The videos below show the hotbar working correctly with different resolutions for the following:
 * remove an item when used
 * correctly reformat the hotbar slot images
 * be the correct size depending on the resolution
