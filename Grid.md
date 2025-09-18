@@ -1,5 +1,5 @@
 # Introduction
-The LevelGameGrid class is used within the level game area for storing [tile](Tile) entities. The grid stores an array of tile entities and stores the dimensions of the grid as row and column values. The grid class is also able to retrieve or replace any tile entity with simple getter and setter methods.
+The LevelGameGrid class is used within the level game area for storing [tile](Tiles) entities. The grid stores an array of tile entities and stores the dimensions of the grid as row and column values. The grid class is also able to retrieve or replace any tile entity with simple getter and setter methods.
 
 # Usage
 ## Initialising
