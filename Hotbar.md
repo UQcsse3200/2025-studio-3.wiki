@@ -15,6 +15,12 @@ To use the hotbar properly the items and units that are wanted to be displayed o
 * A separate hotbar for items that is collapsible into the unit hotbar so that more units and items can be displayed without extra screen clutter 
 
 # Testing
+The videos below show the hotbar working correctly with different resolutions to do the following:
+* remove an item when used
+* correctly reformat the hotbar slot images
+* be the correct size depending on the resolution
+* have the correct hitbox/interaction with the images in the hotbar slots based on resolution
+
 Fullscreen game:
 
 https://github.com/user-attachments/assets/976354fd-b662-41ed-91ad-306a649e578f
