@@ -3,6 +3,9 @@
 Unit tests for `TeleportTask` verify cooldown handling, probability edges, lane constraints, and invariants.
 
 ---
+## Demo
+
+https://youtu.be/oXMaFYOl2qQ
 
 ## Setup
 - Uses **JUnit 5**.
