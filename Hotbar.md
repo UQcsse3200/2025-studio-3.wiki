@@ -15,5 +15,16 @@ To use the hotbar properly the items and units that are wanted to be displayed o
 * A separate hotbar for items that is collapsible into the unit hotbar so that more units and items can be displayed without extra screen clutter 
 
 # Testing
+Fullscreen game:
+
+https://github.com/user-attachments/assets/976354fd-b662-41ed-91ad-306a649e578f
+
+Windowed game:
+
+https://github.com/user-attachments/assets/b86e8225-8697-4e81-ab49-f0c4dac3b80b
+
+
+
+
 
 
