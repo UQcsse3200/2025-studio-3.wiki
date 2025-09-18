@@ -97,25 +97,25 @@ Key Features: Shows final score, survival time, obstacles dodged, a performance 
 * UI elements for score and survival time are displayed during gameplay using LibGDX Labels.
 
 ### Class Documentation
-PaddleGameScreen.java
+`PaddleGameScreen.java`
 
 Package: com.csse3200.game.screens
 Purpose: Manages the active gameplay of the Wall Pong mini-game. It handles asset loading, UI setup, paddle and ball entity creation, and the game loop.
 Key Features: Game loop (ball and paddle updates), UI display (paddle, ball, score, time), game over condition (ball goes off-screen), direct asset loading.
 
-WallPongGameOverScreen.java
+`WallPongGameOverScreen.java`
 
 Package: com.csse3200.game.screens
 Purpose: Displays the game-over results for the Wall Pong mini-game (final score, survival time, balls hit) and allows players to play again or return to the main menu.
 Key Features: Result display, navigation options, UI construction using ServiceLocator services, resource management.
 
-BallComponent.java
+`BallComponent.java`
 
 Package: com.csse3200.game.minigame
 Purpose: Defines the behavior and state of the ball in Wall Pong. It manages the ball's position, velocity, and updates the score based on wall hits and paddle bounces.
 Key Features: Updates ball position based on velocity, handles bouncing off walls (reversing velocityX and velocityY), tracks score and ballsHit.
 
-CollisionComponent.java
+`CollisionComponent.java`
 
 Package: com.csse3200.game.minigame
 Purpose: Handles collision detection specifically between the ball (entity owner) and a target Image (the paddle) in Wall Pong.
@@ -127,23 +127,24 @@ Package: com.csse3200.game.minigame
 Purpose: Defines the behavior and properties of the player's paddle in Wall Pong. It manages the paddle's position and movement constraints.
 Key Features: Provides moveLeft and moveRight methods to update the paddle's X-position, ensuring it stays within screen boundaries.
 
-PaddleInputComponent.java
+`PaddleInputComponent.java`
 
 Package: com.csse3200.game.minigame
 Purpose: Captures player input (keyboard keys) to control the paddle's horizontal movement in Wall Pong.
 Key Features: Checks for LEFT and RIGHT key presses and calls the corresponding moveLeft or moveRight methods on the PaddleComponent.
 
-WallPongGameOverActions.java
+`WallPongGameOverActions.java`
 
 Package: com.csse3200.game.minigame
 Purpose: Defines the actions taken when events are triggered on the Wall Pong Game Over screen.
 Key Features: Transitions the game to PADDLE_GAME for "playAgain" or MAIN_MENU for "mainMenu".
 
-WallPongGameOverDisplay.java
+`WallPongGameOverDisplay.java`
 
 Package: com.csse3200.game.minigame
 Purpose: The UI component that displays the game over information and interactive buttons for the Wall Pong mini-game.
 Key Features: Shows final score, survival time, balls hit, a performance rating, and "Play Again" / "Main Menu" buttons.
+
 ## 3. Test Plan
 This test plan defines the testing strategy for the Wall Pong minigame. It ensures correct ball movement, wall/paddle collisions, scoring, and player input handling. The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
 
