@@ -88,3 +88,16 @@ This test plan covers automated and manual testing for the Wall Pong and Lane Ru
 * PaddleInputComponent:
         * Paddle moves left/right based on input keys.
 	* No movement when no keys are pressed.
+
+### Lane Runner
+### Test Components
+1. LaneManager:
+       * Lane centers calculated consistently across indexes.
+       * Lane width derived correctly from screen width.
+2. LaneRunnerPlayerFactory:
+       * Player entity created with correct components (TextureRenderComponent, MiniGameInputComponent).
+	* Player placed at correct lane center with expected scale.
+3. MiniGameInputComponent
+        * Left/Right key presses trigger correct movement events in gameplay.
+	* Input ignored in Game Over state except for menu keys (ESCAPE → main menu, SPACE → play again).
+	* Unmapped keys return false.
