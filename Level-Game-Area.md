@@ -42,6 +42,7 @@ private void displayUI() {
 # Future Changes
  - Simplification of `spawnUnit()` to remove item logic from the method (This was not Team 7 code).
  - Improvements to Hotbar and user interaction with drag and drop interface.
+ - Improvement of test coverage on code from other Teams
 
 # Testing
 
