@@ -11,12 +11,12 @@ The Lane Runner mini-game challenges players to dodge incoming obstacles across 
 
 ### Key Components
 
-* `Lane System`: Predefined paths (usually 3–5 lanes) for player movement.
+* `Lane System`: Predefined paths (3 lanes) for player movement.
 * `Player Controller`: Handles lane-switching inputs (e.g., left/right arrow keys or A/D keys).
-* `Obstacle Spawner`: Periodically generates obstacles at random lanes and speeds.
+* `Obstacle Spawner`: Periodically generates obstacles at random lanes with increasing speeds.
 * `Collision Detection`: Detects when the player collides with an obstacle (game over).
-* `Scoring System`: Increments score based on time survived or items collected.
-* `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
+* `Scoring System`: Increments score based on time survived.
+* `Difficulty Scaling`: Obstacle speed increases over time.
 
 ### Implementation
 
@@ -28,7 +28,7 @@ The Lane Runner mini-game challenges players to dodge incoming obstacles across 
 
 * `LaneManager.java`: This class defines the layout of the running lanes. It calculates how many lanes there are, how wide each one is, and exactly where the center of each lane is, which is crucial for placing the player and obstacles correctly.
 
-* `ObstacleManager.java`: This class manages everything related to the obstacles. It's responsible for spawning new obstacles at the top, moving them down the screen, and constantly checking if one has collided with the player.
+* `ObstacleManager.java`: This class manages everything related to the obstacles. It's responsible for spawning new obstacles at the top, moving them down the screen, increasing their speed with time and constantly checking if one has collided with the player.
 
 * `LaneRunnerGameOverScreen.java`: This is the screen you see after the game ends. It acts as a container for displaying your final results and providing navigation options.
 
@@ -42,7 +42,7 @@ The Lane Runner mini-game challenges players to dodge incoming obstacles across 
 
 ### Key Components
 
-* `BallComponent`: Defines ball behaviour, velocity, and tracks score and paddle hits.
+* `BallComponent`: Defines ball behaviour, velocity, and tracks score by tracking wall hits and paddle hits.
 * `CollisionComponent` : Handles collision detection between the ball, paddle, and walls, reverses velocity on collision to simulate bouncing.
 * `PaddleComponent` :  Defines paddle properties such as size, position, and movement constraints.
 * ` PaddleInputComponent` :Captures player input (keys) and updates paddle movement accordingly.
