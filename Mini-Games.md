@@ -79,6 +79,9 @@ Purpose: The UI component that displays the game over information and interactiv
 Key Features: Shows final score, survival time, obstacles dodged, a performance rating, and "Play Again" / "Main Menu" buttons.
 
 
+
+<img width="3544" height="5660" alt="LaneRunnerScreen " src="https://github.com/user-attachments/assets/b0283cee-9173-491b-976d-2e520720f886" />
+
 ## 2. Wall Pong
 
 ### Key Components
@@ -137,6 +140,8 @@ Key Features: Transitions the game to PADDLE_GAME for "playAgain" or MAIN_MENU f
 Package: com.csse3200.game.minigame
 Purpose: The UI component that displays the game over information and interactive buttons for the Wall Pong mini-game.
 Key Features: Shows final score, survival time, balls hit, a performance rating, and "Play Again" / "Main Menu" buttons.
+
+<img width="3804" height="4574" alt="PaddleGameScreen " src="https://github.com/user-attachments/assets/d303e823-cb11-4f0e-af7e-d4e8628694da" />
 
 ## 3. Test Plan
 This test plan covers automated and manual testing for the Wall Pong and Lane Runner minigames. It ensures correct game mechanics, collisions, scoring, and input handling.The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
