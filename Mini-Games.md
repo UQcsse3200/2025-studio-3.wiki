@@ -156,8 +156,8 @@ This test plan covers automated and manual testing for the Wall Pong and Lane Ru
         * Handles safe updates when entity/ball is missing.
 	* Detects paddle collisions (score +1, velocity reversal).
 	* Ensures no score change when ball and paddle are separated.
-* PaddleComponent
+* PaddleComponent:
         * Paddle moves left or right when methods are called.
-* PaddleInputComponent
+* PaddleInputComponent:
         * Paddle moves left/right based on input keys.
 	* No movement when no keys are pressed.
