@@ -7,7 +7,7 @@ Enemy spawns on the right side of a valid lane.
 * **Lane Traversal:**
 Enemy walks to the left of their lane at a certain pace
 * **Collision and Attack:**
-When an enemy collides with a defence, it stops walking and deals damage periodically (how much damage?)
+When an enemy collides with a defence, it stops walking and deals damage periodically according to its attack stat
 * **Health and Death:**
 Determine how much health the enemy has, and trigger a death when it reaches zero
 * **Currency Drop on Death:**
@@ -17,92 +17,92 @@ Trigger a fail state (game over) if an enemy reaches the far left side of the sc
 
 
 ## Usage
-The `createRobotType(String robotType)` method in RobotFactory creates a robot entity of the given type.
+The `createRobotType(String robotType)` method in RobotFactory creates a robot entity of the given type, using the RobotType enum.
 ```java
-public static Entity createRobotType(String robotType) {
-        if (robotType.equalsIgnoreCase("fast")) {
-            return createFastRobot();
-        } else if (robotType.equalsIgnoreCase("tanky")) {
-            return createTankyRobot();
-        } else {
-            return createStandardRobot();
-        }
+public static Entity createRobotType(RobotType robotType) {
+    BaseEnemyConfig config = null;
+    switch (robotType) {
+      case FAST -> config = configs.fastRobot;
+      case TANKY -> config = configs.tankyRobot;
+      case BUNGEE -> config = configs.bungeeRobot;
+      case STANDARD -> config = configs.standardRobot;
+      case TELEPORT -> config = configs.teleportRobot;
     }
+    return createBaseRobot(config);
+  }
 ```
-To spawn a robot, use the ```public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY, String robotType)``` function located in ```GameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
-Alternatively, you can use the ```public Entity spawnRobotAtFloat(float x, float y, String robotType)``` to spawn a robot at specific coordinates
-If either of these functions are called without a ```robotType```, the type will default to a standard robot.
-Here are these functions:
-```java
-// If no robot type given, spawns a standard robot
-    public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY) {
-      return spawnRobotAtTile(cell, centerX, centerY, "standard");
-    }
+To spawn a robot, use the ```public void spawnRobot(int col, int row, RobotType robotType)``` function located in ```LevelGameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
+Alternatively, you can use the ```public void spawnRobotOnDefence(RobotType robotType)``` to spawn a robot on top of a defence.
 
-    // uses LevelGameArea (Level One) grid params
-    public Entity spawnRobotAtTile(GridPoint2 cell, boolean centerX, boolean centerY, String robotType) {
-        // grid params copied from LevelGameArea (Level One)
-        final float xOffset = 2.9f;
-        final float yOffset = 1.45f;
-        final int rows = 5;        // levelOneRows
-        final int cols = 10;       // levelOneCols
-        final float gridHeight = 7f;
-        final float cellScale = gridHeight / rows; // same as LevelGameArea
-
-        // Bounds check on overlay coordinates
-        if (cell.x < 0 || cell.y < 0 || cell.x >= cols || cell.y >= rows) {
-            throw new IllegalArgumentException("Overlay cell out of bounds: " + cell + " within (" + rows + "x" + cols + ")");
-        }
-
-
-        Entity robot = RobotFactory.createRobotType(robotType);
-
-        // Register first so getCenterPosition() is valid
-        spawnEntity(robot);
-
-        float tileX = xOffset + cellScale * cell.x;
-        float tileY = yOffset + cellScale * cell.y;
-
-        float worldX = tileX;
-        float worldY = tileY;
-
-        if (centerX) {
-            worldX += (cellScale / 2f) - robot.getCenterPosition().x;
-        }
-        if (centerY) {
-            worldY += (cellScale / 2f) - robot.getCenterPosition().y;
-        }
-
-        robot.setPosition(worldX, worldY);
-        return robot;
-    }
-
-    // Spawns a standard robot if no type is specified
-    public Entity spawnRobotAtFloat(float x, float y) {
-      return spawnRobotAtFloat(x, y, "standard");
-    }
-
-    public Entity spawnRobotAtFloat(float x, float y, String robotType) {
-
-        Entity robot = RobotFactory.createRobotType(robotType);
-        spawnEntity(robot);
-        robot.setPosition(x, y);
-        return robot;
-    }
-```
-An example use in ```LevelGameArea.java``` is:
+An example use of these functions in ```LevelGameArea.java``` is:
 
 ```java
-spawnRobotAtTile(new GridPoint2(9,4), true, true);
-spawnRobotAtTile(new GridPoint2(9,2), true, true, "fast");
-spawnRobotAtTile(new GridPoint2(9,0), true, true, "tanky");
+    spawnRobot(7, 2, RobotType.TANKY);
+    spawnRobot(10, 1, RobotType.STANDARD);
+    spawnRobot(10, 4, RobotType.FAST);
 ```
 
-when "creating"/loading the area. This spawns a standard robot, fast robot, and tanky robot on lanes 4, 2, and 0.
+when "creating"/loading the area. This spawns a standard robot, fast robot, and tanky robot at (10, 1), (10, 4), and (7, 2) respectively.
 
 
 ## Changing Robot Stats
-To create a **variant robot** with different stats like health and attack, create a new config file for said robot in ```entities/configs```. Then, create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(String robotType)`. 
+To create a **variant robot** with different stats like health and attack, create a new entry for said robot in ```assets/configs/enemies```.
+This entry should look something like this:
+
+```json
+"newRobotVariant": {
+    "name": "New Robot Variant",
+    "atlasFilePath": "images/new_robot.atlas",
+    "defaultSprite": "images/new_robot_default_sprite.png",
+    "health": 60,
+    "attack": 10,
+    "movementSpeed": 20,
+    "scale": 1,
+    "description": "A new robot variant"
+  }
+```
+Make sure that the atlasFilePath and default Sprite are actual files in the assets folder. Default Sprite should eventually be used by the dossier, though this has not been implemented as of writing this.
+
+Once you've done this, add the new variant to the RobotType enum. For example:
+```java
+public enum RobotType {
+    STANDARD,
+    FAST,
+    TANKY,
+    BUNGEE,
+    TELEPORT,
+    NEW_VARIANT
+  }
+```
+Next, add it to the to the create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(RobotType robotType)`. 
+For Example:
+```java
+public static Entity createRobotType(RobotType robotType) {
+    BaseEnemyConfig config = null;
+    switch (robotType) {
+      case FAST -> config = configs.fastRobot;
+      case TANKY -> config = configs.tankyRobot;
+      case BUNGEE -> config = configs.bungeeRobot;
+      case STANDARD -> config = configs.standardRobot;
+      case TELEPORT -> config = configs.teleportRobot;
+      case NEW_VARIANT -> config = configs.newRobotVariant
+    }
+    return createBaseRobot(config);
+  }
+```
+If the robot needs custom behaviour, modify the createBaseRobot class to add it. This will likely involve creating a new task and adding it to the robot. For example, the TeleportRobot's behaviour is created like this.
+
+```java
+if (config instanceof TeleportRobotConfig tcfg) {
+      float[] laneYs = discoverLaneYsFromTiles();
+      // Only attach if we found at least two distinct lanes
+      if (laneYs.length >= 2) {
+        robot.addComponent(
+            new TeleportTask(
+                tcfg.teleportCooldownSeconds, tcfg.teleportChance, tcfg.maxTeleports, laneYs));
+      }
+    }
+```
 
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
