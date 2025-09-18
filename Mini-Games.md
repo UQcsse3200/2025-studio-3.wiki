@@ -35,3 +35,18 @@ Two new mini games were developed and integrated into the existing game framewor
 * Score increments when the ball hits walls or the paddle; the number of successful paddle hits is tracked in BallComponent.
 * Game-over occurs when the ball falls below the paddle. Upon game-over, WallPongGameOverScreen is shown with score, survival time, and paddle hit count.
 * UI elements for score and survival time are displayed during gameplay using LibGDX Labels.
+
+### Test Plan
+This test plan defines the testing strategy for the Wall Pong minigame. It ensures correct ball movement, wall/paddle collisions, scoring, and player input handling. The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
+
+* ### Test Components
+* BallComponent Tests:
+> Ball movement
+	•	Verify that the ball updates its position according to its velocity.
+> Wall collisions
+	•	Left wall: Ball bounces back, X velocity reverses, score increases.
+	•	Right wall: Ball bounces back, X velocity reverses, score increases.
+	•	Top wall: Ball bounces back, Y velocity reverses, score increases.
+> Zero velocity: Ball remains stationary, no score or hits are incremented.
+> Y velocity reversal
+	•	When reverseY() is called, the ball’s Y velocity inverts, score increments, and ball hit count increases.
