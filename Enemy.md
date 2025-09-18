@@ -14,6 +14,8 @@ Determine how much health the enemy has, and trigger a death when it reaches zer
 Trigger a drop of parts/scrap upon the death of a robot for the player to collect
 * **Fail State:**
 Trigger a fail state (game over) if an enemy reaches the far left side of the screen
+* **Variations:**
+See [Bungee Robot](Bungee-Robot) and [Teleporting Robot](Teleport-Enemy)
 
 
 ## Usage
