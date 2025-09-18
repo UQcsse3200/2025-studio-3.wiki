@@ -5,7 +5,14 @@ Unit tests for `TeleportTask` verify cooldown handling, probability edges, lane 
 ---
 ## Demo
 
-https://youtu.be/oXMaFYOl2qQ
+<iframe width="560" height="315"
+  src="https://youtu.be/oXMaFYOl2qQ## "
+  title="YouTube video player"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
 
 ## Setup
 - Uses **JUnit 5**.
