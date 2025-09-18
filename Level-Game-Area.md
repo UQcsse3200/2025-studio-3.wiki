@@ -10,9 +10,7 @@ The aim of game areas is to make it easy to create different levels for the Plan
 
 Note that in the below diagram, the level game area class does not include methods from the interface and abstract classes that were implemented and extended to save space.
 
-
-<img width="635" height="345" alt="Level Game Area UML" src="https://github.com/user-attachments/assets/1961950f-d639-4721-ac7f-031e4528ad54" />
-
+<img width="621" height="321" alt="Level Game Area UML" src="https://github.com/user-attachments/assets/a73001eb-858a-497a-855b-b0536ed84425" />
 
 # Creating and Using
 
