@@ -12,56 +12,30 @@ Note that in the below diagram, the level game area class does not include metho
 
 <img width="621" height="321" alt="Level Game Area UML" src="https://github.com/user-attachments/assets/a73001eb-858a-497a-855b-b0536ed84425" />
 
-# Creating and Using
-
-To create new levels for use in the game add the map image to assets and ensure it is loaded. Then add the name of the level map to the TerrainType enum in the Terrain Factory as follows.
-
-``` Java
-public enum TerrainType {
-    FOREST_DEMO,
-    FOREST_DEMO_ISO,
-    FOREST_DEMO_HEX,
-    LEVEL_ONE_MAP
-  }
-```
-
-Then add the terrain type to the switch statement in createTerrain() like below:
-
-``` Java
-switch (terrainType) {
-    // other terrain types here
-    case LEVEL_ONE_MAP:
-      TextureRegion levelMap =
-            new TextureRegion(resourceService.getAsset("images/level-1-map-v1.png", Texture.class));
-        return createLevelMap(levelMap);
-      default:
-        return null;
-}
-```
 # Adding units to Deck (in-level Inventory)
- - When `LevelGameArea` is created, `spawnDeck()` is called, which in turn places a sprite into the deck using the following method
+ - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are currently hardcoded, however item implementation is done through the `ProfileService`.
+
 ``` java
-private void placeDeckUnit(Supplier<Entity> supplier, String image)
+private void displayUI() {
+    // add components here for additional UI Elements
+    unitList.put("images/sling_shooter_front.png", DefenceFactory::createSlingShooter);
+
+    unitList.put("images/forge_1.png", DefenceFactory::createFurnace);
+
+    for (String itemKey :
+        ServiceLocator.getProfileService().getProfile().getInventory().getKeys()) {
+      if (itemKey.equals("grenade")) {
+        itemList.put("images/items/grenade.png", ItemFactory::createGrenade);
+// truncated here
+ 
 ```
-`spawnDeck()` makes multiple calls to the above function with unique suppliers (fancy lambda functions) and a path to the entity's image that will be placed in the deck.
-`deckUnitCount` is initialised to `0` at the start of spawn deck, which is used to calculate where to place the sprite on the screen.
 
 # Spawning units on the grid
- - The `public void spawnUnit(int position)` method currently places a dummy entity when triggered, this code can be amended to place the actual units when that functionality is completed. Pseudocode logic is given below for this:
-```
-1. Determine which unit type is selected using _selected_unit
-2. Create that unit in it's designated factory
-3. Get and set position coords (existing code)
-4. set scale to render as desired (existing code)
-5. call spawnEntity(unit)
-```
+ - The `public void spawnUnit(int position)` method calls the provided supplier method to place a unit and handles the actions of placed items.
 
 # Future Changes
-
- - Passing of the level map name to the area to allow loading of assets for specific levels without needing to load all at the same time. 
- - Update of spawn logic as described above
- - Drag and Drop functionality
- - Graphical improvements
+ - Simplification of `spawnUnit()` to remove item logic from the method (This was not Team 7 code).
+ - Improvements to Hotbar and user interaction with drag and drop interface.
 
 # Testing
 
