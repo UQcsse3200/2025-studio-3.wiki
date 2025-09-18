@@ -9,6 +9,17 @@ Two new mini games were developed and integrated into the existing game framewor
 ## 1. Lane Runner
 The Lane Runner mini-game challenges players to dodge incoming obstacles across multiple lanes while accumulating points.
 
+
+
+### Key Components
+
+* `Lane System`: Predefined paths (usually 3–5 lanes) for player movement.
+* `Player Controller`: Handles lane-switching inputs (e.g., left/right arrow keys or A/D keys).
+* `Obstacle Spawner`: Periodically generates obstacles at random lanes and speeds.
+* `Collision Detection`: Detects when the player collides with an obstacle (game over).
+* `Scoring System`: Increments score based on time survived or items collected.
+* `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
+
 ### Class Documentation
 
 `LaneRunnerScreen.java`
@@ -66,17 +77,6 @@ Package: com.csse3200.game.minigame
 
 Purpose: The UI component that displays the game over information and interactive buttons for the Lane Runner mini-game.
 Key Features: Shows final score, survival time, obstacles dodged, a performance rating, and "Play Again" / "Main Menu" buttons.
-
-
-### Key Components
-
-* `Lane System`: Predefined paths (usually 3–5 lanes) for player movement.
-* `Player Controller`: Handles lane-switching inputs (e.g., left/right arrow keys or A/D keys).
-* `Obstacle Spawner`: Periodically generates obstacles at random lanes and speeds.
-* `Collision Detection`: Detects when the player collides with an obstacle (game over).
-* `Scoring System`: Increments score based on time survived or items collected.
-* `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
-
 
 
 ## 2. Wall Pong
