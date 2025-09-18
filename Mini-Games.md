@@ -20,64 +20,6 @@ The Lane Runner mini-game challenges players to dodge incoming obstacles across 
 * `Scoring System`: Increments score based on time survived or items collected.
 * `Difficulty Scaling`: Obstacle speed and spawn frequency increase over time.
 
-### Class Documentation
-
-`LaneRunnerScreen.java`
-
-Package: com.csse3200.game.screens
-
-Purpose: Manages the active gameplay of the Lane Runner mini-game. It handles the game loop, player movement, obstacle updates, scoring, and the game-over transition.
-Key Features: Game loop, player input processing, UI display (score, time, player, obstacles), game over detection, resource management.
-
-`LaneRunnerGameOverScreen.java`
-
-Package: com.csse3200.game.screens
-
-Purpose: Displays the game-over results for the Lane Runner mini-game (final score, survival time, obstacles dodged) and provides options to play again or return to the main menu.
-Key Features: Result display, navigation options (play again, main menu), UI construction, resource management.
-
-`LaneManager.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: Defines the geometry and properties of the game lanes for Lane Runner. It calculates lane widths and center positions.
-Key Features: Provides numLanes, laneWidth, and methods to get the center X-coordinate for a given lane index.
-
-`MiniGameInputComponent.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: Handles keyboard input for both the Lane Runner game (player movement) and both mini-game Game Over screens (play again/main menu).
-Key Features: Triggers "moveLeft", "moveRight" events during gameplay; "playAgain", "mainMenu" events on game over.
-
-`ObstacleManager.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: Manages the creation, movement, and collision detection for obstacles in the Lane Runner game.
-Key Features: Spawns obstacles periodically, moves them down the screen at increasing speeds, checks for player collision, and tracks obstacles dodged.
-
-`LaneRunnerPlayerFactory.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: A factory class responsible for creating the player Entity for the Lane Runner game.
-Key Features: Configures the player with a texture, MiniGameInputComponent, scale, and initial position in the middle lane.
-
-`LaneRunnerGameOverActions.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: Defines the actions taken when buttons/input are triggered on the Lane Runner Game Over screen.
-Key Features: Transitions the game to LANE_RUNNER for "playAgain" or MAIN_MENU for "mainMenu".
-
-`LaneRunnerGameOverDisplay.java`
-
-Package: com.csse3200.game.minigame
-
-Purpose: The UI component that displays the game over information and interactive buttons for the Lane Runner mini-game.
-Key Features: Shows final score, survival time, obstacles dodged, a performance rating, and "Play Again" / "Main Menu" buttons.
-
 
 
 <img width="3544" height="5660" alt="LaneRunnerScreen " src="https://github.com/user-attachments/assets/b0283cee-9173-491b-976d-2e520720f886" />
