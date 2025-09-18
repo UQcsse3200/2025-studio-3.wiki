@@ -8,7 +8,7 @@ Cursor Tracking - The overlay automatically updates its position to remain cente
 Scale Control - Developers can adjust the overlay image size,
 
 
-# Creating and Using
+## Creating and Usage
 
 To use the Dragoverlay, add it as a component to a UI entity
 
@@ -19,7 +19,7 @@ overlayEntity.addComponent(dragOverlay);
 spawnEntity(overlayEntity);
 ```
 
-# Starting a Drag
+### Starting a Drag
 
 To begin showing an image under the cursor, use:
 
@@ -67,22 +67,27 @@ public void setImageScale(float scale) {
   }
 ```
 
+## Class UML Diagrams
+<img width="650" height="550" alt="image" src="https://github.com/user-attachments/assets/b7b85dac-1c4c-4734-a933-fcbb4e6e9e17" />
 
-# Testing
+## Testing
 
-Functional testing was done by playing the game and making sure all expected functionality worked. Also unit tests were developed in the file:
+### Unit Testing
+Also unit tests were developed in the file:
 core/src/test/com/csse3200/game/ui/terminal/DragOverlayTest
-
-Overall, these tests ensure that the overlay properly shows, tracks, scales, hides, and cleans up the drag image during gameplay.
+<img width="737" height="222" alt="image" src="https://github.com/user-attachments/assets/e94d100d-0bc7-4524-a937-3e6f1dbc70be" />
 
 ### Visual Functionality Testing
+
+Functional testing was done by playing the game and making sure all expected functionality worked. 
 - Verifying that an image follows a cursor when being dragged.
 - Verifying that the correct character is dragged when it is selected
 - Verifying that a unit only spawns inside the tile that was selected
 - Verifying that releasing outside the grid does nothing.
 - Verifying that right click functionality works to remove a character and stop dragging
 
-## Class UML Diagrams
-<img width="650" height="550" alt="image" src="https://github.com/user-attachments/assets/b7b85dac-1c4c-4734-a933-fcbb4e6e9e17" />
+Overall, these tests ensure that the overlay properly shows, tracks, scales, hides, and cleans up the drag image during gameplay.
+
+
 
 
