@@ -73,8 +73,8 @@ public void setImageScale(float scale) {
 ## Testing
 
 ### Unit Testing
-Also unit tests were developed in the file:
-core/src/test/com/csse3200/game/ui/terminal/DragOverlayTest
+Also unit tests were developed in the file `core/src/test/com/csse3200/game/ui/terminal/DragOverlayTest`, coverage is shown as pf 18 Sep.
+
 <img width="737" height="222" alt="image" src="https://github.com/user-attachments/assets/e94d100d-0bc7-4524-a937-3e6f1dbc70be" />
 
 ### Visual Functionality Testing
