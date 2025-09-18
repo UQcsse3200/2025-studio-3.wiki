@@ -57,14 +57,14 @@ This test plan covers automated and manual testing for the Wall Pong and Lane Ru
 
 * ### Test Components
 * BallComponent:
-        1. Ball movement
-	        * Verify that the ball updates its position according to its velocity.
-        2. Wall collisions
-	        * Left wall: Ball bounces back, X velocity reverses, score increases.
-	        * Right wall: Ball bounces back, X velocity reverses, score increases.
-	        * Top wall: Ball bounces back, Y velocity reverses, score increases.
-        3. Zero velocity: Ball remains stationary, no score or hits are incremented.
-        4. Y velocity reversal: When reverseY() is called, the ball’s Y velocity inverts, score increments, and ball hit count increases.
+1. Ball movement
+	* Verify that the ball updates its position according to its velocity.
+2. Wall collisions
+        * Left wall: Ball bounces back, X velocity reverses, score increases.
+	* Right wall: Ball bounces back, X velocity reverses, score increases.
+	* Top wall: Ball bounces back, Y velocity reverses, score increases.
+3. Zero velocity: Ball remains stationary, no score or hits are incremented.
+4. Y velocity reversal: When reverseY() is called, the ball’s Y velocity inverts, score increments, and ball hit count increases.
 * Collision Component:
         * Handles safe updates when entity/ball is missing.
 	* Detects paddle collisions (score +1, velocity reversal).
