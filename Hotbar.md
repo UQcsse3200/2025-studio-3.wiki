@@ -18,10 +18,11 @@ unitList and itemList are hashmaps that have the type Map<String, Supplier<Entit
 
 # Testing
 The videos below show the hotbar working correctly with different resolutions for the following:
-* remove an item when used
+* removing an item after use
 * correctly reformat the hotbar slot images
-* be the correct size depending on the resolution
-* have the correct hitbox/interaction with the images in the hotbar slots based on resolution
+* being the correct size depending on the resolution
+* having the correct hitbox/interaction with the images in the hotbar slots based on resolution
+* deploying the unit or item at the correct position
 
 Fullscreen game test:
 
