@@ -42,7 +42,7 @@ private void displayUI() {
 ## Unit Tests
 
 Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, with the following Jacoco report as of 18 Sep 25.
-> Of note: spawnUnit, checkGameOver, spawnProjectile, spawnScrap and the multiple lambda functions have been created by other teams, testing will be added for these (either by us or them) but due to time constraints and the back to back PRs into main on 17/18 Sep this has not been done yet.
+> Of note: spawnUnit, checkGameOver, spawnProjectile, spawnScrap, spawnRobotOnDefence and the multiple lambda functions have been created by other teams, testing will be added for these (either by us or them) but due to time constraints and the back to back PRs into main on 17/18 Sep this has not been done yet.
 
 <img width="859" height="656" alt="image" src="https://github.com/user-attachments/assets/4b6892bb-bf44-4e7e-9a60-673fd4ff04ab" />
 
