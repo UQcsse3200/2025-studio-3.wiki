@@ -139,7 +139,7 @@ Purpose: The UI component that displays the game over information and interactiv
 Key Features: Shows final score, survival time, balls hit, a performance rating, and "Play Again" / "Main Menu" buttons.
 
 ## 3. Test Plan
-This test plan defines the testing strategy for the Wall Pong minigame. It ensures correct ball movement, wall/paddle collisions, scoring, and player input handling. The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
+This test plan covers automated and manual testing for the Wall Pong and Lane Runner minigames. It ensures correct game mechanics, collisions, scoring, and input handling.The tests are a mix of unit tests (for automated coverage) and manual testing (for gameplay experience).
 
 * ### Test Components
 * BallComponent Tests:
@@ -152,3 +152,7 @@ This test plan defines the testing strategy for the Wall Pong minigame. It ensur
 3. Zero velocity: Ball remains stationary, no score or hits are incremented.
 4. Y velocity reversal
 	* When reverseY() is called, the ball’s Y velocity inverts, score increments, and ball hit count increases.
+* Collision Component Tests:
+        * Handles safe updates when entity/ball is missing.
+	* Detects paddle collisions (score +1, velocity reversal).
+	* Ensures no score change when ball and paddle are separated.
