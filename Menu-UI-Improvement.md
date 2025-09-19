@@ -1,9 +1,26 @@
 # Introduction
 
-
+# Key Features
 
 
 # Usage
+
+<div style="text-align:center;">
+  <img src="https://github.com/user-attachments/assets/2ffd1b0d-7328-4969-98a4-5578fa95c27a" width="600" />
+  <br><br>
+  <img src="https://github.com/user-attachments/assets/e8369f2c-451c-46dc-bdf1-71e821bbe843" width="600" />
+  <br><br>
+  <img src="https://github.com/user-attachments/assets/6e78b03c-a9c0-4de9-b94b-74705222e28b" width="300" />
+</div>
+
+
+
+
+## Fonts Reference
+- **Jersey 10** – designed by Sarah Cadigan-Fried. Source: [Google Fonts](https://fonts.google.com/specimen/Jersey+10)
+
+
+
 
 1. We added a utility method to make labels white:
 
@@ -80,3 +97,8 @@ Then, register the new screen in `GDXGame.java` by adding `NEW_SCREEN` to `Scree
     game.setScreen(screenType);
   }
 ```
+
+
+# Sequence Diagram
+# UML Diagram
+
