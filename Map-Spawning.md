@@ -10,7 +10,7 @@ The aim of this implementation is to simplify the map loading process by cutting
 This method generates the game map as a single image entity, scaling it to match the specified world dimensions and optionally positioning it either at the bottom-left corner or centered in the world. It returns the fully prepared entity ready for rendering in the game.
 Also, it can be used by mapping the level integer to a TerrainFactory.TerrainType (currently supporting levels 1 and 2). If an unsupported level is provided, it logs an error and returns null.
 
-````
+````java
 public Entity createLevelMap(int level) {
     TerrainFactory.TerrainType terrainType;
 
