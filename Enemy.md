@@ -63,7 +63,7 @@ This entry should look something like this:
     "description": "A new robot variant"
   }
 ```
-Make sure that the atlasFilePath and default Sprite are actual files in the assets folder. Default Sprite should eventually be used by the dossier, though this has not been implemented as of writing this.
+Make sure that the atlasFilePath and default Sprite are actual files in the assets folder. Default Sprite should eventually be used by the dossier, though this has not been implemented as of writing this. Make sure that your atlas file has animations for moveLeft, moveLeftDamaged, attack, attackDamaged, and default, as well as any additional animations for the variant. If your variant adds animations, you will have to add them seperately and add them to the robotAnimationController.
 
 Once you've done this, add the new variant to the RobotType enum. For example:
 ```java
