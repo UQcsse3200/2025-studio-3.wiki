@@ -42,6 +42,7 @@
   * [Transient vs "Global" Services](https://github.com/UQcsse3200/2025-studio-3/wiki/Transient-vs-%22Global%22-Services)
   * [Config Service](https://github.com/UQcsse3200/2025-studio-3/wiki/Config-Service)
   * [Profile Service](https://github.com/UQcsse3200/2025-studio-3/wiki/Profile-Service)
+  * [DiscordRichPresenceService](DiscordRichPresenceService)
 
 </details>
 
