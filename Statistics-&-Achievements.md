@@ -107,3 +107,5 @@ Map<String, Integer> allStats = stats.getAllStatistics();
 ## Testing
 
 The Statistics system includes comprehensive unit testing through `StatisticsTest` class, covering constructor initialization, statistic updates, achievement unlocking logic, and edge cases like null inputs and negative values. Visual testing was conducted to verify the `StatisticsScreen` displays correctly with proper layout and navigation. Integration testing involved running the complete game flow to ensure statistics update properly during gameplay and that achievement notifications appear correctly when milestones are reached. The test suite validates both the core functionality and the user interface components, ensuring reliable operation across different game scenarios.
+
+Original test plan for first phase of Statistics implementation found at [Original Statistics Test Plan](Original-Statistics-Test-Plan).

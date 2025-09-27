@@ -4,19 +4,14 @@
 Items are entities that can be purchased from the [Shop](Shop), using coins. These entities are single-use and will be 'dragged-and-dropped' similar to the placeable defenses. Each item has a different effect and disappears from the game screen after triggering its relevant event on all the affected entities.
 
 ## Key Components
-* `Item` - Abstract base super class for all the following item components. Further details in `Implementation` below
-    * `BuffComponent` - doubles the maximum health of a defense unit
-    * `CoffeeComponent` - temporarily increases attack speed of a defense unit
-    * `EmpComponent` - temporarily disables (freezes) all enemies in a large radius
-    * `GrenadeComponent` - damages all enemies in a small radius after a short delay
-    * `NukeComponent` - destroys all entities on screen
-* `ItemFactory`- Creates item entities with the correct components (above)
+* `ItemComponent` - Provides the ability to add an Item Type to an Entity for the purpose of identifying the particular Item an animation Entity is representing.
+* `ItemFactory`- Creates item entities with the correct components.
+* `items.json` - Config file to distinguish between different items.
 
 ## Design
-The following placeholder textures are currently being used:
+The following textures are currently being used:
 
-<img width="470" height="76" alt="image" src="https://github.com/user-attachments/assets/59b09843-9181-4111-a261-2bb7350dfc56" />
-
+<img width="777" height="325" alt="image" src="https://github.com/user-attachments/assets/b6a054b5-b940-4df9-8937-5beaebf47d33" />
 
 ## Implementation
 * `ItemFactory` - Consists of a private `createBaseItem()` function that creates an `Entity` object and adds relevant components:
@@ -37,113 +32,76 @@ private static Entity createBaseItem() {
 Each item has additional relevant components added to the `Entity` object, for example:
 ```java
 public static Entity createNuke() {
-    return createBaseItem()
-        .addComponent(new TextureRenderComponent("images/item_nuke.png"))
-        .addComponent(new NukeComponent());
+  BaseItemConfig config = configService.getItemConfig("nuke");
+  return createBaseItem()
+      .addComponent(new TextureRenderComponent(config.getAssetPath()))
+      .addComponent(new ItemComponent(ItemComponent.Type.NUKE));
 }
 ```
-* `Item` - Contains uninitialised fields `name` (UI display name), `eventName` (name of event triggered by use), `cost` (coin value) & `desc` (tooltip/shop description), each with a respective 'getter' (these fields are instantialised with relevant values by each item subclass). When any component belonging to the superclass `Item` is created (which happens on instantialisation of an item entity, as shown above), the entity of which it is added to begins listening for the event "dropped" (which is to be called when it is deployed on the game screen):
+* `items.json` - Each item has a config containing relevant info, e.g.
 ```java
-@Override
-public void create() {
-    entity.getEvents().addListener("dropped", this::onDropped);
-}
-```
-When the event "dropped" is triggered, the following method triggers `eventName` to all target entities (explained in `Usage`):
-```java
-protected void onDropped(Entity[] entities) {
-    String event = getEventName();
-
-    for (Entity e : entities) {
-        e.getEvents().trigger(event);
-    }
-    entity.dispose();
-}
+"buff": {
+  "name": "Buff",
+  "description": "Temporarily doubles damage for 30s. One time use.",
+  "eventName": "buff",
+  "assetPath": "images/items/buff.png",
+  "cost": 30
+},
 ```
 
 ## Usage
-* Create items via `ItemFactory`:
+When the selected unit is an item, and `SpawnUnit()` is called, the program is funelled into the following *if* statement:
 ```java
-Entity coffee = ItemFactory.createCoffee();
-Entity buff = ItemFactory.createNuke();
+if (item != null && selectedTile != null) {
+      String itemType = item.getType().toString();
+      logger.info("Spawning item {}", itemType);
+      String key = item.getType().toString().toLowerCase(Locale.ROOT);
+
+      // Remove one instance of the Item from the inventory
+      ServiceLocator.getProfileService().getProfile().getInventory().removeItem(key);
+
+      // ...
+}
 ```
-* Access item properties:
+Where the effects service is called upon to play the appropriate effect. Then, if the item is one of the few meant to deal damage to robots upon placement:
 ```java
-CoffeeComponent coffeeComp = coffee.getComponent(CoffeeComponent.class);
-float duration = coffeeComp.getDuration();
-```
-* Use an item:
-```java
-// Use window query / grid logic with relevant item range to determine affected entities.
-Entity[] targets = { enemyOne, enemyEtc };
-grenade.getEvents().trigger("dropped", targets);
-```
-* Implement custom behavior in receiving entities by listening for the item’s event:
-```java
-entity.getEvents().addListener("coffee_start", this::applyAttackSpeedBuff);
+Set<String> damagingItems = Set.of("GRENADE", "EMP", "NUKE"); // ~ can be changed when we want different items to have different effects
+if (damagingItems.contains(item.getType().toString())) {
+  // Window query (3x3) ~ can be changed as necessary
+  float radius = 1.5f * tileSize;
+
+  List<Entity> toRemove = new ArrayList<>(); // targets
+  for (Entity r : robots) {
+    Vector2 pos = r.getPosition();
+    if (Math.abs(entityPos.x - pos.x) <= radius && Math.abs(entityPos.y - pos.y) <= radius) {
+      toRemove.add(r);
+    }
+  }
+  for (Entity r : toRemove) {
+    // can be changed to damage partially, once that is implemented by other team
+    requestDespawn(r);
+    robots.remove(r);
+  }
+}
 ```
 
 ## Testing
-The following code was added to `ForestGameArea`, with the gif demonstrating the result. This was also tested with the other items, to ensure each item de-rendered after the appropriate time.
-```java
-Entity entity = ItemFactory.createNuke();
-spawnEntityAt(entity, PLAYER_SPAWN, true, true);
-player.getEvents().addListener("nuke", () -> {
-    System.out.println("\n player has received nuke event \n");
-});
-Entity.getEvents().trigger("dropped", new Entity[]{player});
-```
-![Recording 2025-09-04 124527](https://github.com/user-attachments/assets/5ebb57a4-e780-424e-b64f-df155e460fe4)
+Visual testing of correct de-rendering of robots upon the placement of a *damaging* item (EMP, grenade, nuke). Note at this stage robots do not have functional damage or death implemented, so all *damaging* items completely destroy targets.
 
-*Note: couldn't get the recording to work, but the items were rendered and de-rendered correctly.*
+![Recording 2025-09-16 200835](https://github.com/user-attachments/assets/4806f8b2-89ae-49d2-a946-8870c1eba2fb)
 
 ## UML Diagrams
 ```mermaid
 classDiagram
-    class Item {
-        - String name
-        - String eventName
-        - float cost
-        - String desc
-        + create() void
-        + onDropped(Entity[] entities) void
-        + getName() String
-        + getEventName() String
-        + getCost() float
-        + getDesc() String
+    class ItemComponent {
+        - enum Type
+        - Type type
+        + getType() Type
     }
-
-    class BuffComponent {
-        - BuffComponent()
-    }
-
-    class CoffeeComponent {
-        - CoffeeComponent()
-    }
-
-    class EmpComponent {
-        - EmpComponent()
-        + onDropped(Entity[] entities) void
-    }
-
-    class GrenadeComponent {
-        + GrenadeComponent()
-        + onDropped(Entity[] entities) void
-    }
-
-    class NukeComponent {
-        - NukeComponent()
-        + onDropped(Entity[] entities) void
-    }
-
-    Item <|-- BuffComponent
-    Item <|-- CoffeeComponent
-    Item <|-- EmpComponent
-    Item <|-- GrenadeComponent
-    Item <|-- NukeComponent
 
 class ItemFactory {
         - ItemFactory()
+        - ConfigService configService
         + createGrenade() Entity
         + createCoffee() Entity
         + createBuff() Entity
@@ -151,4 +109,27 @@ class ItemFactory {
         + createNuke() Entity
         + createBaseItem() Entity
     }
+
+class items {
+      - buff : ItemConfig
+      - coffee : ItemConfig
+      - emp : ItemConfig
+      - grenade : ItemConfig
+      - nuke : ItemConfig
+      - shield : ItemConfig
+      - charmHack : ItemConfig
+      - scrapper : ItemConfig
+      - conscriptionOrder : ItemConfig
+      - doomHack : ItemConfig
+    }
+
+    class ItemConfig {
+      - name : String
+      - description : String
+      - eventName : String
+      - assetPath : String
+      - cost : int
+    }
+
+    items--> ItemConfig
 ```

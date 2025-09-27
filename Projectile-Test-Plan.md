@@ -9,3 +9,14 @@
 
 # Method
 JUnit tests were implemented in `AttackTaskTest` class to validate the attack functionality of the projectile.  
+
+### `AttackTaskTest`
+- `attackWhenInRange()` - Verify that the human defence will begin to attack as soon as a Robot enters its firing range
+- `noAttackWhenOutOfRange()` - Verify that the human defence won't start attacking if there is a robot outside its firing range
+- `startTriggersAttackStartAndFire()` - Verify that calling start() on the attack task triggers both the "attackStart" and "fire" events immediately
+- `firesAfterCooldown()` - Checks that the human correctly waits for the cooldown period between fires
+- `firesMultipleTimesOverTime()` - Checks through a period of time that the robot has been firing consistently as expected
+
+# Visual Testing
+Projectiles despawn when they collide with a robot. It applies damage to the robot as well (as seen by the robot entity flickering upon collision with a sling shot).
+![ezgif-28401b872e3379](https://github.com/user-attachments/assets/39fba509-15de-4a2b-a21d-64226da30385)

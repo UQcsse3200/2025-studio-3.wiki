@@ -70,6 +70,11 @@ Entity robot = RobotFactory.createRobotType("teleportation");
 robot.setPosition(spawnX, laneY);
 ServiceLocator.getEntityService().register(robot);
 ```
+or create robot in levelGameArea:
+```
+spawnRobot(9, 3, RobotType.TELEPORT);
+
+```
 
 
 

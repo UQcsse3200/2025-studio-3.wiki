@@ -22,6 +22,7 @@ You can use the navigation bar on the right to find the page you're looking for.
     * [Items](Items)
   * [Skill Tree](Skill-Tree)
   * [Achievements System](Achievements-System)
+  * [Item Effects Service](Item-Effects-Service)
 * [Currency](Currency)
 * [Attacking System](Attacking-System)
 * [Service Locator](Service-Locator)
@@ -34,6 +35,9 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Using the Input System](Using-the-Input-System)
 * [UI](UI): Rendering UI elements on the game screen.
   * [Draggable and NonDraggable Characters](Draggable-and-NonDraggable-Characters)
+  * [Hotbar](Hotbar)
+  * [DragOverlay](DragOverlay)
+
 * [Animations](Animations): Adding animations to entities.
   * [Creating Atlas Files and Animations](Creating-Atlas-Files-and-Animations): Step-by-step guide to creating animations
 * [Audio](Audio-System): Playing audio.
@@ -44,8 +48,13 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Game Area](Game-Areas)
   * [Level Game Area](Level-Game-Area)
   * [Inventory Bar](Inventory-Bar)
+  * [Map Spawning](Map-Spawning)
+
 * [Grid](Grid)
   * [Tiles](Tiles)
+* [Mini Games](https://github.com/UQcsse3200/2025-studio-3/wiki/Mini-Games)
+* [[Slot Machine]]
+
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * Persistence

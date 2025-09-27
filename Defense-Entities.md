@@ -13,7 +13,7 @@ The basic sling shooter sprite:
 
 The basic furnace sprite:
 
-
+![furnace](https://github.com/user-attachments/assets/ead2d2b7-3de3-448a-b00b-a162e44afd47)
 
 
 # Entity Creation
