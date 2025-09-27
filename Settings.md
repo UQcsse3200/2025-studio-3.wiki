@@ -66,29 +66,65 @@ classDiagram
 
 ### Key Public Methods
 
-**SettingsService.getSettings()**
-- Returns the current Settings object
-- Use when you need to read current configuration values
-- Example: `float volume = settingsService.getSettings().getSoundVolume()`
+**SettingsService.getSoundVolume()**
+- Returns the current sound effects volume with master volume applied (0.0 to 1.0)
+- Use for audio system volume calculations with proper scaling
+- Example: `float volume = settingsService.getSoundVolume()`
 
-**SettingsService.changeDisplayMode(Settings.Mode mode)**
-- Changes between windowed, fullscreen, and borderless modes
-- Automatically applies changes to LibGDX graphics system
-- Use when user selects a different display preference
+**SettingsService.getMusicVolume()**
+- Returns the current music volume with master volume applied (0.0 to 1.0)
+- Use for background music volume calculations
+- Example: `float volume = settingsService.getMusicVolume()`
 
-**SettingsService.changeAudioSettings(float music, float sound, float voice, float master)**
-- Updates all audio volume levels with validation
-- Automatically applies master volume scaling
-- Use when user adjusts audio sliders in settings UI
+**SettingsService.getVoiceVolume()**
+- Returns the current voice volume with master volume applied (0.0 to 1.0)
+- Use for voice/dialogue volume calculations
+- Example: `float volume = settingsService.getVoiceVolume()`
 
-**SettingsService.changeKeybinds(int pause, int skip, int interaction, int up, int down, int left, int right)**
-- Updates all input key mappings
-- Use when user rebinds controls in settings menu
+**SettingsService.getSettings().getCurrentUIScale()**
+- Returns the current UI scale setting (SMALL, MEDIUM, LARGE)
+- Use when determining UI element sizing and scaling
+- Example: `UIScale scale = settingsService.getSettings().getCurrentUIScale()`
 
-**SettingsService.saveSettings()**
-- Persists current settings to external JSON file
-- Automatically called after settings changes
-- Use to ensure settings are saved before application exit
+**SettingsService.getSettings().getDifficulty()**
+- Returns the current game difficulty (EASY, NORMAL, HARD)
+- Use for gameplay balancing and enemy scaling
+- Example: `Difficulty diff = settingsService.getSettings().getDifficulty()`
+
+**SettingsService.getSettings().getQuality()**
+- Returns the current graphics quality setting (LOW, HIGH)
+- Use for determining rendering quality and performance settings
+- Example: `Quality quality = settingsService.getSettings().getQuality()`
+
+**SettingsService.getSettings().getPauseButton()**
+- Returns the key code for the pause button
+- Use for input handling and pause functionality
+- Example: `int pauseKey = settingsService.getSettings().getPauseButton()`
+
+**SettingsService.getSettings().getInteractionButton()**
+- Returns the key code for the interaction button
+- Use for player interaction with objects and NPCs
+- Example: `int interactKey = settingsService.getSettings().getInteractionButton()`
+
+**SettingsService.getSettings().getUpButton()**
+- Returns the key code for the up movement button
+- Use for player movement input handling
+- Example: `int upKey = settingsService.getSettings().getUpButton()`
+
+**SettingsService.getSettings().getDownButton()**
+- Returns the key code for the down movement button
+- Use for player movement input handling
+- Example: `int downKey = settingsService.getSettings().getDownButton()`
+
+**SettingsService.getSettings().getLeftButton()**
+- Returns the key code for the left movement button
+- Use for player movement input handling
+- Example: `int leftKey = settingsService.getSettings().getLeftButton()`
+
+**SettingsService.getSettings().getRightButton()**
+- Returns the key code for the right movement button
+- Use for player movement input handling
+- Example: `int rightKey = settingsService.getSettings().getRightButton()`
 
 ## Testing
 
