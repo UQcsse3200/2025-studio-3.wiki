@@ -46,7 +46,7 @@ Items are configured in `items.json`. Each item can include a `trigger` field (e
 
 1. Add Item Configuration - add new Item to `items.json` with a trigger field.
 
-2. Add animations in [ItemEffectsService](Item-Effects-Service) and sounds (see Sounds and Music).
+2. Add animations in [ItemEffectsService](Item-Effects-Service) and sounds (see [Audio](Audio)).
 
 3. Implement Defence Listeners - in Defence classes, add event listeners to respond to the trigger (see also [Defense Entities](Defense-Entities)):
     ```java
