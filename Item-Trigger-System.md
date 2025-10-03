@@ -1,4 +1,4 @@
-# Item Trigger System Documentation
+# Item Trigger System
 
 ## Overview
 
