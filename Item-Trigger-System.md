@@ -31,7 +31,7 @@ When an item with a trigger is used:
 
 ### Defining Item Triggers
 
-Items are configured in `items.json`. Each item can include a `trigger` field (eg Buff has "doubleDamage" and coffee has "doubleFireRate").
+Items are configured in `items.json`. Each item can include a `trigger` field (eg Buff has "doubleDamage" and Coffee has "doubleFireRate").
 
 ### Trigger Field
 
