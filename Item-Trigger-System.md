@@ -46,14 +46,14 @@ Items are configured in `items.json`. Each item can include a `trigger` field (e
 
 1. Add Item Configuration - add new Item to `items.json` with a trigger field.
 
-2. Add animations in ItemEffectsService and sounds (see Sounds and Music).
+2. Add animations in [ItemEffectsService](Item-Effects-Service) and sounds (see Sounds and Music).
 
-3. Implement Defence Listeners - in Defence classes, add event listeners to respond to the trigger (see also (Defense Entities)[Defense-Entities]):
+3. Implement Defence Listeners - in Defence classes, add event listeners to respond to the trigger (see also [Defense Entities](Defense-Entities)):
     ```java
     entity.getEvents().addListener("newEffectNameStart", this::activateEffect);
     entity.getEvents().addListener("newEffectNameStop", this::deactivateEffect);
     ```
-4. Implement Effect Logic - create the methods to handle the effect (see (Defense Entities)[Defense-Entities], (Attacking System)[Attacking-System] and related pages).
+4. Implement Effect Logic - create the methods to handle the effect (see [Defense Entities](Defense-Entities), [Attacking System](Attacking-System) and related pages).
 
 ## Current Trigger Types
 
