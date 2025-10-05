@@ -151,7 +151,7 @@ There are 4 ways to advance to the next beat:
 ```json
 {
     "mode": "auto_delay",
-    "duration": 200
+    "delay": 200
 }
 ```
 - `mode`: Must be `"auto_delay"`.
