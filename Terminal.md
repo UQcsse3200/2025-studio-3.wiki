@@ -34,3 +34,22 @@ Example usage: `skipWave`
 Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels.  
 Example usage: `spawnRobot 3`
 
+## Creating Future Commands
+Terminal commands are located under `game/ui/terminal/commands`.  
+They all follow a similar general structure in the `Command.java` interface:  
+```package com.csse3200.game.ui.terminal.commands;
+
+import java.util.ArrayList;
+
+/** A generic command class. */
+public interface Command {
+  /**
+   * Action a command.
+   *
+   * @param args command args
+   * @return command was successful
+   */
+  boolean action(ArrayList<String> args);
+}
+```  
+New commands must be placed inside `Terminal.java` in `Terminal(Map<String, Command> commands)` to be recognised by the terminal.
