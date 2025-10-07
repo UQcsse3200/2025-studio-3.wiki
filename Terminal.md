@@ -7,30 +7,30 @@ Allows unlocking progress on save file (level completion, coin and skill point o
 ## Command List and Usage
 
 ### unlockEverything
-Sets all levels on the world map to be unlocked, and grants the user a large number of coins and skill points.
+Sets all levels on the world map to be unlocked, and grants the user a large number of coins and skill points.  
 Example usage: `unlockEverything`
 
 ### errorDialogue
-Causes an error box with placeholder text to pop up in order to quickly test the dialogue system.
+Causes an error box with placeholder text to pop up in order to quickly test the dialogue system.  
 Example usage: `errorDialogue`
 
 ### infiniteMoney
-Grants the user 9999 scrap inside the level. Does nothing outside levels.
+Grants the user 9999 scrap inside the level. Does nothing outside levels.  
 Example usage: `infiniteMoney`
 
 ### setLevel
-Sets the internal level to the one corresponding to the string given after the setLevel command. This change is not reflected in the world map. Invalid level strings are ignored.
+Sets the internal level to the one corresponding to the string given after the setLevel command. This change is not reflected in the world map. Invalid level strings are ignored.  
 Example usage: `setLevel levelOne`
 
 ### setWave
-Changes the current wave to the given wave immediately. Does nothing outside levels.
+Changes the current wave to the given wave immediately. Does nothing outside levels.  
 Example usage: `setWave 3`
 
 ### skipWave
-Ends the current wave immediately. Does nothing outside levels.
+Ends the current wave immediately. Does nothing outside levels.  
 Example usage: `skipWave`
 
 ### spawnRobot
-Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels.
+Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels.  
 Example usage: `spawnRobot 3`
 
