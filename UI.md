@@ -81,3 +81,28 @@ Remove actors from the stage in `dispose()`:
   }
 }
 ```
+
+# UI Factory
+
+## Buttons
+UIFactory also allows for the creation of a standardised back or exit button to be displayed in the top left corner of the screen. The button has consistent styling and UI scaling support. The button is automatically created with a trigger to call the relevant "back" or "exit" event on clicked.
+
+To use this button, in the relevant class, create the listener to handle the "back" or "exit" event, then call either `createBackButton()` or `createExitButton` as required, and pass in the eventHandler and stageHeight. Then ensure to add the button to the stage. For example:
+
+```
+entity
+    .getEvents()
+    .addListener(
+        "back",
+        () -> {
+          logger.debug("Back button clicked");
+          game.setScreen(GdxGame.ScreenType.WORLD_MAP);
+        });
+
+TextButton closeButton = ui.createBackButton(entity.getEvents(), stage.getHeight());
+stage.addActor(closeButton);
+```
+
+Similarly, ImageButtons can be created via the UIFactory based on variable height and width and a given texture, in order to utilise UIFactory scaling support.
+
+All buttons in UIFactory create the button with the button clicked sound already implemented.
