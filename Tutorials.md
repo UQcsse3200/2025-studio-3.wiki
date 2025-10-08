@@ -24,5 +24,6 @@ In the `constructEntity(Stage stage)` method in `WorldMapScreen`, an instance of
 
 A 'Tutorial' button is displayed in the top-left corner of the world map. Clicking this button shows or hides the tutorial box. 
 
-When the player initially enters the world map screen, the tutorial box is displayed. The box displays steps progressively, and move to the next message when triggered by the player. 
+When the player initially enters the world map screen, the tutorial box is displayed. The box displays steps progressively, and move to the next message when triggered through keypresses that follow the tutorial instructions (1. W/A/S/D to move, 2. E to interact, 3. Q/K to zoom). 
 
+After the tutorial is completed, the box fades away. Clicking the 'Tutorial' button again displays the tutorial box again, but with all instructions listed simultaneously instead of progressively. Toggling this button shows and hides the box. 
