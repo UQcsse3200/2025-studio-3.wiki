@@ -15,7 +15,7 @@ Trigger a drop of parts/scrap upon the death of a robot for the player to collec
 * **Fail State:**
 Trigger a fail state (game over) if an enemy reaches the far left side of the screen
 * **Variations:**
-See [Bungee Robot](Bungee-Robot) and [Teleporting Robot](Teleport-Enemy)
+See [Bungee Robot](Bungee-Robot), [Teleporting Robot](Teleport-Enemy), [Bomber Robot](Bomber-Robot)
 
 
 ## Usage
