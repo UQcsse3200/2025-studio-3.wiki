@@ -10,7 +10,7 @@ Gunner enemies are driven by a new ```GunnerAttackTask``` that allows them to sh
 
 Purpose: Shoot projectiles at defense entities--mixing the playstyle of the game, forcing the player to adapt to the game.
 
-Class: core/src/main/com/csse3200/game/components/tasks/GunnerAttackTask.java
+Class: ```core/src/main/com/csse3200/game/components/tasks/GunnerAttackTask.java```
 
 Constructor: 
 ```
