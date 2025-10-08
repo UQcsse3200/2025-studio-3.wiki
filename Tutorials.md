@@ -10,5 +10,19 @@ A step-by-step tutorial for the Level Map screen that introduces core gameplay m
 An interactive tutorial for the World Map screen that teaches basic controls and navigation
 
 # Implementation 
+### LevelMapTutorial
 An instance of `LevelMapTutorial` is created in the `create()` method when the `currentLevelKey == "levelOne"`. 
+
+Predefined tutorial messages for Level 1 is stored in a `String[]`. 
+
+When a player enters Level 1, the game pauses and the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the space bar or the 'next' button is clicked. The tutorial can also be skipped by clicking a 'Skip Tutorial' button, and gameplay is automatically resumed. 
+
+`GameTime.setTimeScale(0f)` is used to pause gameplay, and `GameTime.setTimeScale(1f)` to resume after completing or skipping the tutorial.
+
+### WorldMapTutorial
 In the `constructEntity(Stage stage)` method in `WorldMapScreen`, an instance of `WorldMapTutorial` is constructed. 
+
+A 'Tutorial' button is displayed in the top-left corner of the world map. Clicking this button shows or hides the tutorial box. 
+
+When the player initially enters the world map screen, the tutorial box is displayed. The box displays steps progressively, and move to the next message when triggered by the player. 
+
