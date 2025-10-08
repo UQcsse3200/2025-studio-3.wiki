@@ -2,7 +2,7 @@ This page documents the Gunner Robot enemy feature, its configuration, factory i
 
 # Overview
 
-Gunner enemies are driven by a new GunnerAttackTask that allows them to shoot projectiles at defense entities. 
+Gunner enemies are driven by a new ```GunnerAttackTask``` that allows them to shoot projectiles at defense entities. 
 
 # How It Works
 
@@ -20,11 +20,17 @@ public GunnerAttackTask(float attackRange, short targetLayer);
 * @param targetLayer - target type
 
 Update loop:
-1. Skip if maxTeleports reached 
-2. Start timer = cooldownSec
-3. Each update subtracts GameTime.getDeltaTime()
-4. When timer <= 0, teleport to a different Y
-5. On success: increament teleportsDone, reset timer
+1.Check for the nearest visible target using getNearestVisibleTarget().
+
+2. If a valid target is found within attackRange, the gunner triggers an attack sequence.
+
+3.The projectile is created via the ProjectileFactory, assigned a target layer, speed, and damage.
+
+4.The gunner enters a cooldown period before it can attack again.
+
+5. If no target is visible, the task pauses until one is detected.
+
+6.This system ensures that ranged enemies behave intelligently and only attack when targets are in range.
 
 # RobotFactory Integration
 ```
@@ -79,7 +85,6 @@ The atlas from atlasFilePath must be loaded before robot creation:
 Create robot in levelGameArea:
 ```
 unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
-
 ```
 
 
