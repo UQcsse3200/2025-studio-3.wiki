@@ -67,5 +67,4 @@ Defender type entities have the capacity to detect when a enemy is within their 
 To allow a defence entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
 
 # UML Diagram
-<img width="1102" height="2264" alt="DefenceFactoryUML3" src="https://github.com/user-attachments/assets/de1f6298-b773-497c-84e6-9e4e1dd05c87" />
-
+<img width="551" height="1132" alt="DefenceFactoryUML" src="https://github.com/user-attachments/assets/c74225f1-4773-41f7-9a22-a4d005a031f8" />
