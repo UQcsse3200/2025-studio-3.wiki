@@ -26,8 +26,8 @@ Ensures that the gunner does not fire when there are no valid targets detected b
 ---
 
 ## Key Behaviours verified
-- **Correct cooldown handling between attacks.**
-- **Proper firing logic tied to the "fire" event.**
-- **Conditional attack behavior (only fires if target exists and is in range).**
-- **Priority handling for AI task scheduling. **
+- Correct cooldown handling between attacks.
+- Proper firing logic tied to the "fire" event.
+- Conditional attack behavior (only fires if target exists and is in range).
+- Priority handling for AI task scheduling. 
 
