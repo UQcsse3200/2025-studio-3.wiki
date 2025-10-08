@@ -29,14 +29,13 @@ Update loop:
 6. This system ensures that ranged enemies behave intelligently and only attack when targets are in range.
 
 # RobotFactory Integration
-```
-Entity robot = RobotFactory.createRobotType("teleportation");
-```
 
-- Loads TeleportRobotConfig from configs/Enemies.json.
+- Loads GunnerRobotConfig from configs/Enemies.json.
 - Attaches standard robot components (physics, collider, combat, animation, etc.).
-- If ≥2 lanes discovered from tile entities, attaches a TeleportTask with config values.
-- If no lanes, no teleport task is attached.
+- Adds a ```GunnerAttackTask``` and ```MoveLeftTask``` with parameters defined in the configuration file.
+- The gunner’s projectile type and target layer are passed to the ProjectileFactory when firing.
+
+
 
 
 # Configuration
