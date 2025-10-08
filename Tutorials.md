@@ -4,11 +4,9 @@ The tutorials are designed to be non-intrusive, allowing players to progress at 
 
 # Key Components
 The tutorial system consists of two main components that deliver tutorials in different game contexts:
-
-***
-## LevelMapTutorial
+### LevelMapTutorial
 A step-by-step tutorial for the Level Map screen that introduces core gameplay mechanics
-## WorldMapTutorial
+### WorldMapTutorial
 An interactive tutorial for the World Map screen that teaches basic controls and navigation
 
 # Implementation 
