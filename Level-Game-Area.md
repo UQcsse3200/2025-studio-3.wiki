@@ -142,11 +142,22 @@ Below is a sample implementation for updated levels.json:
 ```
 
 
-2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. Right click functionality of removing troops has also been maintained.
+2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. The right-click functionality of removing troops has also been maintained.
 
 https://github.com/user-attachments/assets/af181cbc-ec7c-4a47-9705-b5257a4a83a1
 
 
+## Key Changes made for refactoring
+
+The LevelGameArea class was refactored to improve maintainability, fix spawning logic issues, and streamline map loading by removing dependencies on outdated factory classes. The refactor also introduced improved wave preview functionality and enhanced unit tracking.
+
+* Removed MapFactory and TerrainFactory dependencies – Map loading was refactored to directly load map textures and configurations from levels.json rather than relying on intermediary factory classes.
+
+* Improved unit tracking – Fixed inconsistencies in how spawned units were tracked and removed within LevelGameArea, ensuring more accurate synchronisation between the game state and internal lists.
+
+* Wave preview implementation – added a wave preview camera pan feature to show upcoming enemy waves. Included unit tests to verify camera movement and entity placement.
+
+* Refactored structure and cleanup – Reorganised variable definitions and simplified constructors, removing redundant logic and unused imports to enhance code clarity.
 
 
 
