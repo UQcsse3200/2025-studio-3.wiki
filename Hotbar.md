@@ -16,6 +16,10 @@ To use the hotbar properly the items and units that are wanted to be displayed o
 
 unitList and itemList are hashmaps that have the type Map<String, Supplier<Entity>>, using .put(imagePathString, entitySupplier) will add that unit or item to the hotbar.
 
+# Class Diagram
+
+<img width="600" height="470" alt="Hotbar Display UML" src="https://github.com/user-attachments/assets/d6dfe4af-ffec-4f3a-802d-34147b8d1f8e" />
+
 # Testing
 The videos below show the hotbar working correctly with different resolutions for the following:
 * removing an item after use
