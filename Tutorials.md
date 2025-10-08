@@ -39,6 +39,7 @@ If the world map tutorial messages are to be changed, the tutorial message label
 To test the tutorial display and functionality, visual testing on both the Level Map and World Map tutorials were conducted. This included testing in both fullscreen and windowed display, and ensuring all buttons and keypresses work as intended and UI components were integrated seamlessly into the game UI. 
 
 ### LevelMapTutorial 
-
+https://github.com/UQcsse3200/2025-studio-3/blob/task/gameplay-tutorials/LevelMapTutorialTest.mp4
 
 ### WorldMapTutorial
+https://github.com/UQcsse3200/2025-studio-3/blob/task/gameplay-tutorials/WorldMapTutorialTest.mp4
