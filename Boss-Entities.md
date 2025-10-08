@@ -12,9 +12,9 @@ Uses BossFactory to instantiate bosses of different types (SCRAP_TITAN, GUN_BOT,
 Each boss’s attributes and assets are defined externally in JSON.
 
 * ### Distinct AI Behavior:
-> `ScrapTitan`: Melee-focused, heavy attacks.
-> `GunBot`: Ranged attack pattern with projectile firing events.
-> `SamuraiBot`: Alternating sword and slash attacks with timed animation cycles.
+       1. `ScrapTitan`: Melee-focused, heavy attacks.
+       2.`GunBot`: Ranged attack pattern with projectile firing events.
+       3.`SamuraiBot`: Alternating sword and slash attacks with timed animation cycles.
 
 
 
