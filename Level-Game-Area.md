@@ -66,14 +66,14 @@ Level 2 Map:
 
 <img width="600" alt="Level 2 Map" src="https://github.com/user-attachments/assets/99ae6ea2-eb55-452c-9a4e-b9fa504569af" />
 
-By adding configuration to levels.json, three new maps have been introduced to make levels match where they are on the world map.
+For sprint 3, more map implementations have been made. By adding configuration to levels.json, three new maps have been introduced to make levels match where they are on the world map. For instance, level 1 and level 2 will be now using new "Grass Map" as shown below. Moreover, the map made for level 3 and level 4 is "Town Map". 
 
 
-Map for Levels with Grass:
+Grass Map:
 
 <img width="600" alt="level_map_grass" src="https://github.com/user-attachments/assets/d191f4d2-3c1c-45eb-8c05-761fc9cb9cff" />
 
-Map for Levels with Town:
+Town Map:
 
 <img width="600" alt="level_map_town" src="https://github.com/user-attachments/assets/cf6a2233-1aab-438a-a2d9-7e185e84965c" />
 
@@ -82,7 +82,50 @@ Map for Final Level:
 <img width="600" alt="level_map_final" src="https://github.com/user-attachments/assets/c5f1ab16-a4d9-40a6-8087-18bd7b25d5e4" />
 
 
-
+''''"levelThree": {
+      "levelNumber": 3,
+      "isSlotMachine": true,
+      "mapFile": "images/backgrounds/level_map_grass.png",
+      "rows": 5,
+      "cols": 10,
+      "waves": [
+        {
+          "waveWeight": 20,
+          "minZombiesSpawn": 5,
+          "spawnConfigs": {
+            "standard": { "cost": 2, "chance": 0.5 },
+            "fast": { "cost": 3, "chance": 0.3 },
+            "tanky": { "cost": 5, "chance": 0.15 },
+            "bungee": { "cost": 4, "chance": 0.05 },
+            "teleport": { "cost": 6, "chance": 0.05 }
+          }
+        },
+        {
+          "waveWeight": 50,
+          "minZombiesSpawn": 10,
+          "spawnConfigs": {
+            "standard": { "cost": 2, "chance": 0.4 },
+            "fast": { "cost": 3, "chance": 0.35 },
+            "tanky": { "cost": 5, "chance": 0.2 },
+            "bungee": { "cost": 4, "chance": 0.05 },
+            "teleport": { "cost": 6, "chance": 0.1 }
+          }
+        },
+        {
+          "waveWeight": 75,
+          "minZombiesSpawn": 15,
+          "spawnConfigs": {
+            "standard": { "cost": 2, "chance": 0.35 },
+            "fast": { "cost": 3, "chance": 0.35 },
+            "tanky": { "cost": 5, "chance": 0.2 },
+            "bungee": { "cost": 4, "chance": 0.1 },
+            "teleport": { "cost": 6, "chance": 0.15 }
+          }
+        }
+      ],
+      "nextLevel": "levelFour"
+    },
+''''
 
 
 2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. Right click functionality of removing troops has also been maintained.
