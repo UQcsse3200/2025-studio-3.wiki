@@ -42,7 +42,7 @@ assertTrue(window.isVisible());
 
 # Class UML Diagram
 
-<img width="1168" height="1176" alt="image" src="https://github.com/user-attachments/assets/42431e2a-ebca-49ba-941b-422bfa252371" />
+<img width="1193" height="964" alt="Level Completed Window UML" src="https://github.com/user-attachments/assets/47e3cb1a-b0c9-482a-a171-510f908510ec" />
 
 # Testing
 
