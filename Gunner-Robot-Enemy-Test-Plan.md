@@ -17,8 +17,8 @@ This confirms the attack task remains inactive until a defense entity is detecte
 
 - **fireOnceCooldownReached**
 Verifies that the gunner fires exactly once after the cooldown period is reached when a target is visible.
-Simulates repeated update() calls and checks the number of times the "fire" event is triggered.
+Simulates repeated `update()` calls and checks the number of times the "fire" event is triggered.
 
--**doesNotFireWithoutTarget**
-Ensures that the gunner does not fire when there are no valid targets detected by getNearestVisibleTarget().
+- **doesNotFireWithoutTarget**
+Ensures that the gunner does not fire when there are no valid targets detected by `getNearestVisibleTarget()`.
 
