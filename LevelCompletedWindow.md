@@ -1,6 +1,6 @@
 # Introduction
 
-The LevelCompletedWindow is a UI component responsible for displaying a completion popup when the player successfully finishes a level. It provides immediate visual feedback to the player and options for continuing gameplay. When the popup appears it congratulates the player for completing the level and then request E to be pressed. This then triggers inter-level cutscenes before returning to the world map
+The LevelCompletedWindow is a UI component responsible for displaying a completion popup when the player successfully finishes a level. It provides immediate visual feedback to the player. When the popup appears it congratulates the player for completing the level and then request E to be pressed. This then triggers inter-level cutscenes before returning to the world map (potentially to be implemented still).
 
 The window remains hidden during normal gameplay and only becomes visible when the levelComplete event is triggered.
 It is designed to integrate seamlessly with the game's event system and rendering pipeline
@@ -27,7 +27,6 @@ ui.getEvents().trigger("levelComplete");
 When triggered:
 - The component’s internal listener responds to the event.
 - The window becomes visible on screen.
-- Player options (e.g., “Next Level”, “Exit”) can be displayed depending on implementation.
 
 Initially, the window remains hidden:
 ```Java
