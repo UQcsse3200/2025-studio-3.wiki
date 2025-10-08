@@ -81,8 +81,22 @@ Map for Final Level:
 
 <img width="600" alt="level_map_final" src="https://github.com/user-attachments/assets/c5f1ab16-a4d9-40a6-8087-18bd7b25d5e4" />
 
+Below is a sample implementation for updated levels.json:
 
-''''"levelThree": {
+ * Level 3 configuration details:
+ * Level number: 3
+ * Enables slot machine mechanic for random events
+ * Map file: "images/backgrounds/level_map_grass.png"
+ * Grid size: 5 rows x 10 columns
+ * Contains 3 enemy waves with increasing difficulty
+ * Each wave defines:
+     - waveWeight (difficulty scaling)
+     - minZombiesSpawn (minimum enemies per wave)
+     - spawnConfigs (spawn cost and chance for each zombie type)
+     - Progresses to next level: "levelFour"
+
+```
+"levelThree": {
       "levelNumber": 3,
       "isSlotMachine": true,
       "mapFile": "images/backgrounds/level_map_grass.png",
@@ -125,7 +139,7 @@ Map for Final Level:
       ],
       "nextLevel": "levelFour"
     },
-''''
+```
 
 
 2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. Right click functionality of removing troops has also been maintained.
