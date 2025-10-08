@@ -51,11 +51,10 @@ defender
         new DefenderStatsComponent(
             config.getHealth(),
             config.getAttack(),
-            config.getRangeType(),
             config.getRange(),
-            config.getAttackState(),
             config.getAttackSpeed(),
-            config.getCritChance()))
+            config.getCritChance(),
+            config.getCost()))
 ```
 Similarly, there also exists a class for `GeneratorStatsComponent`
 Notably, there also exists `set` functions which allow for these attributes to be updated simultaneously with gameplay.
