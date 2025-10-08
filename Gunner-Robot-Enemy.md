@@ -1,26 +1,23 @@
-This page documents the Teleport enemy feature, its configuration, factory integration, and testing strategy.
+This page documents the Gunner Robot enemy feature, its configuration, factory integration, and testing strategy.
 
 # Overview
 
-Teleport enemies are driven by a new TeleportTask that allows them to periodically switch lanes (Y positions) while keeping their X constant.
-This makes them unpredictable compared to other robot types.
+Gunner enemies are driven by a new GunnerAttackTask that allows them to shoot projectiles at defense entities. 
 
 # How It Works
 
-## TeleportTask
+## GunnerAttackTask
 
-Purpose: periodically teleport an enemy to a different lane
+Purpose: Shoot projectiles at defense entities--mixing the playstyle of the game, forcing the player to adapt to the game.
 
-Class: core/src/main/com/csse3200/game/components/tasks/TeleportTask.java
+Class: core/src/main/com/csse3200/game/components/tasks/GunnerAttackTask.java
 
 Constructor: 
 ```
-public TeleportTask(float cooldownSec, float chance, int maxTeleports, float[] laneYs)
+public GunnerAttackTask(float attackRange, short targetLayer);
 ```
-* cooldownSec (float) – seconds between teleport attempts.
-* chance (float 0–1) – probability of teleport when cooldown elapses.
-* maxTeleports (int) – max teleports allowed.
-* laneYs (float[]) – candidate Y positions; must contain ≥2 distinct values.
+* @param attackRange - the attack range for the gunner to shoot
+* @param targetLayer - target type
 
 Update loop:
 1. Skip if maxTeleports reached 
@@ -43,16 +40,28 @@ Entity robot = RobotFactory.createRobotType("teleportation");
 # Configuration
 
 ## JSON
-configs/Enemies.json contains a "teleportation" entry, e.g.:
+configs/Enemies.json contains a "gunnerRobot" entry, e.g.:
 ```
-"teleportation": {
-  "health": 50,
-  "movementSpeed": 1.0,
-  "teleportCooldownSeconds": 4.0,
-  "teleportChance": 0.6,
-  "maxTeleports": 3,
-  "atlasFilePath": "images/robot_placeholder.atlas"
-}
+ "gunnerRobot": {
+      "name": "Gunner Robot",
+      "atlasPath": "images/entities/enemies/fast_robot.atlas",
+      "assetPath": "images/entities/enemies/fast_robot_default_sprite.png",
+      "health": 25,
+      "attack": 8,
+      "attackRange": 500,
+      "attackSpeed": 1.5,
+      "movementSpeed": 20,
+      "scale": 0.75,
+      "description": "A robot that can shoot. Scary",
+      "teleportCooldownSeconds": 0,
+      "teleportChance": 0,
+      "coinsRewarded": 2,
+      "maxTeleports": 0,
+      "invulnerabilityMs": 0,
+      "projectileType": "enemyProjectile",
+      "targetLayer": "DEFENCE",
+      "attackType": "ranged"
+    }
 ```
 
 ## Testing
@@ -65,14 +74,11 @@ The atlas from atlasFilePath must be loaded before robot creation:
 1. Register tile entities with TileStorageComponent.
 2. Ensure the atlas is loaded.
 3. Spawn and register robot:
+
 ```
-Entity robot = RobotFactory.createRobotType("teleportation");
-robot.setPosition(spawnX, laneY);
-ServiceLocator.getEntityService().register(robot);
+Create robot in levelGameArea:
 ```
-or create robot in levelGameArea:
-```
-spawnRobot(9, 3, RobotType.TELEPORT);
+unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
 
 ```
 
