@@ -16,5 +16,10 @@ Each boss’s attributes and assets are defined externally in JSON.
        2.`GunBot`: Ranged attack pattern with projectile firing events.
        3.`SamuraiBot`: Alternating sword and slash attacks with timed animation cycles.
 
+* ### Modular Animation System:
+Independent animation handling for movement, attack, and death sequences with timed resets using Timer.Task.
+
+## Implementation 
+
 
 
