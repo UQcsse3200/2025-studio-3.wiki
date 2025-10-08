@@ -66,6 +66,11 @@ Level 2 Map:
 
 <img width="600" alt="Level 2 Map" src="https://github.com/user-attachments/assets/99ae6ea2-eb55-452c-9a4e-b9fa504569af" />
 
+Map for Levels with Grass:
+
+<img width="600" alt="level_map_grass" src="https://github.com/user-attachments/assets/d191f4d2-3c1c-45eb-8c05-761fc9cb9cff" />
+
+
 2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. Right click functionality of removing troops has also been maintained.
 
 https://github.com/user-attachments/assets/af181cbc-ec7c-4a47-9705-b5257a4a83a1
