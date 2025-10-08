@@ -57,7 +57,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Tiles](Tiles)
 * [Mini Games](https://github.com/UQcsse3200/2025-studio-3/wiki/Mini-Games)
 * [[Slot Machine]]
-
+* [World Map]
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * Persistence
