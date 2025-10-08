@@ -24,6 +24,23 @@ The visibility of the window is controlled by triggering the event:
 ui.getEvents().trigger("levelComplete");
 ```
 
+# Updating the Current Level
+
+In addition to showing the player that the level has been completed, the update method changes the current main game screen back to the world map screen. In this process, the current level of the profile is updated to the following level. This process is handled by the profileService retrieved through the ServiceLocator:
+
+```Java
+ProfileService profileService = ServiceLocator.getProfileService();
+```
+
+The curent level is found and changed to the next level with the following method calls:
+
+```Java
+// Find current level
+currentLevel = profileService.getProfile().getCurrentLevel();
+// After next level is found, update the profile's current level
+profileService.getProfile().setCurrentLevel(nextLevel);
+```
+
 When triggered:
 - The component’s internal listener responds to the event.
 - The window becomes visible on screen.
