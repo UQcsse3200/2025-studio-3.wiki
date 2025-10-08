@@ -93,8 +93,7 @@ public enum RobotType {
     }
   }
 ```
-Next, add it to the to the create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(RobotType robotType)`. 
-For Example:
+Once the Enum is updated, that robot can be created in `RobotFactory.java` by using the function `createRobotType(RobotType robotType)`.
 ```java
   public static Entity createRobotType(RobotType robotType) {
     ConfigService configService = getConfigService();
@@ -119,7 +118,8 @@ if (config.isBomberRobot()) {
 ## Robot's Behaviour
 The robot's actions are governed by a priority-based task system. It will always attempt to perform the highest-priority task it can. Depending on said action, the robot's animation will change.
 - `MoveLeftTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
-- `AttackTask:` This is the robot's highest priority task, the robot will perform an attack action when a defense entity is in front of it. DISCLAIMER: This is not implemented yet! This should be what happens in the future but not right now.
+- `RobotAttackTask:` This is the robot's melee behavior, the robot will perform an attack action when a defense entity is in front of it.
+- `JumpTask:` This is a special ability for a robot, it will allow the robot to jump (bypass) the first defense entity it encounters.   
 - `TeleportTask:` This task periodically attempts to teleport the robot to a different **lane (Y-position)** while keeping its X constant.  
   - Controlled by `cooldownSec` (seconds between teleport attempts), `chance` (0–1 probability), and `maxTeleports` (cap or unlimited).  
   - Uses automatic **lane discovery**: scans tiles with `TileStorageComponent` to find valid Y positions. At least 2 lanes are required.  
@@ -137,10 +137,9 @@ In addition, the despawnRobot event triggers a function that increases the user'
 ```java
     unit.getEvents()
         .addListener(
-            "entityDeath",
+            ENTITY_DEATH,
             () -> {
               requestDespawn(unit);
-              Persistence.addCoins(3);
               robots.remove(unit);
             });
 ```
