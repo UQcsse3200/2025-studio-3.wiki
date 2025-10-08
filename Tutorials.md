@@ -3,7 +3,7 @@ The tutorial system serves as interactive guides to assist players in learning g
 The tutorials are designed to be non-intrusive, allowing players to progress at their own pace or skip entirely if desired. They use visual overlays and components, and progressive messages to teach players without overwhelming them.
 
 # Key Components
-The tutorial system consists of two main components that deliver tutorials in different game contexts:
+The tutorial system consists of two classes that deliver tutorials in different game contexts:
 ### LevelMapTutorial
 A step-by-step tutorial for the Level Map screen that introduces core gameplay mechanics
 ### WorldMapTutorial
