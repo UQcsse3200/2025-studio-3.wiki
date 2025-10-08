@@ -75,7 +75,7 @@ The atlas from atlasFilePath must be loaded before robot creation:
 2. Ensure the atlas is loaded.
 3. Spawn and register robot:
 
-```
+
 Create robot in levelGameArea:
 ```
 unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
