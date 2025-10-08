@@ -16,10 +16,6 @@ To use the hotbar properly the items and units that are wanted to be displayed o
 
 unitList and itemList are hashmaps that have the type Map<String, Supplier<Entity>>, using .put(imagePathString, entitySupplier) will add that unit or item to the hotbar.
 
-# Future Changes
-* Increasing hotbar slots as currently only 6 items and units can fit into the hotbar slots (which works for sprint two but will need to be improved in the future)
-* A separate hotbar for items that is collapsible into the unit hotbar so that more units and items can be displayed without extra screen clutter 
-
 # Testing
 The videos below show the hotbar working correctly with different resolutions for the following:
 * removing an item after use
@@ -27,6 +23,8 @@ The videos below show the hotbar working correctly with different resolutions fo
 * being the correct size depending on the resolution
 * having the correct hitbox/interaction with the images in the hotbar slots based on resolution
 * deploying the unit or item at the correct position
+* Extended hotbar being collapsed and expanded
+* Items being access from both rows of hotbar
 
 Fullscreen game test:
 
@@ -36,6 +34,9 @@ Windowed game test:
 
 https://github.com/user-attachments/assets/86d61979-d07b-4e03-9b35-5e48d903aabe
 
+Extended hotbar test:
+
+https://github.com/user-attachments/assets/7f502784-3e10-47b0-b6b0-a11b10caad1e
 
 The video below shows the updated hotbar working with the following additions:
 * Message under hotbar to display when the user has insufficient scrap
