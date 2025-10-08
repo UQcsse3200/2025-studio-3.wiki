@@ -6,6 +6,10 @@ Hotbar image:
 
 <img width="945" height="175" alt="hotbar" src="https://github.com/user-attachments/assets/cc762bdf-b66c-4ccd-b0b5-4b304446e975" />
 
+Hotbar extension down arror image:
+
+<img width="102" height="60" alt="down_arrow_hotbar" src="https://github.com/user-attachments/assets/93e5e34f-663e-4992-98d0-7b0ce562fa49" />
+
 
 # Usage
 To use the hotbar properly the items and units that are wanted to be displayed on the hotbar should be put in the unitList and itemList in the levelgamearea, which consists of the key being the image path for the item or unit and the value being the supplier of the unit or item.
