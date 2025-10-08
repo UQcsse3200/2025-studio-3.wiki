@@ -5,8 +5,9 @@ Unit tests for `GunnerAttackTask` verify correct targeting, firing behaviour, an
 ---
 ## Setup
 - Uses **JUnit 5**.
-- Fixed timestep (`0.5s/frame`) via a custom `GameTime` in `ServiceLocator`.
-- Cleans up services before/after each test.
+- Fixed timestep (1s/frame) via a mocked GameTime in` ServiceLocator`.
+- Registers mock services for rendering, physics, and entity management to avoid null references.
+- Each test creates an isolated Entity instance with attached `AITaskComponent` and `PhysicsComponent`.
 
 ---
 
