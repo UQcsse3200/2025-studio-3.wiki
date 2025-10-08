@@ -19,20 +19,7 @@ See [Bungee Robot](Bungee-Robot) and [Teleporting Robot](Teleport-Enemy)
 
 
 ## Usage
-The `createRobotType(String robotType)` method in RobotFactory creates a robot entity of the given type, using the RobotType enum.
-```java
-public static Entity createRobotType(RobotType robotType) {
-    BaseEnemyConfig config = null;
-    switch (robotType) {
-      case FAST -> config = configs.fastRobot;
-      case TANKY -> config = configs.tankyRobot;
-      case BUNGEE -> config = configs.bungeeRobot;
-      case STANDARD -> config = configs.standardRobot;
-      case TELEPORT -> config = configs.teleportRobot;
-    }
-    return createBaseRobot(config);
-  }
-```
+
 To spawn a robot, use the ```public void spawnRobot(int col, int row, RobotType robotType)``` function located in ```LevelGameArea.java```. This function uses the grid that was created by the grid team, which will presumably be used for each level in the game.
 Alternatively, you can use the ```public void spawnRobotOnDefence(RobotType robotType)``` to spawn a robot on top of a defence.
 
@@ -56,11 +43,27 @@ This entry should look something like this:
     "name": "New Robot Variant",
     "atlasFilePath": "images/new_robot.atlas",
     "defaultSprite": "images/new_robot_default_sprite.png",
-    "health": 60,
-    "attack": 10,
-    "movementSpeed": 20,
-    "scale": 1,
-    "description": "A new robot variant"
+    "health": 25,
+      "attack": 8,
+      "attackRange": 500,
+      "attackSpeed": 1.5,
+      "movementSpeed": 20,
+      "scale": 0.75,
+      "description": "A robot that can shoot. Scary",
+      "teleportCooldownSeconds": 0,
+      "teleportChance": 0,
+      "coinsRewarded": 2,
+      "maxTeleports": 0,
+      "invulnerabilityMs": 0,
+      "projectileType": "enemyProjectile",
+      "targetLayer": "DEFENCE",
+      "attackType": "ranged",
+      "teleportCooldownSeconds": 4,
+      "teleportChance": 0.6,
+      "maxTeleports": 3,
+
+      "explosionDelay": 0,
+      "explosionDamage": 0
   }
 ```
 Make sure that the atlasFilePath and default Sprite are actual files in the assets folder. Default Sprite should eventually be used by the dossier, though this has not been implemented as of writing this. Make sure that your atlas file has animations for moveLeft, moveLeftDamaged, attack, attackDamaged, and default, as well as any additional animations for the variant. If your variant adds animations, you will have to add them seperately and add them to the robotAnimationController.
@@ -68,41 +71,48 @@ Make sure that the atlasFilePath and default Sprite are actual files in the asse
 Once you've done this, add the new variant to the RobotType enum. For example:
 ```java
 public enum RobotType {
-    STANDARD,
-    FAST,
-    TANKY,
-    BUNGEE,
-    TELEPORT,
-    NEW_VARIANT
+    STANDARD("standardRobot"),
+    FAST("fastRobot"),
+    TANKY("tankyRobot"),
+    BUNGEE("bungeeRobot"),
+    TELEPORT("teleportRobot"),
+    JUMPER("jumperRobot"),
+    GUNNER("gunnerRobot"),
+    GIANT("giantRobot"),
+    MINI("miniRobot"),
+    BOMBER("bomberRobot");
+
+    private final String configKey;
+
+    RobotType(String configKey) {
+      this.configKey = configKey;
+    }
+
+    public String get() {
+      return configKey;
+    }
   }
 ```
 Next, add it to the to the create a new function to create that robot in `RobotFactory.java` and add that function to `createRobotType(RobotType robotType)`. 
 For Example:
 ```java
-public static Entity createRobotType(RobotType robotType) {
-    BaseEnemyConfig config = null;
-    switch (robotType) {
-      case FAST -> config = configs.fastRobot;
-      case TANKY -> config = configs.tankyRobot;
-      case BUNGEE -> config = configs.bungeeRobot;
-      case STANDARD -> config = configs.standardRobot;
-      case TELEPORT -> config = configs.teleportRobot;
-      case NEW_VARIANT -> config = configs.newRobotVariant
+  public static Entity createRobotType(RobotType robotType) {
+    ConfigService configService = getConfigService();
+    BaseEnemyConfig config = configService.getEnemyConfig(robotType.get());
+    if (config == null) {
+      config = configService.getEnemyConfig(RobotType.STANDARD.get());
     }
     return createBaseRobot(config);
   }
 ```
-If the robot needs custom behaviour, modify the createBaseRobot class to add it. This will likely involve creating a new task and adding it to the robot. For example, the TeleportRobot's behaviour is created like this.
+If the robot needs custom behaviour, modify the createBaseRobot class to add it. This will likely involve creating a new task and adding it to the robot. For example, the Bomber's behaviour is created like this.
 
 ```java
-if (config instanceof TeleportRobotConfig tcfg) {
-      float[] laneYs = discoverLaneYsFromTiles();
-      // Only attach if we found at least two distinct lanes
-      if (laneYs.length >= 2) {
-        robot.addComponent(
-            new TeleportTask(
-                tcfg.teleportCooldownSeconds, tcfg.teleportChance, tcfg.maxTeleports, laneYs));
-      }
+if (config.isBomberRobot()) {
+      BomberDeathExplodeComponent explodeComp =
+          new BomberDeathExplodeComponent(config.getExplosionDamage(), 1.0f);
+      robot.addComponent(explodeComp);
+      System.out.println("[RobotFactory] Added BomberDeathExplodeComponent to " + robot.getId());
     }
 ```
 
