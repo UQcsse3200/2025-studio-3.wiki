@@ -66,9 +66,23 @@ Level 2 Map:
 
 <img width="600" alt="Level 2 Map" src="https://github.com/user-attachments/assets/99ae6ea2-eb55-452c-9a4e-b9fa504569af" />
 
+By adding configuration to levels.json, three new maps have been introduced to make levels match where they are on the world map.
+
+
 Map for Levels with Grass:
 
 <img width="600" alt="level_map_grass" src="https://github.com/user-attachments/assets/d191f4d2-3c1c-45eb-8c05-761fc9cb9cff" />
+
+Map for Levels with Town:
+
+<img width="600" alt="level_map_town" src="https://github.com/user-attachments/assets/cf6a2233-1aab-438a-a2d9-7e185e84965c" />
+
+Map for Final Level:
+
+<img width="600" alt="level_map_final" src="https://github.com/user-attachments/assets/c5f1ab16-a4d9-40a6-8087-18bd7b25d5e4" />
+
+
+
 
 
 2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. Right click functionality of removing troops has also been maintained.
