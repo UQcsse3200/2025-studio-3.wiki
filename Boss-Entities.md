@@ -20,6 +20,12 @@ Each boss’s attributes and assets are defined externally in JSON.
 Independent animation handling for movement, attack, and death sequences with timed resets using Timer.Task.
 
 ## Implementation 
+* ### Death Handling:
+Boss triggers a death animation before despawning. A boolean flag ensures death logic run only once , preventing the bugs and ensuring smooth gameplay.
+
+* ### Touch-based attack: 
+The Touch-based attack is a type of attack where the boss deals damage by coming into physical contact with another entity. The damage is triggered automatically on collision when the boss's hitbox overlaps the target . For example ,if the samuraiBot moves into a player unit ,it immediately deals damage and triggers its attack animations . 
+ 
 
 
 
