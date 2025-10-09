@@ -10,8 +10,16 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 
 # Projectile Designs
 ## Sling Shot
-The Sling Shot Projectile deals a damage of 5 to enemies.
+The Sling Shot Projectile is used by the Slingshooter defense entity. Each Sling Shot deals a damage of 1 to enemies.
 <img width="128" height="128" alt="sling_projectile" src="https://github.com/user-attachments/assets/ef2b5461-9ae1-43df-876b-2962bc26ae2b" />
+
+## Bullet
+The Bullet Projectile is used by the Army Guy defense entity. Each bullet deals a damage of 1.
+<img width="1024" height="1024" alt="Gemini_Generated_Image_79refb79refb79re" src="https://github.com/user-attachments/assets/f31cb01a-1e4c-43a8-b7bd-a934d501735f" />
+
+## Shock
+The Shock Projectile is used by the Shadow defense entity, and each shock deals a damage of 2.
+<img width="500" height="500" alt="shock - Copy" src="https://github.com/user-attachments/assets/e785b047-dda2-4cf7-8202-52a844cbc65b" />
 
 
 # Projectile Creation and Usage
