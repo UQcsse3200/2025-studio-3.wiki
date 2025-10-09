@@ -46,25 +46,26 @@ WorldMapNavigationMenu provides interactive buttons (return, settings, etc.) and
 Nodes glow when hovered, and the camera smoothly transitions when the player moves, improving overall feedback.
 
 # Testing
-A) Current Unit Tests — WorldMapProgressTest
+A) Current Unit Tests — WorldProgressManagerTest
 
-Location: com.csse3200.game.components.worldmap.WorldMapProgressTest 
-Scope: Pure logic (no rendering or assets), deterministic using an in-memory save mock.
+Location: source/core/src/test/com/csse3200/game/components/worldmap/WorldProgressManagerTest.java
+Scope: Pure logic only; deterministic using in-memory/save stubs or service injection.
 
 Coverage:
 
-Initial state build: Levels before the current one are COMPLETED, the current level is UNLOCKED, and later ones are LOCKED.
+Initial state build: Rebuild from currentLevel; all prior levels → COMPLETED, current → UNLOCKED, later → LOCKED.
 
-Mark and unlock next: markLevelcomplete() sets the current level to COMPLETED, unlocks the next level, and updates save data.
+Advance rule: Completing the current level advances currentLevel to the next only; does not mass-update other nodes.
 
-Idempotent behavior: Repeated completions do not change the state again.
+Save sync: On advance, writes new currentLevel to the save/profile service; no persistence touch for already-unlocked/completed nodes.
 
-Final level handling: The last level completes but does not advance further.
+Idempotency: Re-marking an already completed level returns no change; pre/post snapshots equal.
 
-Replay support: Completed levels remain accessible through canEnter().
+Last level: Final level can be marked COMPLETED but currentLevel does not move past the end.
 
-Guarantee:
-Ensures correct level-state progression, save-data synchronization, and replay consistency.
+Replay: Completed levels remain enterable via canEnter().
+
+Guarantee: Ensures correct level-state progression driven solely by currentLevel, proper save updates, and replay consistency.
 
 B) UI / Non-Deterministic Parts
 
