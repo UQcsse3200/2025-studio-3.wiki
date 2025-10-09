@@ -1,4 +1,4 @@
-# ProjectileFactoryTest
+# `ProjectileFactoryTest`
 ## Test Objectives 
 - Ensure `ProjectileFactory` creates a valid projectile entity
 - Ensure the projectile entity has all required components
@@ -22,7 +22,7 @@ JUnit tests were implemented in `ProjectileFactoryTest`.
 - Verify the HitBoxComponent is attached to the PROJECTILE layer
 - Verify the CombatStatsComponent has correct health and damage values
 
-# AttackTaskTest
+# `AttackTaskTest`
 ## Test Objectives
 - Ensure projectiles are spawned when entity enters attack mode
 - Ensure multiple projectiles are spawned from one defense entity
