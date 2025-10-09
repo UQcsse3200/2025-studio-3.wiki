@@ -1,10 +1,34 @@
-# Sprint 1
-Most functionality was validated by running the game and verifying expected behavior.
-- Visual testing was done to ensure that a 'defense' entity either remained idle or 'attacked' an 'enemy' entity depending on its distance.
+# `DefenceFactoryTest`
+## Test Objectives
+- Ensure a valid, not null defense entity is created
+- Ensure defense entity has all necessary components
+- Ensure defense entity's tasks behave as expected
 
-Test classes were also created to validate functionality.
-## IdleTask and AttackTask Tests
-- The JUnit tests ensure that these tasks have correct priority depending on an enemy's distance
-- The JUnit tests also ensure that the correct task starts running, when an enemy is in or outside of the defense entity's range of attack.
+## Method
+JUnit tests were implemented in `DefenceFactoryTest`.
 
-# Sprint 2
+### Test Setup
+- Mocked and registered game services
+- Mocked defense entities with mock configs
+
+### Test defense unit creation is not null
+`DefenceFactory.createDefenceUnit(mockConfigService.getDefenderConfig(defense))` on each defense entity should return not null
+
+### Test defense unit has necessary components
+`DefenceFactory.createDefenceUnit(mockConfigService.getDefenderConfig(defense))` called on each defense unit returns an entity with all the necessary components:
+- PhysicsComponent
+- ColliderComponent
+- HitboxComponent
+- DefenderStatsComponent
+- AITaskComponent
+- AnimationRenderComponent
+- HitMarkerComponent
+
+### Test defense unit AITasks for each direction
+Ensures the correct tasks and properties are assigned based on the defender's config. AttackTask should be the first assigned task followed by IdleTask. Both tasks should have the correct direction and range.
+
+### Test defense unit animation
+Each defense unit should have an idle and attack animation.
+
+### Test creating base defender
+Ensure a base defender is created with the correct components.
