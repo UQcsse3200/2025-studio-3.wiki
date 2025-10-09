@@ -195,14 +195,15 @@ final int[] samuraiAttackCount = {0};
 
 ## Unit Tests
 * Three components, `BossFactory`, `BossAttackTask`, `LevelGameArea` are being tested.
-1. `BossFactoryTest`: 
+### 1. `BossFactoryTest`: 
 * `shouldCreateScrapTitanWithCorrectComponentsAndStats`, `shouldCreateSamuraiBotWithCorrectComponentsAndStats`: Ensures that the bosses loaded with correct stats, touch attack (melee) component, and physics setup.
 * `shouldCreateGunBotWithCorrectComponentsAndStats`: Checks if the Gun Bot is created with correct stats and no touch attack component thus ensuring attack logic for ranged attacks.
 * `assertPhysicsLayers`: Checks if the boss collider and hitbox belong to the `PhysicsLayer.Boss` layer. Ensures consistent collision behaviour.
+
 Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`  
 
 
-2. `BossAttackTask`: 
+### 2. `BossAttackTask`: 
 * `getNearestVisibleTarget()`: To correctly identify the nearest target in the same lane and within range.
 * `update()`: To check that `"fire"` events are triggered only after cooldown time ends.
 * `start()`: Ensures `attackStart` and `"fire"` events are triggered when task begins.
@@ -213,5 +214,35 @@ Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`
 Located in `src/test/com/csse3200/game/components/tasks/BossAttackTaskTest.java` 
 
 
-3. `LevelGameArea`:
-* 
+### 3. `LevelGameArea`:
+**spawnBossShouldCreateAndPlaceBossCorrectly():**
+<pre>
+mockedBossFactory.verify(() -> BossFactory.createBossType(BossFactory.BossTypes.SCRAP_TITAN));
+</pre>
+Verifies that `spawnBoss()` calls `BossFactory.createBossType()` with correct boss type (eg., `SCRAP_TITAN`).
+
+<pre>
+assertEquals(1, area.spawned.size());
+assertEquals(fakeBoss, area.spawned.get(0));
+</pre>
+Checks the boss is actually added to the game area after creation, and verifies that only one boss is spawned at a time.
+
+<pre>
+assertEquals(expectedX, bossPos.x, 0.01f);
+assertEquals(expectedY, bossPos.y, 0.01f);
+</pre>
+Validates that the boss's position is correctly calculated based on tile size, spawn row, and offset values. Confirms that the spawning coordinates are correct.
+
+<pre>
+assertEquals(expectedScaleY, spawnedBoss.getScale().y, 0.01f);
+</pre>
+Checks that the boss's vertical scaling is correct relative to tile size.
+
+<pre>
+area.setScaling();
+area.setWaveManager(waveManager);
+ServiceLocator.registerGameArea(area);
+</pre>
+Ensures `spawnBoss()` operates correctly in a fully configured environment.
+
+Located in `src/test/com/csse3200/game/areas/LevelGameAreaTest.java`
