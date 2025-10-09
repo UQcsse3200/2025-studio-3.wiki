@@ -43,7 +43,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Animations](Animations): Adding animations to entities.
   * [Creating Atlas Files and Animations](Creating-Atlas-Files-and-Animations): Step-by-step guide to creating animations
-* [Audio](Audio-System): Playing audio.
+* [Audio](Audio): Playing audio.
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
 * Game Screens and Areas
