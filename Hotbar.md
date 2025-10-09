@@ -29,18 +29,15 @@ The videos below show the hotbar working correctly with different resolutions fo
 * deploying the unit or item at the correct position
 * Extended hotbar being collapsed and expanded
 * Items being access from both rows of hotbar
+* The item hotbar collapsing correctly
 
 Fullscreen game test:
 
-https://github.com/user-attachments/assets/0ea4a5a7-88d9-4cfb-9fb4-9c76667417e1
+https://github.com/user-attachments/assets/6b469f97-0600-4d98-8f3f-cd0af225aad7
 
 Windowed game test:
 
-https://github.com/user-attachments/assets/86d61979-d07b-4e03-9b35-5e48d903aabe
-
-Extended hotbar test:
-
-https://github.com/user-attachments/assets/7f502784-3e10-47b0-b6b0-a11b10caad1e
+https://github.com/user-attachments/assets/7a76f58b-06b2-400d-b185-7647653856b5
 
 The video below shows the updated hotbar working with the following additions:
 * Message under hotbar to display when the user has insufficient scrap
