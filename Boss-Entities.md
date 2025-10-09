@@ -9,10 +9,11 @@
 
 * `Configurable Design`:  Each boss’s attributes and assets are defined externally in JSON.
 
-* `Distinct AI Behaviour`:
-       1. `Scrap Titan`: Melee-focused, heavy attacks.
-       2.`Gun Bot`: Ranged attack pattern with projectile firing events.
-       3.`Samurai Bot`: Alternating sword and slash attacks with timed animation cycles.
+* Distinct AI Behaviour:
+
+    1. `Scrap Titan`: Melee-focused, heavy attacks.
+    2. `Gun Bot`: Ranged attack pattern with projectile firing events.
+    3. `Samurai Bot`: Alternating sword and slash attacks with timed animation cycles.
 
 * `Modular Animation System`: Independent animation handling for movement, attack, and death sequences with timed resets using Timer.Task.
 
@@ -192,5 +193,6 @@ final int[] samuraiAttackCount = {0};
 
 # Testing
 
+## Unit Tests
 
 
