@@ -12,9 +12,27 @@ Hotbar extension down arror image:
 
 
 # Usage
-To use the hotbar properly the items and units that are wanted to be displayed on the hotbar should be put in the unitList and itemList in the levelgamearea, which consists of the key being the image path for the item or unit and the value being the supplier of the unit or item.
+To use the hotbar properly the items and units that are wanted to be displayed on the hotbar should be put in the unitList and itemList in the [LevelGameArea](../wiki/Level-Game-Area), which consists of the key being the image path for the item or unit and the value being the supplier of the unit or item.
 
-unitList and itemList are hashmaps that have the type Map<String, Supplier<Entity>>, using .put(imagePathString, entitySupplier) will add that unit or item to the hotbar.
+unitList and itemList are hashmaps that have the type Map<String, Supplier<Entity>>, to manually put a item or unit the following can be used in [LevelGameArea](../wiki/Level-Game-Area):
+
+``` Java
+    itemList.put(imagePathString, entitySupplier)
+    // example
+    itemList.put("images/entities/items/grenade.png", ItemFactory::createGrenade);
+```
+
+Otherwise, the items and units are automatically added to the lists via two functions populateUnitList which takes profile and a config services and populateItemList which takes a inventory and config service, when the [LevelGameArea](../wiki/Level-Game-Area) is created.
+
+``` Java
+    // Done in displayUI() of LeveLGameArea
+
+    Profile profile = ServiceLocator.getProfileService().getProfile();
+    ConfigService configService = ServiceLocator.getConfigService();
+
+    populateUnitList(profile, configService);
+    populateItemList(profile.getInventory(), configService);
+```
 
 # Class Diagram
 
