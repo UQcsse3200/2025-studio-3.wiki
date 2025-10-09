@@ -194,5 +194,18 @@ final int[] samuraiAttackCount = {0};
 # Testing
 
 ## Unit Tests
+* Three components, `BossFactory`, `BossAttackTask`, `LevelGameArea` are being tested.
+1. `BossFactoryTest`: Responsible for testing the creation of boss entities with correct stas, and assertion of physics layer. Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`  
 
+
+2. `BossAttackTask`: 
+* `getNearestVisibleTarget()`: To correctly identify the nearest target in the same lane and within range.
+* `update()`: To check that `"fire"` events are triggered only after cooldown time ends.
+* `start()`: Ensures `attackStart` and `"fire"` events are triggered when task begins.
+* `getActivePriority()` & `getInactivePriority()`: Ensures correct priority values are returned.
+* `isTargetInSameLane()`: To check if it correctly decides if two entities lie in the same column.
+* `getAllTargets()`: Verify it only collects entities with physics layer PhysicsLayer.NPC .  
+
+
+3. `LevelGameArea`:
 
