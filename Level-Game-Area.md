@@ -138,6 +138,13 @@ Below is a sample implementation for updated levels.json:
     },
 ```
 
+## Testing of Wave Preview
+
+The Wave preview was tested extensively to confirm functionality, the below video capture one of the final tests after merges with other teams features:
+
+
+https://github.com/user-attachments/assets/94d51231-5e43-429b-ba13-12f55bd747c3
+
 
 2. The video below presents the "drag and drop" feature completed from sprint 1. It can be seen that a defence unit must be selected before clicking on the grid to place a unit. The selected unit follows the cursor and indicates that a click on the grid would lead to a successful placement of the unit. The right-click functionality of removing troops has also been maintained.
 
