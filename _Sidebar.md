@@ -60,6 +60,7 @@
 
   * [Loading Resources](Loading-Resources)
   * [Audio](Audio)
+    * [Music Service](Music-Service)
 
 </details>
 
@@ -111,6 +112,8 @@
   * [Persistence System](Persistence-System)
   * [Settings](Settings)
 </details>
+
+[DiscordRichPresenceService](DiscordRichPresenceService)
 
 <details>
   <summary>Troubleshooting</summary>
