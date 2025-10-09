@@ -46,9 +46,9 @@ Entity slingShooter = DefenceFactory.createSlingShooter(robots);
 ```
 
 ## Entity Information
-- *SlingShooter*: fires sling shot projectiles to enemies from the right
-- *Army Guy*: fires bullet projectiles to enemies from the right. The bullets are fired at a fast speed
-- "Shadow": fires shock projectiles to enemies from the left (from behind the enemy).
+- **SlingShooter**: fires sling shot projectiles to enemies from the right
+- **Army Guy**: fires bullet projectiles to enemies from the right. The bullets are fired at a fast speed
+- **Shadow**: fires shock projectiles to enemies from the left (from behind the enemy).
 
 ## Changing Stats
 There is a component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`.  This adds specific attributes for the  'defender' type defence entities.  Currently the extra stats we have come up with for our defences include type, range, state, attackSpeed, and critical chance.  This is how they may be set using the stats in the config file:
