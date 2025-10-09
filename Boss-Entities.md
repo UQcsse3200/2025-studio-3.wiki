@@ -214,35 +214,42 @@ Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`
 Located in `src/test/com/csse3200/game/components/tasks/BossAttackTaskTest.java` 
 
 
-### 3. `LevelGameArea`:
+### 3. LevelGameArea:
+
 **spawnBossShouldCreateAndPlaceBossCorrectly():**
-<pre>
-mockedBossFactory.verify(() -> BossFactory.createBossType(BossFactory.BossTypes.SCRAP_TITAN));
-</pre>
-Verifies that `spawnBoss()` calls `BossFactory.createBossType()` with correct boss type (eg., `SCRAP_TITAN`).
 
-<pre>
-assertEquals(1, area.spawned.size());
-assertEquals(fakeBoss, area.spawned.get(0));
-</pre>
-Checks the boss is actually added to the game area after creation, and verifies that only one boss is spawned at a time.
-
-<pre>
-assertEquals(expectedX, bossPos.x, 0.01f);
-assertEquals(expectedY, bossPos.y, 0.01f);
-</pre>
-Validates that the boss's position is correctly calculated based on tile size, spawn row, and offset values. Confirms that the spawning coordinates are correct.
-
-<pre>
-assertEquals(expectedScaleY, spawnedBoss.getScale().y, 0.01f);
-</pre>
-Checks that the boss's vertical scaling is correct relative to tile size.
-
-<pre>
-area.setScaling();
-area.setWaveManager(waveManager);
-ServiceLocator.registerGameArea(area);
-</pre>
-Ensures `spawnBoss()` operates correctly in a fully configured environment.
+> ```java
+> mockedBossFactory.verify(() -> BossFactory.createBossType(BossFactory.BossTypes.SCRAP_TITAN));
+> ```
+> 
+> Verifies that `spawnBoss()` calls `BossFactory.createBossType()` with correct boss type (e.g., `SCRAP_TITAN`).
+> 
+> ```java
+> assertEquals(1, area.spawned.size());
+> assertEquals(fakeBoss, area.spawned.get(0));
+> ```
+> 
+> Checks the boss is actually added to the game area after creation, and verifies that only one boss is spawned at a time.
+> 
+> ```java
+> assertEquals(expectedX, bossPos.x, 0.01f);
+> assertEquals(expectedY, bossPos.y, 0.01f);
+> ```
+> 
+> Validates that the boss's position is correctly calculated based on tile size, spawn row, and offset values. Confirms that the spawning coordinates are correct.
+> 
+> ```java
+> assertEquals(expectedScaleY, spawnedBoss.getScale().y, 0.01f);
+> ```
+> 
+> Checks that the boss's vertical scaling is correct relative to tile size.
+> 
+> ```java
+> area.setScaling();
+> area.setWaveManager(waveManager);
+> ServiceLocator.registerGameArea(area);
+> ```
+> 
+> Ensures `spawnBoss()` operates correctly in a fully configured environment.
 
 Located in `src/test/com/csse3200/game/areas/LevelGameAreaTest.java`
