@@ -48,23 +48,23 @@ Nodes glow when hovered, and the camera smoothly transitions when the player mov
 # Testing
 A) Current Unit Tests — WorldMapProgressTest
 
-Location: com.csse3200.game.components.worldmap.WorldMapProgressTest
+Location: com.csse3200.game.components.worldmap.WorldMapProgressTest 
 Scope: Pure logic (no rendering or assets), deterministic using an in-memory save mock.
 
 Coverage:
 
 Initial state build: Levels before the current one are COMPLETED, the current level is UNLOCKED, and later ones are LOCKED.
 
-Mark and unlock next: markLevelcomplete() sets the current level to COMPLETED, unlocks the next level, and updates the save data.
+Mark and unlock next: markLevelcomplete() sets the current level to COMPLETED, unlocks the next level, and updates save data.
 
-Idempotent behavior: Repeated completions do not change state again.
+Idempotent behavior: Repeated completions do not change the state again.
 
-Final level handling: Last level completes but does not advance.
+Final level handling: The last level completes but does not advance further.
 
 Replay support: Completed levels remain accessible through canEnter().
 
 Guarantee:
-Ensures correct level-state progression, save updates, and replay consistency.
+Ensures correct level-state progression, save-data synchronization, and replay consistency.
 
 B) UI / Non-Deterministic Parts
 
