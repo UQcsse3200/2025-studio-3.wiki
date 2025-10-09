@@ -1,5 +1,5 @@
 # Introduction
-The hotbar is located at the top middle of the game screen and shows the placeable units and useable items. When an item is used it will be removed from the hotbar and the images will be reformatted so no gaps are present.
+The hotbar is located at the top middle of the game screen and consists of two rows and shows the placeable units and useable items. Units are displayed in the top row and items are displayed in the second row which is collapsible, additionally, when an item is used it will be removed from the hotbar and the images will be reformatted so no gaps are present.
 
 # Assets
 Hotbar image:
