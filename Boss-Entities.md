@@ -195,7 +195,11 @@ final int[] samuraiAttackCount = {0};
 
 ## Unit Tests
 * Three components, `BossFactory`, `BossAttackTask`, `LevelGameArea` are being tested.
-1. `BossFactoryTest`: Responsible for testing the creation of boss entities with correct stas, and assertion of physics layer. Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`  
+1. `BossFactoryTest`: 
+* `shouldCreateScrapTitanWithCorrectComponentsAndStats`, `shouldCreateSamuraiBotWithCorrectComponentsAndStats`: Ensures that the bosses loaded with correct stats, touch attack (melee) component, and physics setup.
+* `shouldCreateGunBotWithCorrectComponentsAndStats`: Checks if the Gun Bot is created with correct stats and no touch attack component thus ensuring attack logic for ranged attacks.
+* `assertPhysicsLayers`: Checks if the boss collider and hitbox belong to the `PhysicsLayer.Boss` layer. Ensures consistent collision behaviour.
+Located in `src/test/com/csse3200/game/entities/factories/BossFactoryTest.java`  
 
 
 2. `BossAttackTask`: 
@@ -204,8 +208,10 @@ final int[] samuraiAttackCount = {0};
 * `start()`: Ensures `attackStart` and `"fire"` events are triggered when task begins.
 * `getActivePriority()` & `getInactivePriority()`: Ensures correct priority values are returned.
 * `isTargetInSameLane()`: To check if it correctly decides if two entities lie in the same column.
-* `getAllTargets()`: Verify it only collects entities with physics layer PhysicsLayer.NPC .  
+* `getAllTargets()`: Verify it only collects entities with physics layer PhysicsLayer.NPC . 
+
+Located in `src/test/com/csse3200/game/components/tasks/BossAttackTaskTest.java` 
 
 
 3. `LevelGameArea`:
-
+* 
