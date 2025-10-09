@@ -39,11 +39,11 @@ Windowed game test:
 
 https://github.com/user-attachments/assets/7a76f58b-06b2-400d-b185-7647653856b5
 
-The video below shows the updated hotbar working with the following additions:
+The video below shows the hotbar working with the following additions:
 * Message under hotbar to display when the user has insufficient scrap
 * Scrap cost for each defence and generator in each their respective slot
 
-Hotbar with updated features displayed test:
+Hotbar with above features (video currently outdated):
 
 https://github.com/user-attachments/assets/eba3798a-b58c-40b0-aedc-a8edb867ac6b
 
