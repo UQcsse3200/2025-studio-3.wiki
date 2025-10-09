@@ -25,7 +25,7 @@
 
 * `Integration With Game Systems`: The boss interacts smoothly with the game grid, spawns correctly in levels, and coordinates with enemy waves.
 
-To spawn the boss entity, use the public `public void spawnBossProjectile(Entity boss)` method, wherein `Entity boss` is the type of boss. The bosses are to be spawned after every wave. Additionally, the death of the boss marks the end of the wave.
+To spawn the boss entity, use the public `public void spawnBossProjectile(Entity boss)` method, wherein `Entity boss` is the type of boss. The bosses are to be spawned after every wave. Additionally, the death of the boss marks the end of the wave. The bosses are to be spawned in `LevelGameArea.java`.
 
 Example of implementation in `LevelGameArea.java`:
 
@@ -36,7 +36,7 @@ spawnBossProjectile(gunBot);
 </pre>
 
 ## Changing Boss Stats
-The stats can be changed in the `boss.json` file, under `assets/configs/`
+The stats can be changed in the `boss.json` file, under `assets/configs/`. To change a particular stat of a boss entity, simply change the value corresponding to the attribute you wish to update.
 <pre>
 {
   "scrapTitan": {
@@ -69,7 +69,7 @@ The stats can be changed in the `boss.json` file, under `assets/configs/`
 
 ## Basic boss behaviours
 Every boss entity is equipped with two animations:
-* `walk/moveLeft`: Triggered by `Timer.Task()`.
+* `walk/moveLeft`: Triggered as a loop by `Timer.Task()`.
 <pre>
 Timer.schedule(
        new Timer.Task() {
@@ -81,13 +81,33 @@ Timer.schedule(
            1.05f);
 </pre>
 
-* `death`: Triggered 
+* `death`: Triggered by the `CombatStatsComponent`, when the health of the boss entity ≤ 0.
+<pre>
+public Boolean isDead() {
+    return health == 0;
+  }
+</pre>
+<pre>
+public void handleDeath() {
+    if (isDead()) {
+      if (entity.getComponent(DefenderStatsComponent.class) != null
+          || entity.getComponent(GeneratorStatsComponent.class) != null) {
+        entity.getEvents().trigger("defenceDeath");
+        logger.info("Human has died!");
+      } else {
+        entity.getEvents().trigger("entityDeath");
+      }
+    }
+  }
+</pre>
+`entity.getEvents().trigger("entityDeath");` is responsible for triggering a death event.
+
 
 ## Attack Types
 Each boss entity has a different type of attack.
 * `Punch (Scrap Titan)`: As the name suggests, the scrap titan punches the defence entity upon contact.
 * `Sword (Samurai Bot)`: The boss swings the sword at the defence entity upon contact.
-* `Slash (Samurai Bot)`: The boss jumps and slashes the defence entity upon contact. This attack will be triggered after 3 `Sword` attacks.
+* `Slash (Samurai Bot)`: The boss jumps and slashes the defence entity upon contact. This attack will be triggered after every three `Sword` attacks.
 * `Gun (Gun Bot)`: Projectiles (fireballs) are released by the Gun Bot from a long range.
 
 The attacks are triggered conditionally.
