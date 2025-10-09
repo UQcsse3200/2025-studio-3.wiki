@@ -30,15 +30,15 @@ To spawn the boss entity, use the public `public void spawnBossProjectile(Entity
 
 Example of implementation in `LevelGameArea.java`:
 
-<pre>
+```java
 spawnBossProjectile(scrapTitan);
 spawnBossProjectile(samuraiBot);
 spawnBossProjectile(gunBot);
-</pre>
+```
 
 ## Changing Boss Stats
 The stats can be changed in the `boss.json` file, under `assets/configs/`. To change a particular stat of a boss entity, simply change the value corresponding to the attribute you wish to update.
-<pre>
+```java
 {
   "scrapTitan": {
     "name": "Scrap Titan",
@@ -66,12 +66,12 @@ The stats can be changed in the `boss.json` file, under `assets/configs/`. To ch
     "range": 250.0
   }
  }
-</pre>
+```
 
 ## Basic boss behaviours
 Every boss entity is equipped with two animations:
 * `walk/moveLeft`: Triggered as a loop by `Timer.Task()`.
-<pre>
+```java
 Timer.schedule(
        new Timer.Task() {
            @Override
@@ -87,8 +87,8 @@ Timer.schedule(
 public Boolean isDead() {
     return health == 0;
   }
-</pre>
-<pre>
+```
+```java
 public void handleDeath() {
     if (isDead()) {
       if (entity.getComponent(DefenderStatsComponent.class) != null
@@ -100,7 +100,7 @@ public void handleDeath() {
       }
     }
   }
-</pre>
+```
 `entity.getEvents().trigger("entityDeath");` is responsible for triggering a death event.
 
 
@@ -112,7 +112,7 @@ Each boss entity has a different type of attack.
 * `Gun (Gun Bot)`: Projectiles (fireballs) are released by the Gun Bot from a long range.
 
 The attacks are triggered conditionally.
-<pre>
+```java
 TouchAttackComponent touch = boss.getComponent(TouchAttackComponent.class);
     RobotAnimationController controller = boss.getComponent(RobotAnimationController.class);
     boss.getEvents()
@@ -140,11 +140,11 @@ TouchAttackComponent touch = boss.getComponent(TouchAttackComponent.class);
                     1.2f);
               }
             });
-</pre>
+```
 
 To differentiate between `Sword` and `Slash` attacks of the Samurai Bot, `final int[] samuraiAttackCount` method is implemented to track the number of `Sword` attacks and trigger the `Slash` attack.
 
-<pre>
+```java
 final int[] samuraiAttackCount = {0};
     boss.getEvents()
         .addListener(
@@ -186,7 +186,7 @@ final int[] samuraiAttackCount = {0};
                     1.05f);
               }
             });
-</pre>
+```
 
 ## UML Diagram
 <img src="https://github.com/user-attachments/assets/43a41a73-2d26-4feb-a3d6-36ea2e0860ef" width="400">
