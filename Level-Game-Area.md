@@ -1,6 +1,6 @@
 # Introduction
 
-Level Game Areas extend Game Areas by creating a tile map with exactly one tile. 
+Level Game Areas extend Game Areas and now create a map texture background.
 
 The aim of game areas is to make it easy to create different levels for the Plants vs Zombies type gameplay. Each level requires a single 2304 × 1024 png map file with the game grid being a 5x10 tile area with each tile being 128x128 pixels beginning 256 pixels down and right from the top left corner like in the below (displayed at 1/4 size).
 
@@ -156,7 +156,7 @@ The LevelGameArea class was refactored to improve maintainability, fix spawning 
 
 * Refactored structure and cleanup – Reorganised variable definitions and simplified constructors, removing redundant logic and unused imports to enhance code clarity.
 
-
+* Hotbar improvements to seperate Units from Items
 
 
 
