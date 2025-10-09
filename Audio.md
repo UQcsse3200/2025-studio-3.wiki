@@ -40,3 +40,7 @@ music.setLooping(true);
 music.setVolume(volume);
 music.play();
 ```
+
+# Testing Plan
+
+Sound and music was tested through a combination of java tests and manual testing. All tests related to the game areas that have sounds now playing required tests to be updated to mock the sounds. Tests in ItemEffectsServiceTest check that the correct sound is played for an item, only one sound is played, and that none is attempted to be played if there is no sound. Manual testing was conducted for each of the sounds and music added by playing each aspect of the game and listening for the correct audio.
