@@ -70,6 +70,36 @@ Notably, there also exists `set` functions which allow for these attributes to b
 # Enemy Detection
 Defender type entities have the capacity to detect when a enemy is within their range.  When this occurs, they switch from their idle to their attack state, and begin attacking the robots.
 
+# Audio
+Each defender plays a unique sound when placed onto the grid. The sound that is played is determined by the following flow (using *slingshooter* as an example):
+````java
+// within LevelGameArea.java
+String soundPath = newEntity.getProperty("soundPath").toString();
+````
+Which returns the property defined in `DefenceFactory.java`:
+````java
+defender.setProperty("soundPath", config.getSoundPath());
+````
+Which returns a String as defined in `BaseDefenderConfig.java`:
+````java
+public String getSoundPath() {
+    return soundPath;
+  }
+````
+Which returns the path to the sound file as defined in `defenders.json`:
+````java
+"config": {
+  "defenders": {
+    "slingshooter": {
+      // other stats
+      "soundPath": "sounds/slingshooter-place.mp3"
+    },
+    // other defenders
+  },
+  // generators
+}
+````
+
 
 ## Usage
 To allow a defence entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
