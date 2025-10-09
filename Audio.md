@@ -22,6 +22,9 @@ Sound sound = ServiceLocator.getResourceService().getAsset("sounds/sound.ogg", S
 sound.play(volume);
 ```
 
+### Audio in Defences
+[Here](https://github.com/UQcsse3200/2025-studio-3/wiki/Defense-Entities#audio) is an example of how audio is used in the case of playing a unique noise when a defender is placed. Note for the noise to actually play, the above code must also be used.
+
 ## Example: Background Music
 
 1. **Load music:** Ensure the music file has been loaded in an active resource batch by the `Resource Service` using `loadMusic()`.
