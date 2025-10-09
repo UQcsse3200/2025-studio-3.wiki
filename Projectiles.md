@@ -15,12 +15,11 @@ The Sling Shot Projectile is used by the Slingshooter defense entity. Each Sling
 
 ## Bullet
 The Bullet Projectile is used by the Army Guy defense entity. Each bullet deals a damage of 1.
-<img width="1024" height="1024" alt="Gemini_Generated_Image_79refb79refb79re" src="https://github.com/user-attachments/assets/f31cb01a-1e4c-43a8-b7bd-a934d501735f" />
+<img width="500" height="500" alt="bullet" src="https://github.com/user-attachments/assets/a5a06f95-1aa3-41a4-8e1c-445a394a650b" />
 
 ## Shock
 The Shock Projectile is used by the Shadow defense entity, and each shock deals a damage of 2.
 <img width="500" height="500" alt="shock - Copy" src="https://github.com/user-attachments/assets/e785b047-dda2-4cf7-8202-52a844cbc65b" />
-
 
 # Projectile Creation and Usage
 ## Creation
