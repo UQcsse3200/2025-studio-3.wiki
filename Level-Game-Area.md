@@ -4,7 +4,7 @@ Level Game Areas extend Game Areas by creating a tile map with exactly one tile.
 
 The aim of game areas is to make it easy to create different levels for the Plants vs Zombies type gameplay. Each level requires a single 2304 × 1024 png map file with the game grid being a 5x10 tile area with each tile being 128x128 pixels beginning 256 pixels down and right from the top left corner like in the below (displayed at 1/4 size).
 
-<img width="576" height="256" alt="level-2-map-v1" src="https://github.com/user-attachments/assets/8ec5b711-c171-4c4b-bd71-8f2ddab31fda" />
+<img height="256" alt="level_map_grass" src="https://github.com/user-attachments/assets/5bb6ae73-f04b-47a5-a4ab-71c769c1138a" />
 
 # Class UML Diagram
 
@@ -13,45 +13,42 @@ Note that in the below diagram, the level game area class does not include metho
 <img width="621" height="321" alt="Level Game Area UML" src="https://github.com/user-attachments/assets/a73001eb-858a-497a-855b-b0536ed84425" />
 
 # Adding units to Deck (in-level Inventory)
- - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are currently hardcoded, however item implementation is done through the `ProfileService`. The created unitList and itemList are then passed to the `HotbarDisplay` component to be created on screen.
+ - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are determined by a call to the Armoury, with prior methods used to unlock based on the current and previous levels, however item implementation is done through the `ProfileService`. The created unitList and itemList are then passed to the `HotbarDisplay` component to be created on screen as two seperate bars.
 
 ``` java
-private void displayUI() {
-    // add components here for additional UI Elements
-    unitList.put("images/sling_shooter_front.png", DefenceFactory::createSlingShooter);
+protected void displayUI() {
+    Profile profile = ServiceLocator.getProfileService().getProfile();
+    ConfigService configService = ServiceLocator.getConfigService();
 
-    unitList.put("images/forge_1.png", DefenceFactory::createFurnace);
+    populateUnitList(profile, configService);
+    populateItemList(profile.getInventory(), configService);
 
     for (String itemKey :
         ServiceLocator.getProfileService().getProfile().getInventory().getKeys()) {
       if (itemKey.equals("grenade")) {
         itemList.put("images/items/grenade.png", ItemFactory::createGrenade);
 
-// More code here
-
-    ui.addComponent(new GameAreaDisplay("Level One"))
-        .addComponent(new HotbarDisplay(this, tileSize, unitList, itemList));
-
+    ui =
+        new Entity()
+            .addComponent(new GameAreaDisplay(this.currentLevelKey))
+            .addComponent(new HotbarDisplay(this, tileSize, unitList, itemList));
     spawnEntity(ui);
+
+// more code here
  
 ```
 
 # Spawning units on the grid
- - The `public void spawnUnit(int position)` method calls the provided supplier method to place a unit and handles the actions of placed items.
-
-# Future Changes
- - Simplification of `spawnUnit()` to remove item logic from the method (This was not Team 7 code).
- - Improvements to Hotbar and user interaction with drag and drop interface.
- - Improvement of test coverage on code from other Teams
+ - The `public void spawnUnit(int position)` method calls the provided supplier method to place a unit and handles the actions of placed items. During sprint 3 this has been refactored to seperate unit and item logic. A new ItemHandler class has been created to perform item effects.
 
 # Testing
 
 ## Unit Tests
 
-Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, with the following Jacoco report as of 18 Sep 25.
-> Of note: spawnUnit, checkGameOver, spawnProjectile, spawnScrap, spawnRobotOnDefence and the multiple lambda functions have been created by other teams, testing will be added for these (either by us or them) but due to time constraints and the back to back PRs into main on 17/18 Sep this has not been done yet.
+Unit Testing of LevelGameArea has been implemented with JUnit 5 and Mockito, with the following Jacoco report as of 09 Oct 25.
+> Of note: As in previous sprints, late changes to LevelGameArea through multiple merges into main has prevented greater coverage. This will be rectified early in sprint 4.
 
-<img width="859" height="656" alt="image" src="https://github.com/user-attachments/assets/4b6892bb-bf44-4e7e-9a60-673fd4ff04ab" />
+<img width="803" height="862" alt="image" src="https://github.com/user-attachments/assets/b97e9d61-d208-46dc-a145-37c8c5ea22ef" />
 
 
 ## Game Testing
