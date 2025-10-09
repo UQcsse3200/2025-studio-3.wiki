@@ -44,6 +44,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Animations](Animations): Adding animations to entities.
   * [Creating Atlas Files and Animations](Creating-Atlas-Files-and-Animations): Step-by-step guide to creating animations
 * [Audio](Audio): Playing audio.
+  * [Music Service](Music-Service)
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
 * Game Screens and Areas
@@ -63,6 +64,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * Persistence
   * [Persistence](Persistence)
   * [Settings](Settings)
+* [DiscordRichPresenceService](DiscordRichPresenceService)
 
 * Test Plan:
   * [Drag and Drop](Test-Plan-‐-Drag-and-Drop-Functionality)
