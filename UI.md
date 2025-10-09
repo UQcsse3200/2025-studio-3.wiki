@@ -106,3 +106,14 @@ stage.addActor(closeButton);
 Similarly, ImageButtons can be created via the UIFactory based on variable height and width and a given texture, in order to utilise UIFactory scaling support.
 
 All buttons in UIFactory create the button with the button clicked sound already implemented.
+
+# Testing plans
+
+## Unit testing
+* UIComponent: Verify that create(), draw(), and dispose() behave as expected (actors added and removed properly).
+* Event triggering: Check that buttons created via UIFactory.createBackButton() and createExitButton() correctly trigger their associated "back" and "exit_game" events.
+* Dynamic updates: For UI components showing dynamic content, confirm that labels/text update correctly when underlying game data changes.
+
+## Integration testing
+* Stage management: Ensure all UI entities are properly added to and removed from the Stage managed by RenderService.
+* UIFactory scaling: Test that button and label scaling remains consistent across different screen resolutions and aspect ratios.
