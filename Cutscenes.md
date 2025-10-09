@@ -132,40 +132,40 @@ There are 4 ways to advance to the next beat:
 
 ```json
 {
-    "type": "auto"
+    "mode": "auto"
 }
 ```
-- `type`: Must be `"auto"`.
+- `mode`: Must be `"auto"`.
 
 2. **Input Advance**: The cutscene advances when the player presses the space key.
 
 ```json
 {
-    "type": "input"
+    "mode": "input"
 }
 ```
-- `type`: Must be `"input"`.
+- `mode`: Must be `"input"`.
 
 3. **Auto Delayed Advance**: The cutscene automatically advances after a specified duration.
 
 ```json
 {
-    "type": "auto_delay",
-    "duration": 200
+    "mode": "auto_delay",
+    "delay": 200
 }
 ```
-- `type`: Must be `"auto_delay"`.
+- `mode`: Must be `"auto_delay"`.
 - `duration`: The time in milliseconds to wait before advancing.
 
 4. **Signal Advance**: The cutscene advances when a specific signal is received.
 
 ```json
 {
-    "type": "signal",
+    "mode": "signal",
     "signalKey": "signal_name"
 }
 ```
-- `type`: Must be `"signal"`.
+- `mode`: Must be `"signal"`.
 - `signalKey`: The name of the signal to wait for.
 
 Note: signal advance is not yet implemented.

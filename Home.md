@@ -11,6 +11,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Configuring Entities](Configuring-Entities)
   * [Events](Event-System)
 * [Robots](Enemy)
+* [Boss Entities](https://github.com/UQcsse3200/2025-studio-3/wiki/Boss-Entities)
 * [Defences](Defense-Entities)
   * [Projectiles](Projectiles)
   * [Defense Generators](https://github.com/UQcsse3200/2025-studio-3/wiki/Defense-Generators)
@@ -20,9 +21,11 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Wallet](Wallet)
   * [Shop](Shop)
     * [Items](Items)
+      * [Item Trigger System](Item-Trigger-System)
   * [Skill Tree](Skill-Tree)
   * [Achievements System](Achievements-System)
   * [Item Effects Service](Item-Effects-Service)
+  * [Level Win Condition](LevelCompletedWindow)
 * [Currency](Currency)
 * [Attacking System](Attacking-System)
 * [Service Locator](Service-Locator)
@@ -40,7 +43,8 @@ You can use the navigation bar on the right to find the page you're looking for.
 
 * [Animations](Animations): Adding animations to entities.
   * [Creating Atlas Files and Animations](Creating-Atlas-Files-and-Animations): Step-by-step guide to creating animations
-* [Audio](Audio-System): Playing audio.
+* [Audio](Audio): Playing audio.
+  * [Music Service](Music-Service)
 * [AI](AI): Adding AI to entities.
 * [Physics](Physics): The physics Engine.
 * Game Screens and Areas
@@ -54,12 +58,13 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Tiles](Tiles)
 * [Mini Games](https://github.com/UQcsse3200/2025-studio-3/wiki/Mini-Games)
 * [[Slot Machine]]
-
+* [World Map](World-Map)
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * Persistence
   * [Persistence](Persistence)
   * [Settings](Settings)
+* [DiscordRichPresenceService](DiscordRichPresenceService)
 
 * Test Plan:
   * [Drag and Drop](Test-Plan-‐-Drag-and-Drop-Functionality)

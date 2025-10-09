@@ -28,6 +28,7 @@
   * [Wallet](Wallet)
   * [Shop](Shop)
   * [Items](Items)
+    * [Item Trigger System](Item-Trigger-System)
   * [Item Effects Service](Item-Effects-Service)
   * [Skill Tree](Skill-Tree)
   * [Arsenal](Arsenal)

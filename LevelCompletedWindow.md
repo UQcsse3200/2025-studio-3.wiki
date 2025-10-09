@@ -1,0 +1,84 @@
+# Introduction
+
+The LevelCompletedWindow is a UI component responsible for displaying a completion popup when the player successfully finishes a level. It provides immediate visual feedback to the player. When the popup appears it congratulates the player for completing the level and then request E to be pressed. This then triggers inter-level cutscenes before returning to the world map (potentially to be implemented still).
+
+The window remains hidden during normal gameplay and only becomes visible when the levelComplete event is triggered.
+It is designed to integrate seamlessly with the game's event system and rendering pipeline
+
+# Creating and Usage
+
+To use the LevelCompletedWindow, attach it to a UI entity during screen setup:
+
+```Java
+Entity ui = new Entity();
+ui.addComponent(new LevelCompletedWindow());
+ui.create();
+```
+Once the entity is created, the component automatically registers itself to listen for the levelComplete event.
+
+# Showing the Completion Window
+
+The visibility of the window is controlled by triggering the event:
+
+```Java
+ui.getEvents().trigger("levelComplete");
+```
+
+When triggered:
+- The component’s internal listener responds to the event.
+- The window becomes visible on screen.
+
+Initially, the window remains hidden:
+```Java
+Window window = levelCompletedWindow.getWindow();
+assertFalse(window.isVisible());
+```
+
+After the event is triggered, it appears:
+```Java
+ui.getEvents().trigger("levelComplete");
+assertTrue(window.isVisible());
+```
+
+# Updating the Current Level
+
+In addition to showing the player that the level has been completed, the update method changes the current main game screen back to the world map screen. In this process, the current level of the profile is updated to the following level. This process is handled by the profileService retrieved through the ServiceLocator:
+
+```Java
+ProfileService profileService = ServiceLocator.getProfileService();
+```
+
+The curent level is found and changed to the next level with the following method calls:
+
+```Java
+// Find current level
+currentLevel = profileService.getProfile().getCurrentLevel();
+// After next level is found, update the profile's current level
+profileService.getProfile().setCurrentLevel(nextLevel);
+```
+
+# Class UML Diagram
+
+<img width="600" height="400" alt="Level Completed Window UML" src="https://github.com/user-attachments/assets/47e3cb1a-b0c9-482a-a171-510f908510ec" />
+
+# Testing
+
+## Unit Testing
+
+Unit testing for this component is located in: core/src/test/com/csse3200/game/components/LevelCompletedWindow/LevelCompletedWindowTest.java
+
+## Functionality Testing
+Manual testing was performed by running the game and completing levels to verify:
+- The “Level Completed” window appears at the correct time.
+- The buttons and labels display correctly on screen.
+- The window disappears or transitions when navigating back to the world map.
+- No UI overlaps or persistence issues occur when starting a new level.
+- Once current level is exited, level 2 node is unlocked (refer to video below)
+- Player is able to enter level 2 and play it (refer to video below)
+- Level 1 is still available when completed,
+- From the main menu, when the same profile is loaded, progress is stored and level 2 is still available.
+
+Manual Testing Video:
+The below video presents level 1 being completed, the user pressing e to be taken back to the world map and the level 2 node now being unlocked:
+
+https://github.com/user-attachments/assets/d7ee4979-dd02-4e13-b641-a99a6167d04d

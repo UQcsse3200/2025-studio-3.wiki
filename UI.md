@@ -4,14 +4,6 @@
 
 The UI system provides comprehensive user interface management for the game, handling all visual elements including menus, HUD displays, pop-ups, and interactive components. The system leverages LibGDX's Scene2D framework to create a scalable, responsive UI that automatically adapts to different screen sizes and UI scale settings. It features a component-based architecture that allows for modular UI development with consistent styling and behavior across all game screens.
 
-## Key Components
-
-- **Renderer**: Core rendering system that manages the game camera, viewport, and coordinates rendering of all visual elements
-- **RenderService**: Service layer providing global access to the rendering system, managing renderable components and their layering
-- **UIComponent**: Abstract base class for all UI elements, handling stage integration, event management, and UI scaling
-- **UIFactory**: Factory class for creating consistently styled UI elements with automatic scaling and theme support
-- **Stage**: LibGDX Scene2D stage that serves as the canvas for all UI actors and handles input processing
-
 ## Background
 
 The UI system is built on top of LibGDX's Scene2D framework and follows a layered architecture. The underlying system consists of:
@@ -161,7 +153,6 @@ Remove actors from the stage in `dispose()`:
 }
 ```
 
-
 ## UIFactory
 
 The UIFactory is now the primary interface for creating UI elements in the game. It provides a high-level API that abstracts away the complexity of LibGDX's Scene2D framework and ensures consistent styling across all UI components. The factory handles automatic scaling based on user preferences, font caching for performance, and provides pre-styled components that follow the game's design system.
@@ -178,9 +169,31 @@ The UIFactory serves several key purposes:
 
 The factory is designed to be the primary way developers interact with the UI system, hiding the underlying complexity of LibGDX Scene2D while providing powerful customization options when needed.
 
+### Buttons
+UIFactory also allows for the creation of a standardised back or exit button to be displayed in the top left corner of the screen. The button has consistent styling and UI scaling support. The button is automatically created with a trigger to call the relevant "back" or "exit" event on clicked.
+
+To use this button, in the relevant class, create the listener to handle the "back" or "exit" event, then call either `createBackButton()` or `createExitButton` as required, and pass in the eventHandler and stageHeight. Then ensure to add the button to the stage. For example:
+
+```
+entity
+    .getEvents()
+    .addListener(
+        "back",
+        () -> {
+          logger.debug("Back button clicked");
+          game.setScreen(GdxGame.ScreenType.WORLD_MAP);
+        });
+
+TextButton closeButton = ui.createBackButton(entity.getEvents(), stage.getHeight());
+stage.addActor(closeButton);
+```
+
+Similarly, ImageButtons can be created via the UIFactory based on variable height and width and a given texture, in order to utilise UIFactory scaling support.
+
+All buttons in UIFactory create the button with the button clicked sound already implemented.
+
 ## Usage
 
-## Key Public Methods
 
 **UIFactory.setUIScale(UIScale scale)**
 - Sets the UI scale for all factory-created elements
@@ -252,13 +265,13 @@ The factory is designed to be the primary way developers interact with the UI sy
 - Use for manual height calculations
 - Example: `float scaledHeight = uiFactory.getScaledHeight(50f)`
 
-# Testing
+## Testing
 
-## Unit testing
+### Unit testing
 * UIComponent: Verify that create(), draw(), and dispose() behave as expected (actors added and removed properly).
 * Event triggering: Check that buttons created via UIFactory.createBackButton() and createExitButton() correctly trigger their associated "back" and "exit_game" events.
 * Dynamic updates: For UI components showing dynamic content, confirm that labels/text update correctly when underlying game data changes.
 
-## Integration testing
+### Integration testing
 * Stage management: Ensure all UI entities are properly added to and removed from the Stage managed by RenderService.
 * UIFactory scaling: Test that button and label scaling remains consistent across different screen resolutions and aspect ratios.
