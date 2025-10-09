@@ -170,23 +170,7 @@ The UIFactory serves several key purposes:
 The factory is designed to be the primary way developers interact with the UI system, hiding the underlying complexity of LibGDX Scene2D while providing powerful customization options when needed.
 
 ### Buttons
-UIFactory also allows for the creation of a standardised back or exit button to be displayed in the top left corner of the screen. The button has consistent styling and UI scaling support. The button is automatically created with a trigger to call the relevant "back" or "exit" event on clicked.
-
-To use this button, in the relevant class, create the listener to handle the "back" or "exit" event, then call either `createBackButton()` or `createExitButton` as required, and pass in the eventHandler and stageHeight. Then ensure to add the button to the stage. For example:
-
-```
-entity
-    .getEvents()
-    .addListener(
-        "back",
-        () -> {
-          logger.debug("Back button clicked");
-          game.setScreen(GdxGame.ScreenType.WORLD_MAP);
-        });
-
-TextButton closeButton = ui.createBackButton(entity.getEvents(), stage.getHeight());
-stage.addActor(closeButton);
-```
+Other than general buttons, UIFactory also allows for the creation of a standardised back or exit button to be displayed in the top left corner of the screen. The button has consistent styling and UI scaling support. The button is automatically created with a trigger to call the relevant "back" or "exit" event on clicked. (See Usage below)
 
 Similarly, ImageButtons can be created via the UIFactory based on variable height and width and a given texture, in order to utilise UIFactory scaling support.
 
@@ -264,6 +248,28 @@ All buttons in UIFactory create the button with the button clicked sound already
 - Returns the scaled height for a given base height
 - Use for manual height calculations
 - Example: `float scaledHeight = uiFactory.getScaledHeight(50f)`
+
+**UIFactory.createImageButton(String imagePath, float baseWidth, float baseHeight)**
+- Creates an image button with variable image and size
+- Use for picture buttons that should scale with the UI and have a button click sound
+- Example: `ImageButton button = uiFactory.createImageButton("images/robot.png", 20f, 30f)`
+
+**Back/Exit Button**
+- To use this button, in the relevant class, create the listener to handle the "back" or "exit" event, then call either `createBackButton()` or `createExitButton` as required, and pass in the eventHandler and stageHeight. Then ensure to add the button to the stage. For example:
+
+    ```
+    entity
+        .getEvents()
+        .addListener(
+            "back",
+            () -> {
+              logger.debug("Back button clicked");
+              game.setScreen(GdxGame.ScreenType.WORLD_MAP);
+            });
+
+    TextButton closeButton = ui.createBackButton(entity.getEvents(), stage.getHeight());
+    stage.addActor(closeButton);
+    ```
 
 ## Testing
 
