@@ -10,9 +10,6 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 The basic sling shooter sprite:
 ![sling_shooter](https://github.com/user-attachments/assets/d34a2b71-26ab-4526-959d-50083466ea33)
 
-The basic furnace sprite:
-![furnace](https://github.com/user-attachments/assets/ead2d2b7-3de3-448a-b00b-a162e44afd47)
-
 The army guy sprite:
 <img width="500" height="500" alt="army_guy_1" src="https://github.com/user-attachments/assets/352d1c90-b131-4f00-94bf-b5e41e36828a" />
 
