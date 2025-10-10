@@ -18,9 +18,11 @@ Defence generators are non-damaging defence entities.  Their main role is to ass
 
 ## Designs
 The basic furnace sprite:
+
 ![furnace](https://github.com/user-attachments/assets/ead2d2b7-3de3-448a-b00b-a162e44afd47)
 
 The basic healer sprite:
+
 <img width="240" height="240" alt="healer_1" src="https://github.com/user-attachments/assets/899c9269-5286-4488-b849-25d3e50f8faa" />
 
 ## UML Diagrams
