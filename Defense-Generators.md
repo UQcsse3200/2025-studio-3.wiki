@@ -1,7 +1,7 @@
-Defense generators assist players in generating sufficient in-game currency to purchase new human entities. The furnace is the main defense generator, and it generates 25 pieces of scrap metal every 15 seconds. 
+Defence generators are non-damaging defence entities.  Their main role is to assist players in gaining more / maintaining defence entities. For example, the furnace generates sufficient in-game currency to purchase new human entities and the healer adds more health to the current Defence Entities on the grid.  They are distinguished from damaging defence entities via the attachment of the GeneratorStatsComponent and only not having an attack animation.
 
 ## Key Components
-* `DefenceFactory`: creates the furnace entity and links it to `CurrencyGeneratorComponent`
+* `GeneratorFactory`: creates the furnace entity and links it to `CurrencyGeneratorComponent`
 * `LevelGameArea`: links in-game currency generation to furnace spawning.
 * `CurrencyGeneratorComponent`: handles the initialisation and animation of said scrap components.
 * `Currency`: handles the behind-the-scenes currency system where additions and spending are implemented.
@@ -15,6 +15,13 @@ Defense generators assist players in generating sufficient in-game currency to p
 * Scrap metal can be increased in the following ways:
    * A new entity with associated `CurrencyGeneratorComponent` can be initialised which will increase currency via scrap metal spawn animation
    * via `getCurrencyService`, scrap metal can be added directly to the display using the `add` function
+
+## Designs
+The basic furnace sprite:
+![furnace](https://github.com/user-attachments/assets/ead2d2b7-3de3-448a-b00b-a162e44afd47)
+
+The basic healer sprite:
+<img width="240" height="240" alt="healer_1" src="https://github.com/user-attachments/assets/899c9269-5286-4488-b849-25d3e50f8faa" />
 
 ## UML Diagrams
 ### Defence Entity
