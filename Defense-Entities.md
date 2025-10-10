@@ -8,7 +8,12 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 
 # Defence Entity Designs
 The basic sling shooter sprite:
+
 ![sling_shooter](https://github.com/user-attachments/assets/d34a2b71-26ab-4526-959d-50083466ea33)
+
+The Riot Shield sprite:
+
+<img width="714" height="478" alt="1" src="https://github.com/user-attachments/assets/6515045a-8468-4ea7-b468-1f29778c646d" />
 
 The army guy sprite:
 <img width="500" height="500" alt="army_guy_1" src="https://github.com/user-attachments/assets/352d1c90-b131-4f00-94bf-b5e41e36828a" />
