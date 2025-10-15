@@ -13,7 +13,7 @@ Purpose: Shoot projectiles at defense entities--mixing the playstyle of the game
 Class: ```core/src/main/com/csse3200/game/components/npc/CarrierHealthWatcherComponent.java```
 
 Usage: 
-```
+```java
 private void addMinion(Entity unit) {
     unit.addComponent(new CarrierHealthWatcherComponent(0.4f));
 
