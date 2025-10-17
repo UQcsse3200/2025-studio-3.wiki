@@ -31,8 +31,19 @@ Ends the current wave immediately. Does nothing outside levels.
 Example usage: `skipWave`
 
 ### spawnRobot
-Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels.  
-Example usage: `spawnRobot 3`
+Spawns the given robot type immediately in the given lane. This will not affect the spawning queue, unlike spawnNextRobot. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels. If an invalid robotType is given, it will default to a standard robot. If an invalid or no lane number is given, the robot will be spawned in lane 0 (the bottom lane)
+Example usages: 
+`spawnRobot teleport 3` (spawns a teleport robot in lane 3)
+`spawnRobot notAValidRobotType notANumber` (spawns a standard robot in lane 0)
+`spawnRobot fast` (spawns a fast robot in lane 0)
+
+
+### spawnNextRobot
+Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels. If an invalid or no lane number is given, the robot will be spawned in lane 0 (the bottom lane).
+Example usages: 
+`spawnRobot 2` (spawns the next robot in the queue in lane 2)
+`spawnRobot` (spawns the next robot in the queue in lane 0) 
+`spawnRobot notANumber` (spawns the next robot in the queue in lane 0)
 
 ## Creating Future Commands
 Terminal commands are located under `game/ui/terminal/commands`.  
