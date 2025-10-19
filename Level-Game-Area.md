@@ -92,7 +92,7 @@ Below is a sample implementation for updated levels.json:
      - spawnConfigs (spawn cost and chance for each zombie type)
      - Progresses to next level: "levelFour"
 
-```
+```json
 "levelThree": {
       "levelNumber": 3,
       "isSlotMachine": true,
