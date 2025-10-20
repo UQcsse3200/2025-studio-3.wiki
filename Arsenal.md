@@ -32,6 +32,11 @@ classDiagram
 
 ## Usage
 
+### Key Private Constants
+**ALL_DEFENCES** - A map containing all potential defense keys coupled with their associated level. This level is defined as the first level on which the defense entity is playable. For example, if an entity is unlocked after the completion of level 1, their associated level is level 2.
+**ALL_GENERATORS** - The same as above except for generators.
+_Please note:_ Any new defense entities must be added to these constants in order to be unlockable. 
+
 ### Key Public Methods
 
 **`unlockDefence(String defenceKey)`** - Unlocks a defence structure for the player. Use this when a player completes an achievement or reaches a milestone that grants access to new defences.
