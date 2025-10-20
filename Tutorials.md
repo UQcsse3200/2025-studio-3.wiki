@@ -15,9 +15,10 @@ An instance of `LevelMapTutorial` is created in the `create()` method when the `
 
 Predefined tutorial messages for Level 1 is stored in a `String[]`. 
 
-When a player enters Level 1, the game pauses and the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the space bar. The tutorial can also be skipped by clicking a 'Skip Tutorial' button, and gameplay is automatically resumed. 
+When a player enters Level 1, the game pauses and the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the `NEXT` button. The message progress can also go backwards to a previous message when the player presses the `PREVIOUS` button. The tutorial can also be skipped by clicking a 'Skip Tutorial' button, and gameplay is automatically resumed. 
 
-`GameTime.setTimeScale(0f)` is used to pause gameplay, and `GameTime.setTimeScale(1f)` to resume after completing or skipping the tutorial.
+When the player is in the tutorial, the entire game is paused using the `ServiceLocator.getGameStateService()` which toggles a freeze to the game. This is then untoggled after the player finishes the tutorial.
+
 
 ### WorldMapTutorial
 In the `constructEntity(Stage stage)` method in `WorldMapScreen`, an instance of `WorldMapTutorial` is constructed. 
