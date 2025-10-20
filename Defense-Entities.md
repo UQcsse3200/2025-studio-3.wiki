@@ -1,5 +1,5 @@
 # Introduction
-The `DefenceFactory` Class contains methods for creating different types of defence entities. In particular, there two types of human defence entities, the 'defenders' and the 'generators'.  This documentation covers the creation and behaviour of all defence entities available in the game.
+The `DefenceFactory` Class contains methods for creating different types of defence entities. In particular, there two types of human defence entities, the 'defenders' and the ['generators'](https://github.com/UQcsse3200/2025-studio-3/wiki/Defense-Generators).  This documentation covers the creation and behaviour of all defence entities available in the game.
 
 # Key Features
 - **Creation**: `create` methods in the `DefenceFactory` create each type of available defence entity. The configuration for defence entities are loaded in from a JSON file `Defences.json`
