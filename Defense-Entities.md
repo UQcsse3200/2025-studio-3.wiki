@@ -6,51 +6,79 @@ The `DefenceFactory` Class contains methods for creating different types of defe
 - **Enemy Detection**: The `TargetDetectionTasks` Class is an abstract class implemented by `IdleTask` and `AttackTask`. These tasks detect enemy entities. The defence entity remains idle if the enemy is outside the attack range, else it attacks the enemy.
 - **Entity Death**: As soon a defence entity is spawned, it is listening for a death event that is triggered by the health being set to zero.
 
-# Defence Entity Designs
-The basic sling shooter sprite:
+# Current Defence Design
+<img width="639" height="731" alt="image" src="https://github.com/user-attachments/assets/4555b9d1-f6b5-44b3-9656-d107c78286bf" />
 
-![sling_shooter](https://github.com/user-attachments/assets/d34a2b71-26ab-4526-959d-50083466ea33)
-
-The Riot Shield sprite:
-
-<img width="714" height="478" alt="1" src="https://github.com/user-attachments/assets/6515045a-8468-4ea7-b468-1f29778c646d" />
-
-The army guy sprite:
-<img width="500" height="500" alt="army_guy_1" src="https://github.com/user-attachments/assets/352d1c90-b131-4f00-94bf-b5e41e36828a" />
-
-The shadow sprite:
-<img width="500" height="500" alt="shadow_idle1" src="https://github.com/user-attachments/assets/52f5e01c-4daf-40bb-89a9-aa119acbc4cf" />
 
 # Entity Creation
-`DefenceFactory` reads the `NPCConfigs` class and the config file for defences, called `Defences.json`. There are (so far) methods for creating a skeleton of a defence entity, and a specific method for creating each defence entity, including the `slingshooter` and the `furnace`. These methods will call upon the base defender method which adds the necessary hitbox and collider components, and then tweaks necessary components and class attributes, as well as assigning the correct sprite to it. In future updates, there will be a method for creating more defence entities that we design. 
-
-The `DefenceFactory` Class has a method `createBaseDefender()` that creates a basic defence entity. Any further entities must have their necessary components and tasks added in their `create` method.
+- `defences.json`- Each defence entity has a config that details its combat stats, image paths and other details.
 ```java
+"slingshooter": {
+        "health": 40,
+        "range": 500,
+        "name": "Slingshooter",
+        "description": "Slingshots do a surprising amount of damage, even to metal robots.",
+        "assetPath": "images/entities/defences/sling_shooter_1.png",
+        "atlasPath": "images/entities/defences/sling_shooter.atlas",
+        "projectilePath": "images/effects/sling_projectile.png",
+        "soundPath": "sounds/slingshooter-place.mp3",
+        "cost": 50,
+        "damage": 4,
+        "direction": "right",
+        "numSprites": 46,
+        "attackSpeed": 1,
+        "critChance": 1
+      }
+```
+- `DefenceFactory` - `createDefenceUnit(BaseDefenderConfig config)` takes a config and creates the defense entity based on details in the config file. This entity is extended from a base defender created in `createBaseDefender()` which has general physics and hitbox components common to all defense entities.
+``` java
 public static Entity createBaseDefender() {
 
-    Entity defender =
+    ColliderComponent solid =
+        new ColliderComponent()
+            .setCollisionFilter(
+                PhysicsLayer.NPC,
+                (short)
+                    (PhysicsLayer.DEFAULT
+                        | PhysicsLayer.OBSTACLE
+                        | PhysicsLayer.ENEMY
+                        | PhysicsLayer.BOSS));
+
+    Entity npc =
         new Entity()
+            .addComponent(solid)
             .addComponent(new PhysicsComponent().setBodyType(BodyDef.BodyType.StaticBody))
-            .addComponent(new ColliderComponent())
             .addComponent(new HitboxComponent().setLayer(PhysicsLayer.NPC))
             .addComponent(new HitMarkerComponent());
 
-    defender.getComponent(PhysicsComponent.class).setBodyType(BodyDef.BodyType.StaticBody);
+    npc.getComponent(PhysicsComponent.class).setBodyType(BodyDef.BodyType.StaticBody);
     PhysicsUtils.setScaledCollider(npc, 0.9f, 0.4f);
-    return defender;
+    return npc;
   }
 ```
-
-## Usage
-Using the aforementioned class, any game area class extending from `GameArea` (abstract) can use its `DefenceFactory` to generate a new defender entity and register it for usage with the `EntityService`. This is the basis for spawning entities. We have simply made our own class following this design pattern for our entities. A simple usage example could be (in `ForestGameArea.java`)
-```java
-Entity slingShooter = DefenceFactory.createSlingShooter(robots);
+# Entity spawning
+- In order for an entity to be displayed in-game, it must be added to either the ALL_DEFENCES or ALL_GENERATORS constants which are explained in the [Arsenal Wiki](https://github.com/UQcsse3200/2025-studio-3/wiki/Arsenal)
+``` java
+static {
+    ALL_DEFENCES.put("slingshooter", INITIAL_DEFENCE);
+    ALL_DEFENCES.put("shield", INITIAL_DEFENCE);
+    ALL_DEFENCES.put("armyguy", "levelTwo");
+    ALL_DEFENCES.put("boxer", "levelThree");
+    ALL_DEFENCES.put("harpoon", "levelThree");
+    ALL_DEFENCES.put("mortar", "levelFour");
+    ALL_DEFENCES.put("shadow", "levelFive");
+  }
 ```
+- `LevelGameArea` - In `populateUnitList`, each defense/generator entity is unlocked based on their associated level and existence in their respective constant maps within the Arsenal. 
 
 ## Entity Information
 - **SlingShooter**: fires sling shot projectiles to enemies from the right
 - **Army Guy**: fires bullet projectiles to enemies from the right. The bullets are fired at a fast speed
 - **Shadow**: fires shock projectiles to enemies from the left (from behind the enemy).
+- **Boxer**: inflicts melee damage on enemies from the right
+- **Harpoon**: fires harpoon projectile that does not despawn on impact. The harpoon is able to attack all enemies in a lane.
+- **Mortar**: fires a heavy-hitting canon ball onto a random position in its own lane.
+- **Shield**: acts as a long-lasting defence that does not deal any damage.
 
 ## Changing Stats
 There is a component called `DefenceStatsComponent`, which extends from `CombatStatsComponent`.  This adds specific attributes for the  'defender' type defence entities.  Currently the extra stats we have come up with for our defences include type, range, state, attackSpeed, and critical chance.  This is how they may be set using the stats in the config file:
@@ -101,10 +129,6 @@ Which returns the path to the sound file as defined in `defenders.json`:
   // generators
 }
 ````
-
-
-## Usage
-To allow a defence entity access to `IdleTask` and `AttackTask` to respond to enemy entities, the tasks must be added as a component to the entity.
 
 # UML Diagram
 <img width="551" height="1132" alt="DefenceFactoryUML" src="https://github.com/user-attachments/assets/c74225f1-4773-41f7-9a22-a4d005a031f8" />
