@@ -19,6 +19,8 @@ When a player enters Level 1, the game pauses and the tutorial is displayed. It 
 
 When the player is in the tutorial, the entire game is paused using the `ServiceLocator.getGameStateService()` which toggles a freeze to the game. This is then untoggled after the player finishes the tutorial.
 
+**Note:** The tutorial will only play once per profile.
+
 
 ### WorldMapTutorial
 In the `constructEntity(Stage stage)` method in `WorldMapScreen`, an instance of `WorldMapTutorial` is constructed. 
@@ -40,7 +42,8 @@ If the world map tutorial messages are to be changed, the tutorial message label
 To test the tutorial display and functionality, visual testing on both the Level Map and World Map tutorials were conducted. This included testing in both fullscreen and windowed display, and ensuring all buttons and keypresses work as intended and UI components were integrated seamlessly into the game UI. 
 
 ### LevelMapTutorial 
-https://github.com/UQcsse3200/2025-studio-3/blob/task/gameplay-tutorials/LevelMapTutorialTest.mp4
+
+https://github.com/user-attachments/assets/e1926a6b-a94c-4c38-b53e-cda446fa1719
 
 ### WorldMapTutorial
 https://github.com/UQcsse3200/2025-studio-3/blob/task/gameplay-tutorials/WorldMapTutorialTest.mp4
