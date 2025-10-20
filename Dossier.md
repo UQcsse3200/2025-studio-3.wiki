@@ -1,96 +1,92 @@
 # Introduction
-The Dossier displays all the information about each [robot](enemy) and [human](Defense-Entities) entity in a user friendly page. The information is first read from their respective config files and then passed through a manager class that manipulates the data into a cleaned out format to be displayed in the UI.
+The Dossier displays all the information about each [robot](enemy) and [human](Defense-Entities) entity in a user-friendly book-style interface.  The information is first read from their respective JSON config files and then passed through the `ConfigService` that loads and manages the entity data. The `DossierDisplay` component then renders this information in a formatted book layout with dynamic background switching, navigation controls, and a two-page design for optimal information display.
 
 
 # Key Components
-* `DossierDisplay` class: UI component that renders all information formatted in tables. 
-* `DossierManager` class: Handles and passes all the information from the config files to the UI component.
-* `DossierScreen` class: [Game Screen](Game-Screens) containing the dossier page.
+* `DossierDisplay` class: UI component that renders all information formatted in a book-style layout with dynamic backgrounds and navigation controls.
+* `DossierScreen` class: [Game Screen](Game-Screens) containing the dossier page that initializes services and creates the UI.
+* `ConfigService` class: Service that loads and manages all entity configurations from JSON files.
 
 
 # Implementation
-Predefined information about each robot and human entity is stored inside their respective JSON file which is passed through a config file that maps the statistics about each entity (such as attack and health) to a variable. These variables are read inside the `DossierManager` class which formats the information to be given to the `DossierDisplay` class to be shown.
+Predefined information about each robot and human entity is stored inside their respective JSON config files (`configs/enemies.json` for robots and `configs/defences.json` for humans). These files are loaded by the `ConfigService` during initialization, which provides the data to the `DossierDisplay` component through service locator pattern.
 
-### DossierManager Methods:
-- `DossierManager()`: Constructs the class and reads all the information from the config files. 
-- `changeMode()`: Switches the type between humans and robots.
-- `getName(String entityName)`: Returns the string representation of the entity name.
-- `getSprite(String entityName)`: Returns the image of the entity.
-- `getInfo(String entityName)`: Returns information about the entity in a formatted string.
-- `getEnemy(String entityName)`: Returns the config file for the specified enemy entity.
-- `getDefence(String entityName)`: Returns the config file for the specified defence entity.
 
+### ConfigService Methods::
+- `ConfigService()`: Constructor that loads all config files including enemies, defenders, and generators.
+- `getEnemyConfigs()`: Returns a map of all enemy configurations.
+- `getDefenderConfigs()`: Returns a map of all defender configurations.
+- `getGeneratorConfigs()`: Returns a map of all generator configurations.
+- `getEnemyConfig(String key)`: Returns the config for a specific enemy entity.
+- `getDefenderConfig(String key)`: Returns the config for a specific defender entity.
+- `getGeneratorConfig(String key)`: Returns the config for a specific generator entity.
 
 ### DossierDisplay Methods:
-- `DossierDisplay(GdxGame game)`: Constructor to display the dossier.
-- `addActors()`: Creates a frame for all other UI components.
-- `changeTypeListener()`: A listener for button presses that will change the type of entities being shown.
-- `makeSwapBtn()`: Returns a table of the buttons and with the event listener for each button.
-- `updateDossierInfoListener()`: A listener for button presses that will change the entity and its information.
-- `makeEntitiesButtons()`: Makes a button for every entity in the type each with an event listener.
-- `makeDossierTable()`: Constructs the positioning and formatting of the main UI.
+- `DossierDisplay(GdxGame game)`: Constructor that initializes the display and loads entity configurations from ConfigService.
+- `create()`: Initializes the component, sets up event listeners, and creates the UI.
+- `addActors()`: Creates the main UI layout including title, swap buttons, dossier table, and entity buttons.
+- `changeTypeListener()`: Event listener for switching between human and robot entity types.
+- `makeSwapBtn()`: Creates the bookmark-style buttons for switching between entity types.
+- `updateDossierInfoListener()`: Event listener for updating entity information when browsing.
+- `makeEntitiesButtons()`: Creates buttons for each entity in the current type with event listeners.
+- `makeDossierTable()`: Constructs the main book-style layout with entity image and information.
+- `getEntityName(String entityKey)`: Retrieves the display name for an entity.
+- `getEntitySprite(String entityKey)`: Retrieves the sprite image for an entity.
+- `getEntityInfo(String entityKey)`: Retrieves formatted information text for an entity.
 
+### Key Features:
+- **Entity Type Switching**: Toggle between human (defenders + generators) and robot (enemies) entities
+- **Book-Style Layout**: Two-page design with entity sprite on the left and information on the right
+- **Dynamic Entity Loading**: Automatically loads entities from config files without hardcoding
+- **Sound Effects**: Plays page turn sound when switching entities
+- **Responsive Design**: Uses UIFactory patterns for consistent scaling and styling
 
 # Usage
-* Additional robots/humans can be added in the private getter method in the `DossierManager` class and must **ALSO** be added in the `DossierDisplay` class in the entities variable:
-```java
-    private EntityDataConfig getEnemy(String entityName) {
-        return switch (entityName) {
-            case "standardRobot" -> entityData.standardRobot;
-            case "fastRobot" -> entityData.fastRobot;
-            case "tankyRobot" -> entityData.tankyRobot;
-            case "bungeeRobot" -> entityData.bungeeRobot;
-            default -> entityData.standardRobot;
-        };
-    }
+* **Adding New Entities**: New robots or humans can be added by:
+  1. Adding the entity configuration to the appropriate JSON file (`configs/enemies.json` for robots, `configs/defences.json` for humans)
+  2. Ensuring the entity has proper configuration fields (name, description, health, attack, assetPath, etc.)
+  3. The entity will automatically appear in the dossier without code changes
+
+* **Entity Configuration Format** (example for enemies):
+```json
+{
+  "standardRobot": {
+    "name": "Standard Robot",
+    "description": "A basic robotic enemy unit",
+    "health": 100,
+    "attack": 25,
+    "assetPath": "images/entities/robots/standard_robot.png"
+  }
+}
 ```
 
-```java
-entities = new String[]{"standardRobot", "fastRobot", "tankyRobot", "bungeeRobot"};
+* **Entity Configuration Format** (example for defenders):
+```json
+{
+  "turret": {
+    "name": "Defense Turret",
+    "description": "A stationary defensive structure",
+    "health": 200,
+    "damage": 50,
+    "assetPath": "images/entities/defenders/turret.png"
+  }
+}
 ```
 
-**_Note: Ensure that the entity exists in the `EntityConfigs` class as well as in the JSON file._**
-
-* To display custom information about the entity either the JSON file can be modified directly or in the method:
-```java
-    public String getInfo(String entityName) {
-        if (enemyMode) {
-            EntityDataConfig config = getEnemy(entityName);
-            return " " + config.description +
-                    "\n Attack: " + config.attack +
-                    "\n Health: " + config.health;
-        }
-        else {
-            DefenceDataConfig config = getDefence(entityName);
-            return " " + config.description +
-                    "\n Range: " + config.range +
-                    "\n Health: " + config.health;
-        }
-    }
-```
-
-
-
-# Future Changes
-In the current implementation of the `DossierDisplay` class, to add a new robot/human in the page, the entities needs to be manually added in the array it selects from. So, a future implementation is to make it dynamic so adding new robots/human entities can be seamless and won't require hardcoding.
-
+* **Asset Requirements**: The dossier system requires:
+  - `images/ui/human-dossier.png`: Book-style with human bookmark
+  - `images/ui/robot-dossier.png`: Book-style with robot bookmark
+  - `sounds/dossier_page_turn.mp3`: Sound effect for page turning
+  - Entity sprite images referenced in config files
 
 # Testing
-* To ensure the event listeners are working as intended, information about the different button presses were logged to the terminal. 
-* To test the Dossier display and screen functionality, visual testing was implemented.
-    *  Visual testing was used to ensure all buttons worked as intended, resizing was correctly implemented and all information displayed was correct.
-
+* **Functional Testing**: Event listeners are tested by logging button press information to verify correct behavior.
+* **Visual Testing**: Manual testing ensures all buttons work correctly, resizing functions properly, and information displays accurately.
+* **Integration Testing**: Verifies that entity configurations are loaded correctly from JSON files and displayed properly in the UI.
 
 Checking all functionality works as intended below:
 
 https://github.com/user-attachments/assets/30218e1a-454d-4a47-ab56-6be8251741dd
-
-
-**_Note: The images for each type of robot are all currently using placeholder images which is why it doesn't change after the button presses._**
-
-
-- DossierManagerTest.java
-
 
 # UML Diagram
 <img width="1106" height="1256" alt="image" src="https://github.com/user-attachments/assets/4fbc9d24-2cbe-4399-b9d3-abcf02ccc7a5" />
