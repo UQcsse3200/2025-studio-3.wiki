@@ -98,7 +98,21 @@ When a stat is increased in game, an animation is played above the entity as a v
 
 <img width="175" height="204" alt="Screenshot 2025-10-21 at 10 51 52 am" src="https://github.com/user-attachments/assets/58813480-77f2-4b65-a049-89d78a8dc8d6" />
 
-This is called using the spawnEffect function,
+This is called using the spawnEffect function, an example of which can be seen below:
+
+```java
+// spawn heal effect on entity
+spawnEffect(
+    ServiceLocator.getResourceService()
+        .getAsset("images/effects/hp-up.atlas", TextureAtlas.class),
+    "hp-up",
+    (new Vector2[] {pos, pos}),
+    (int) tileSize,
+    (new float[] {0.1f, 1.85f}),
+    Animation.PlayMode.NORMAL,
+    false,
+    true);
+```
 
 
 Similarly, there also exists a class for `GeneratorStatsComponent`
