@@ -94,6 +94,13 @@ defender
             config.getCritChance(),
             config.getCost()))
 ```
+When a stat is increased in game, an animation is played above the entity as a visual cue for the player.  For example, the "hp up" effect is the following:
+
+<img width="175" height="204" alt="Screenshot 2025-10-21 at 10 51 52 am" src="https://github.com/user-attachments/assets/58813480-77f2-4b65-a049-89d78a8dc8d6" />
+
+This is called using the spawnEffect function,
+
+
 Similarly, there also exists a class for `GeneratorStatsComponent`
 Notably, there also exists `set` functions which allow for these attributes to be updated simultaneously with gameplay.
 
