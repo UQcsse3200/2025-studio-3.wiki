@@ -232,6 +232,9 @@ classDiagram
         <<abstract>>
         +create() void
         +dispose() void
+        +getLayer() int
+        +getZIndex() float
+        +resize() void
     }
 
     class SettingsScreen {
@@ -243,6 +246,7 @@ classDiagram
         -GdxGame game
         -Table rootTable
         -TextButton exitBtn
+        -Logger logger
         +SettingsMenu(GdxGame)
         +create() void
         -addActors() void
