@@ -16,53 +16,113 @@ The Statistics system follows a modular architecture where the core `Statistics`
 
 ```mermaid
 classDiagram
-    class Statistics {
-        -Map~String, Integer~ stats
-        -List~String~ achievements
-        +Statistics()
-        +Statistics(stats, achievements)
-        +getStatistic(key) int
-        +getAllStatistics() Map
-        +setStatistic(key, value) void
-        +incrementStatistic(key, amount) void
-        +isAchievementUnlocked(key) boolean
-        -checkAchievements(key, value) void
-        -unlockAchievement(key, config) void
+   class StatisticsScreen {
+        -Logger logger
+        +StatisticsScreen(gdxGame: GdxGame)
+        #constructEntity(stage: Stage) Entity
     }
-    
+
+    class UIComponent {
+        <<abstract>>
+        #skin: Skin
+        #ui: UIFactory
+        #stage: Stage
+        +create() void
+        +getLayer() int
+        +getZIndex() float
+        #draw(batch: SpriteBatch) void
+        #resize() void
+    }
+
     class StatisticsDisplay {
-        -GdxGame game
-        -Table rootTable
-        +StatisticsDisplay(game)
+        -Logger logger
+        -game: GdxGame
+        -rootTable: Table
+        -uiScale: float
+        +StatisticsDisplay(game: GdxGame)
         +create() void
         -addActors() void
+        -createStatisticsDisplay() void
         -makeStatisticsTable() Table
+        -createCloseButton() void
+        +dispose() void
     }
-    
-    class StatisticsScreen {
-        -GdxGame game
-        +StatisticsScreen(game)
-        +create() void
-        -createUI() void
+
+    class ProfileService {
+        -Logger logger
+        -profile: Profile
+        -isActive: boolean
+        -currentSlot: int
+        +ProfileService()
+        +getProfile() Profile
+        +getCurrentSlot() int
+        +isActive() boolean
+        +createProfile(profileName: String, slot: int) void
+        +loadProfile(savefile: Savefile) void
+        +saveCurrentProfile() void
+        +saveProfileToSlot(slot: int) void
+        +getAllSaves() List~Savefile~
+        +getSaveFromSlot(slot: int) Savefile
+        +clear() void
+        +isSlotEmpty(slot: int) boolean
+        +getUsedSlotCount() int
     }
-    
-    class ConfigService {
-        +getAchievementConfigs() Map
-    }
-    
-    class DialogService {
-        +achievement(name, desc, points, tier) void
-    }
-    
+
     class Profile {
+        -name: String
+        -wallet: Wallet
+        -inventory: Inventory
+        -skillset: SkillSet
+        -statistics: Statistics
+        -arsenal: Arsenal
+        -currentLevel: String
+        -worldMapX: float
+        -worldMapY: float
+        -worldMapZoomIdx: int
+        -playedLevelTutorial: boolean
+        -playedMapTutorial: boolean
+        -completedLevels: Set~String~
+        -unlockedNodes: Set~String~
+        -soldItems: boolean[]
+        -lastShopPeriod: long
+        +Profile()
+        +getName() String
+        +setName(name: String) void
         +getStatistics() Statistics
+        +getWallet() Wallet
+        +getInventory() Inventory
+        +getArsenal() Arsenal
+        +getSkillset() SkillSet
+        +getCurrentLevel() String
+        +getCompletedLevels() Set~String~
+        +getUnlockedNodes() Set~String~
+        +unlockNode(nodeId: String) void
+        +completeLevel(levelId: String) void
     }
-    
-    Statistics --> ConfigService : uses
-    Statistics --> DialogService : uses
-    Statistics --> Profile : belongs to
-    StatisticsDisplay --> Statistics : displays
-    StatisticsScreen --> StatisticsDisplay : contains
+
+    class Statistics {
+        -Logger logger
+        -stats: Map~String, Integer~
+        -achievements: List~String~
+        +Statistics()
+        +Statistics(stats: Map~String,Integer~, achievements: List~String~)
+        -parseStatistics() void
+        +getStatistic(key: String) int
+        +getAllStatistics() Map~String, Integer~
+        +getUnlockedAchievements() List~String~
+        +isAchievementUnlocked(achievementKey: String) boolean
+        +setStatistic(key: String, newValue: int) void
+        +incrementStatistic(key: String) void
+        +incrementStatistic(key: String, amount: int) void
+        -checkAchievements(key: String, newValue: int) void
+        -unlockAchievement(achievementKey: String, config: BaseAchievementConfig) void
+    }
+
+    StatisticsScreen ..> StatisticsDisplay : creates
+    UIComponent <|-- StatisticsDisplay : extends
+    StatisticsDisplay ..> ProfileService : accesses
+    ProfileService o-- Profile : manages
+    Profile *-- Statistics : contains
 ```
 
 ## Usage
