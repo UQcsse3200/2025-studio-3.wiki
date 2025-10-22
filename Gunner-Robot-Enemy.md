@@ -81,6 +81,7 @@ Create robot in levelGameArea:
 ```
 unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
 ```
-
+## Gunner Robot Feature Current State
+The Gunner Robot Feature has been temporarily been disabled
 
 
