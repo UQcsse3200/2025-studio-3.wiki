@@ -7,11 +7,11 @@ It is designed to integrate seamlessly with the game's event system and renderin
 
 # Creating and Usage
 
-To use the LevelCompletedWindow, attach it to a UI entity during screen setup:
+When creating the UI componenet, a String parameter called levelKey is required. This level key is passed to the component by the level game area and refers to a string representation of the current level being played. To use the LevelCompletedWindow, attach it to a UI entity during screen setup:
 
 ```Java
 Entity ui = new Entity();
-ui.addComponent(new LevelCompletedWindow());
+ui.addComponent(new LevelCompletedWindow(levelKey));
 ui.create();
 ```
 Once the entity is created, the component automatically registers itself to listen for the levelComplete event.
@@ -48,12 +48,12 @@ In addition to showing the player that the level has been completed, the update 
 ProfileService profileService = ServiceLocator.getProfileService();
 ```
 
-The curent level is found and changed to the next level with the following method calls:
+The profile's current level is checked against the level key passed in the constructor of the level completed window. Profile's current level refers to the latest unlocked level and the level key refers to the level that is currently being played. The check is completed with the following call:
 
 ```Java
-// Find current level
-currentLevel = profileService.getProfile().getCurrentLevel();
-// After next level is found, update the profile's current level
+// Compare profile's current level with level key
+profileService.getProfile().getCurrentLevel().equals(this.levelKey);
+// If the check is true, update level method handles the level updating with the call
 profileService.getProfile().setCurrentLevel(nextLevel);
 ```
 
