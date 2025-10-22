@@ -2,7 +2,7 @@
 
 ## How to Play
 
-[Getting Started](Getting-Started)
+[Playing the Game](Playing-The-Game)
 
 ## How to Develop
 
