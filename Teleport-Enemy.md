@@ -22,12 +22,13 @@ public TeleportTask(float cooldownSec, float chance, int maxTeleports, float[] l
 * maxTeleports (int) – max teleports allowed.
 * laneYs (float[]) – candidate Y positions; must contain ≥2 distinct values.
 
+Updating is done using a FSM to do different behaviour depending on the current state.
+The task priority is high if currently teleporting, or if ready to teleport.
 Update loop:
 1. Skip if maxTeleports reached 
-2. Start timer = cooldownSec
-3. Each update subtracts GameTime.getDeltaTime()
-4. When timer <= 0, teleport to a different Y
-5. On success: increament teleportsDone, reset timer
+2. If current state is NOT_TELEPORTING, stop moving, begin the teleportStart animation, play sound, and set state to DISAPPEARING
+3. If current state is DISAPPEARING, check whether the teleportStart animation is finished. If it is, teleport, begin the teleportEnd animation, play sound, and set state to REAPPEARING
+4. If current state is REAPPEARING, check whether the teleportEnd animation is finished. If it is, set the state to NOT_TELEPORTING
 
 # RobotFactory Integration
 ```
