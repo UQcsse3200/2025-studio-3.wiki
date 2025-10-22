@@ -17,7 +17,8 @@
 * is stopped by a defence/object
 
 **Example below:**
-<img width="500" height="347" alt="image" src="https://github.com/user-attachments/assets/a4027133-9efe-4c57-bcf3-bd7aa2ef4503" />
+<img width="500" height="347" alt="image" src="https://github.com/user-attachments/assets/13303209-0989-4cec-bab8-26afef3f5df5" />
+
 
 
 
