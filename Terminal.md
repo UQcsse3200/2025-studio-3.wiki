@@ -46,12 +46,12 @@ Example usages:
 
 ### stopSpawning + resumeSpawning
 Control the internal `WaveService` state that decides whether a wave is active or not. Resuming continues from the point where it was stopped.
-Example usage:
-`stopSpawning` - new enemies stop appearing
+Example usage:  
+`stopSpawning` - new enemies stop appearing  
 `resumeSpawning` - new enemies begin to appear again, and the wave continues from where it left off
 
 ### addItem 
-Grants the item passed as the first argument to the player and adds it to their inventory. *Due to limitations of the in-level item display, items must be added while in the world map*.
+Grants the item passed as the first argument to the player and adds it to their inventory. *Due to limitations of the in-level item display, items must be added while in the world map*.  
 Example usage:
 `addItem nuke`
 
