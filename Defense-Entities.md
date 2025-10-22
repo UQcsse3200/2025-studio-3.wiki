@@ -56,19 +56,6 @@ public static Entity createBaseDefender() {
     return npc;
   }
 ```
-# Entity spawning
-- In order for an entity to be displayed in-game, it must be added to either the ALL_DEFENCES or ALL_GENERATORS constants which are explained in the [Arsenal Wiki](https://github.com/UQcsse3200/2025-studio-3/wiki/Arsenal)
-``` java
-static {
-    ALL_DEFENCES.put("slingshooter", INITIAL_DEFENCE);
-    ALL_DEFENCES.put("shield", INITIAL_DEFENCE);
-    ALL_DEFENCES.put("armyguy", "levelTwo");
-    ALL_DEFENCES.put("boxer", "levelThree");
-    ALL_DEFENCES.put("harpoon", "levelThree");
-    ALL_DEFENCES.put("mortar", "levelFour");
-    ALL_DEFENCES.put("shadow", "levelFive");
-  }
-```
 - `LevelGameArea` - In `populateUnitList`, each defense/generator entity is unlocked based on their associated level and existence in their respective constant maps within the Arsenal. 
 
 ## Entity Information
