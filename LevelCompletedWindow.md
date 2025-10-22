@@ -84,7 +84,7 @@ Following the fix for a bug that caused the game to allow the player to complete
 - Check that level complete behaviour is maintained before the fix (message still pops up, player is still taken to the world map etc)
 - After completing any given number of levels while repeating the same level and completed levels are replayed, the next level should only be unlocked if the last level completed was the current highest playable level.
 
-Videos below present the tests being run by repeating level 1 to check if level 3 is unlocked
+Videos below present the tests being run by repeating level 1 to check if level 3 is unlocked. Note that the videos also present the intended functionality from before the bug fix and the functionality testing also applies to these examples.
 
 Level 1 repeat to check for level 3 unlock:
 
@@ -93,8 +93,3 @@ https://github.com/user-attachments/assets/4d641659-e985-404a-9b65-67b2193ddce1
 Level 2 is completed to unlock level 3:
 
 https://github.com/user-attachments/assets/cc58ab0e-612f-417d-94be-ead5aabae30c
-
-Manual Testing Video:
-The below video presents level 1 being completed, the user pressing e to be taken back to the world map and the level 2 node now being unlocked:
-
-https://github.com/user-attachments/assets/d7ee4979-dd02-4e13-b641-a99a6167d04d
