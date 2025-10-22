@@ -18,7 +18,10 @@
 
 **Example below:**
 
-Screen Recording 2025-10-22 at 7.38.28 pm
+
+https://github.com/user-attachments/assets/f57674d2-cc62-4288-a33a-427cda22907f
+
+
 
 
 
@@ -45,7 +48,10 @@ Screen Recording 2025-10-22 at 7.38.28 pm
 * If the robot reaches the end, the player should be alerted an Game Over message via the terminal
 * Example showcase is shown in the video below:
 
-https://github.com/user-attachments/assets/ef450691-e077-4a5d-b90f-9d182eb364b0
+
+https://github.com/user-attachments/assets/d7b32cd1-974f-4304-ba39-189dd12ead42
+
+
 
 
 
