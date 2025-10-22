@@ -4,7 +4,7 @@ The hotbar is located at the top middle of the game screen and consists of two r
 # Assets
 Hotbar image:
 
-<img width="1530" height="170" alt="9 slot hotbar" src="https://github.com/user-attachments/assets/a2cf48b2-97db-46ef-9cea-32b167fbf218" />
+<img width="1530" height="100" alt="9 slot hotbar" src="https://github.com/user-attachments/assets/a2cf48b2-97db-46ef-9cea-32b167fbf218" />
 
 Hotbar extension down arror image:
 
