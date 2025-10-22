@@ -9,11 +9,11 @@ The Bomber Robot’s stats are defined in enemies.json.
 Bomber Robots are spawned through standard enemy waves or scripted level events, like other robots.
 They continuously move leftwards towards the player’s defences, using the standard MoveLeftTask.
 If they collide with a defence, they deal high melee damage.
-Upon reaching 0 health, the bomber enters a pre-explosion state, triggering an animation event before detonating.
+Upon reaching 30% health, the bomber enters a pre-explosion state, triggering an animation event before detonating.
 
 ## Explosion
-Once dead, it triggers a "bomberPreExplode" event for animation.
-After a short delay, it calls explode(), which check all nearby entities within the explosion radius and deal explosionDamage.
+Once under 30% health, it triggers a "bomberPreExplode" event for animation.
+Upon reaching 0% health and animation is finished, it calls explode(), which check all nearby entities within the explosion radius and deal explosionDamage.
 
 ## Implementations details:
 
