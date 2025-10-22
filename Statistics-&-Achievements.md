@@ -88,16 +88,35 @@ classDiagram
         +Profile()
         +getName() String
         +setName(name: String) void
-        +getStatistics() Statistics
+        +getCurrentLevel() String
+        +setCurrentLevel(currentLevel: String) void
         +getWallet() Wallet
         +getInventory() Inventory
         +getArsenal() Arsenal
         +getSkillset() SkillSet
-        +getCurrentLevel() String
+        +getStatistics() Statistics
+        +getWorldMapX() float
+        +getWorldMapY() float
+        +setWorldMapX(worldMapX: float) void
+        +setWorldMapY(worldMapY: float) void
+        +getWorldMapZoomIdx() int
+        +setWorldMapZoomIdx(worldMapZoomIdx: int) void
+        +getPlayedLevelTutorial() boolean
+        +setPlayedLevelTutorial() void
+        +getPlayedMapTutorial() boolean
+        +setPlayedMapTutorial() void
         +getCompletedLevels() Set~String~
         +getUnlockedNodes() Set~String~
         +unlockNode(nodeId: String) void
         +completeLevel(levelId: String) void
+        +getSoldItems() boolean[]
+        +markItemAsSold(itemIndex: int) void
+        +resetSoldItems() void
+        +getLastShopPeriod() long
+        +setLastShopPeriod(period: long) void
+        +checkAndResetShopPeriod() void
+
+
     }
 
     class Statistics {
