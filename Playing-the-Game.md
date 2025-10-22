@@ -1,0 +1,35 @@
+
+## Playing the Game
+
+### Option A: Downloading a Build
+
+You can download the latest release of the game as a `.jar` file from the [Releases](https://github.com/UQcsse3200/2025-studio-3/releases).
+
+### Option B: Building from Source
+
+To build the game from source, follow these steps:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/UQcsse3200/2025-studio-1.git
+2. Navigate to the project directory:
+   ```bash
+    cd 2025-studio-1
+3. Build and run the project using Gradle:
+   ```bash
+    ./gradlew run
+    ```
+
+**Prerequisites:**
+- Java Development Kit (JDK) 21 or higher
+- Gradle (if not using the wrapper)
+
+## How to Play
+
+In the world map menu use **WASD** to move between levels and **ENTER** to select a level.
+
+Once in a level, drag and drop items from the bar up the top to the game grid to place a defense. You must place these in the same row as a robot to deal damage. Each defence deals damage in unique ways so choose wisely!
+
+## Features
+- Multiple levels with increasing difficulty
+- Slot machine level
+- Power-ups and special items
