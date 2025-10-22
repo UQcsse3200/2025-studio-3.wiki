@@ -11,7 +11,7 @@ Items are entities that can be purchased from the [Shop](Shop), using coins. The
 ## Design
 The following textures are currently being used:
 
-<img width="883" height="580" alt="image" src="https://github.com/user-attachments/assets/e258ff63-0ec2-46e3-8725-80a95d69afc9" />
+<img width="875" height="575" alt="image" src="https://github.com/user-attachments/assets/58c7aec1-b4f4-4add-a87c-dc0b04fff02f" />
 
 ## Implementation
 * `ItemFactory` - Consists of a private `createBaseItem()` function that creates an `Entity` object and adds relevant components:
