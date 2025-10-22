@@ -50,6 +50,7 @@ The videos below show the hotbar working correctly with different resolutions fo
 * The item hotbar collapsing correctly
 
 Testing video:
+
 https://github.com/user-attachments/assets/4ee29eac-3191-4630-97ce-07dde7d3cb24
 
 
