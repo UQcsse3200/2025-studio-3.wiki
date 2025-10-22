@@ -29,14 +29,9 @@ Delay brieflt before exploding
 apply damage to nearby entities
 
 ```
-getEntity().getEvents().addListener("entityDeath", this::onDeath);
-getEntity().getEvents().trigger("bomberPreExplode");
-Timer.schedule(new Timer.Task() {
-  @Override
-  public void run() {
-    explode();
-  }
-}, 0.5f);
+entity.getEvents().addListener("updateHealth", this::onHealthUpdate);
+    entity.getEvents().addListener("entityDeath", this::onDeath);
+    entity.getEvents().addListener("bomberExplodeAnimComplete", this::explodeAndDispose);
 ```
 
 ## Testing:
