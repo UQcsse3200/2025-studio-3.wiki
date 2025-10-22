@@ -15,21 +15,19 @@ An instance of `LevelMapTutorial` is created in the `create()` method when the `
 
 Predefined tutorial messages for Level 1 is stored in a `String[]`. 
 
-When a player enters Level 1, the game pauses and the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the `NEXT` button. The message progress can also go backwards to a previous message when the player presses the `PREVIOUS` button. The tutorial can also be skipped by clicking a 'Skip Tutorial' button, and gameplay is automatically resumed. 
+When a player enters Level 1, the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the `CONTINUE` button. The tutorial can also be skipped by clicking a 'Skip Tutorial' button.
 
-When the player is in the tutorial, the time scale is reduced to 0.01f which basically toggles a freeze to the game. This is then set back to the default time scale after the player finishes the tutorial.
-
-**Note:** The tutorial will only play once per profile.
+**Note: This tutorial is only played once per profile!**
 
 
 ### WorldMapTutorial
 In the `constructEntity(Stage stage)` method in `WorldMapScreen`, an instance of `WorldMapTutorial` is constructed. 
 
-A 'Tutorial' button is displayed in the top-left corner of the world map. Clicking this button shows or hides the tutorial box. 
+When the player initially enters the world map screen, the tutorial box is displayed. The box displays steps progressively, and move to the next message when triggered through keypresses or the `CONTINUE` button. The instructions follow this sequence of messages (1. W/A/S/D to move, 2. E to interact, 3. Q/K to zoom). There is also a button to skip the tutorial that will immediately remove the tutorial box and skip the messages.
 
-When the player initially enters the world map screen, the tutorial box is displayed. The box displays steps progressively, and move to the next message when triggered through keypresses that follow the tutorial instructions (1. W/A/S/D to move, 2. E to interact, 3. Q/K to zoom). 
+After the tutorial is completed, the tutorial box is removed and the player can resume playing the game. 
 
-After the tutorial is completed, the box fades away. Clicking the 'Tutorial' button again displays the tutorial box again, but with all instructions listed simultaneously instead of progressively. Toggling this button shows and hides the box. 
+**Note: This tutorial is only played once per profile!**
 
 # Usage 
 ### LevelMapTutorial 
@@ -43,7 +41,16 @@ To test the tutorial display and functionality, visual testing on both the Level
 
 ### LevelMapTutorial 
 
-https://github.com/user-attachments/assets/e1926a6b-a94c-4c38-b53e-cda446fa1719
+https://github.com/user-attachments/assets/9d7b7733-6485-4389-b7db-d0c9df746389
+
+
 
 ### WorldMapTutorial
-https://github.com/UQcsse3200/2025-studio-3/blob/task/gameplay-tutorials/WorldMapTutorialTest.mp4
+
+https://github.com/user-attachments/assets/165a13b7-eeb8-4899-983a-e22c3237224b
+
+
+
+
+**Further Note: The reasoning for the tutorial playing more than once per profile in the videos is because the game was NOT saved. Once the game has been saved, the tutorials will no longer play upon entering the game and level.**
+
