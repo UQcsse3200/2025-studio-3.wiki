@@ -7,7 +7,7 @@ Allows unlocking progress on save file (level completion, coin and skill point o
 ## Command List and Usage
 
 ### unlockEverything
-Sets all levels on the world map to be unlocked, and grants the user a large number of coins and skill points.  
+Sets all levels on the world map to be unlocked, unlocks all defences, and grants the user a large number of coins and skill points.  
 Example usage: `unlockEverything`
 
 ### errorDialogue
@@ -18,9 +18,9 @@ Example usage: `errorDialogue`
 Grants the user 9999 scrap inside the level. Does nothing outside levels.  
 Example usage: `infiniteMoney`
 
-### setLevel
-Sets the internal level to the one corresponding to the string given after the setLevel command. This change is not reflected in the world map. Invalid level strings are ignored.  
-Example usage: `setLevel levelOne`
+### endLevel
+Sets the internal wave value to 10, which automatically ends the level on the next tick. Results in a victory.
+Example usage: `endLevel`
 
 ### setWave
 Changes the current wave to the given wave immediately. Does nothing outside levels.  
@@ -37,13 +37,23 @@ Example usages:
 `spawnRobot notAValidRobotType notANumber` (spawns a standard robot in lane 0)
 `spawnRobot fast` (spawns a fast robot in lane 0)
 
-
 ### spawnNextRobot
 Spawns the next robot in the spawning queue immediately in the given lane. Note that the bottom lane corresponds to 0, and the top to 4. Does nothing outside levels. If an invalid or no lane number is given, the robot will be spawned in lane 0 (the bottom lane).
 Example usages: 
 `spawnRobot 2` (spawns the next robot in the queue in lane 2)
 `spawnRobot` (spawns the next robot in the queue in lane 0) 
 `spawnRobot notANumber` (spawns the next robot in the queue in lane 0)
+
+### stopSpawning + resumeSpawning
+Control the internal `WaveService` state that decides whether a wave is active or not. Resuming continues from the point where it was stopped.
+Example usage:
+`stopSpawning` - new enemies stop appearing
+`resumeSpawning` - new enemies begin to appear again, and the wave continues from where it left off
+
+### addItem 
+Grants the item passed as the first argument to the player and adds it to their inventory. *Due to limitations of the in-level item display, items must be added while in the world map*.
+Example usage:
+`addItem nuke`
 
 ## Creating Future Commands
 Terminal commands are located under `game/ui/terminal/commands`.  
