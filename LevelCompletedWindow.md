@@ -78,7 +78,7 @@ Manual testing was performed by running the game and completing levels to verify
 - Level 1 is still available when completed,
 - From the main menu, when the same profile is loaded, progress is stored and level 2 is still available.
 
-# Bug Fix Testing
+### Bug Fix Testing
 
 Following the fix for a bug that caused the game to allow the player to complete any given level multiple times to keep unlocking levels (e.g level 1 could be repeatedly completed until every level was unlocked/game was finished), additional functional testing was conducted specifically for the bug fix.
 - Check that level complete behaviour is maintained before the fix (message still pops up, player is still taken to the world map etc)
