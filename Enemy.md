@@ -120,6 +120,7 @@ The robot's actions are governed by a priority-based task system. It will always
 - `MoveLeftTask:` This is the default idle behaviour. When no defense entity is blocking its path, it will walk in a straight line from right to left.
 - `RobotAttackTask:` This is the robot's melee behavior, the robot will perform an attack action when a defense entity is in front of it.
 - `JumpTask:` This is a special ability for a robot, it will allow the robot to jump (bypass) the first defense entity it encounters.   
+- `ExplodeComponent:` This robot explodes on death and deal AOE damage to nearby defenders.
 - `TeleportTask:` This task periodically attempts to teleport the robot to a different **lane (Y-position)** while keeping its X constant.  
   - Controlled by `cooldownSec` (seconds between teleport attempts), `chance` (0–1 probability), and `maxTeleports` (cap or unlimited).  
   - Uses automatic **lane discovery**: scans tiles with `TileStorageComponent` to find valid Y positions. At least 2 lanes are required.  
