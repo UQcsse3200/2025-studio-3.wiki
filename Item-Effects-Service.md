@@ -14,7 +14,7 @@ The Item Effects Service provides a central system for managing the visual effec
 
 The Item Effects Service utilises a `playEffect` method to handle the relevant effect to be created based on the particular Item used, in which the `spawnEffect` method is called. The `spawnEffect` method then creates the Item effect with the specified parameters. Effects are implemented as Entities with an `AnimationRenderComponent` to render and manage the effect lifecycle.
 
-The Item Effects Service supports both static effects (grenade, emp, nuke) and moving effects (coffee, buff), the latter being items that move to the bottom right corner (`finalPosition`) to display for the length of the power-up. Item Effects are disposed automatically after the `totalEffectTime`. Effects are scaled to the `tileSize` of the `LevelGameArea` and similarly positioned to display across the relevant tiles where placed and move to the bottom right corner of the game screen according to the scaling.
+The Item Effects Service supports both static effects (grenade, emp, nuke, doomHack, scrapper) and moving effects (coffee, buff), the latter being items that move to the bottom right corner to display for the length of the power-up. Item Effects are disposed automatically after the `totalEffectTime`. Effects are scaled to the `tileSize` of the `LevelGameArea` and similarly positioned to display across the relevant tiles where placed and move to the bottom right corner of the game screen according to the scaling.
 
 ## UML Diagram
 
@@ -47,7 +47,7 @@ classDiagram
 
 ### Key Public Methods
 
-* `spawnEffect(TextureAtlas atlas, String animatorName, Vector2 position, int scale, float frameDuration, Animation.PlayMode playMode, boolean movingAnimation, Vector2 finalPosition, float totalEffectTime)`: Creates the animation effect with the specified parameters.
+* `spawnEffect(TextureAtlas atlas, String animatorName, Vector2[] positions, int scale, float[] frameAndEffectDuration, Animation.PlayMode playMode, boolean movingAnimation, boolean soundRequired)`: Creates the animation effect with the specified parameters.
 * `playEffect(String itemName, Vector2 position, int tileSize, Vector2 bottomCorner)`: Handles the relevant Item Effect to be generated and calls the `spawnEffect` based on the specific Item being placed.
 
 ### Supported Item Effects
@@ -58,6 +58,8 @@ Currently, the supported Item Effects are:
 * `"emp"`: disables enemies in a 3x3 tile radius - instant effect displayed on 3x3 tiles around tile placed on.
 * `"grenade"`: kills enemies in a 3x3 tile radius - instant effect displayed on 3x3 tiles around tile placed on.
 * `"nuke"`: kills enemies on screen - instant effect displayed on 5x5 tiles around tile placed on.
+* `"doomHack"`: hacks an enemy robot, destroying it - instant effect displayed on single tile placed on.
+* `"scrapper"`: instantly grants 100 scrap metal in game - instant effect displayed on single tile placed on.
 
 ### Example Usage
 
@@ -77,13 +79,12 @@ TextureAtlas customAtlas = ServiceLocator.getResourceService().getAsset("images/
 ItemEffectsService.spawnEffect(
     customAtlas,
     "customeffect",
-    new Vector2(200, 200), // position should be the bottom left value of spawning (so if the effect is to cover 3x3 tiles position will be need to lowered by one tile in both x an y position values)
+    new Vector2[] {(200, 200), (400, 100)}, // first position should be the bottom left value of spawning (so if the effect is to cover 3x3 tiles position will be need to lowered by one tile in both x an y position values); second position is final position (if not moving animation, this variable will not do anything)
     tileSize, // scale should typically be in reference to tileSize
-    0.1f, // frame duration
+    new float[] {0.1f, 30f}, // first is frame duration; second is for 30 second duration
     Animation.PlayMode.NORMAL, // currently all animations are supported as a Normal playMode (no Loop)
     true, // if moving animation
-    new Vector2(400, 100), // final position (if not moving animation, this variable will not do anything)
-    30f // 30 second duration
+    true, // if sound required
 );
 
 AND
