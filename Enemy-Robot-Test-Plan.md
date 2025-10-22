@@ -18,14 +18,14 @@
 
 **Example below:**
 
-<img width="500" height="347" alt="image" src="https://github.com/user-attachments/assets/13303209-0989-4cec-bab8-26afef3f5df5" />
+Screen Recording 2025-10-22 at 7.38.28 pm
 
 
 
 
 
 
-https://github.com/user-attachments/assets/1ff5afb6-9e05-4f23-bd0a-bc99d093176b
+
 
 
 
