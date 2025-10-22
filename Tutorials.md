@@ -15,7 +15,7 @@ An instance of `LevelMapTutorial` is created in the `create()` method when the `
 
 Predefined tutorial messages for Level 1 is stored in a `String[]`. 
 
-When a player enters Level 1, the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the `CONTINUE` button. The tutorial can also be skipped by clicking a 'Skip Tutorial' button.
+When a player enters Level 1, the tutorial is displayed. It shows a dialog box with instructional messages. The messages progress when the player presses the `CONTINUE` button. The tutorial can also be skipped by clicking a `SKIP` button.
 
 **Note: This tutorial is only played once per profile!**
 
