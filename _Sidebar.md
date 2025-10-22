@@ -113,8 +113,6 @@
   * [Settings](Settings)
 </details>
 
-[DiscordRichPresenceService](DiscordRichPresenceService)
-
 <details>
   <summary>Troubleshooting</summary>
 
