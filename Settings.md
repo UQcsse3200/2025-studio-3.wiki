@@ -6,7 +6,7 @@ The Settings system provides comprehensive user configuration management for the
 
 ## Key Components
 
-- **Settings**: Core data model containing all user preferences including display modes, audio volumes, keybinds, and gameplay settings
+- **Settings**: Core data model containing all user preferences including display modes, audio volumes, keybinds, UI scale, and gameplay settings
 - **DeserializedSettings**: Serialization wrapper class for JSON persistence, handling the conversion between Settings objects and JSON format
 - **SettingsService**: Service layer managing settings lifecycle, providing high-level operations for changing settings and applying them to the game engine
 - **FileLoader**: Utility for reading/writing settings to external JSON files with proper error handling
@@ -16,52 +16,345 @@ The Settings system provides comprehensive user configuration management for the
 
 The Settings system follows a layered architecture with clear separation of concerns. The `Settings` class serves as the core data model with comprehensive getter/setter methods and validation logic. The `DeserializedSettings` class handles serialization concerns, providing a clean interface for JSON persistence. The `SettingsService` acts as the facade, orchestrating settings operations and managing the integration with LibGDX's graphics and input systems. The system uses dependency injection through the service locator pattern, making it accessible throughout the game. Settings are automatically saved to external storage and loaded on application startup, with robust error handling for corrupted or missing settings files.
 
+Keybinds are displayed as images of keys which are clickable and update according to user input of a key press. When a user clicks on the key, it will show a blank key until they input a keybind or click into a different keybind field. Only certain keys are allowed, and error dialog popups will display if a user attempts to set a key that is not allowed or is already mapped to another button.
+
 ```mermaid
 classDiagram
+    %% Core Settings Class
     class Settings {
+        -Logger logger$
+        -List~Pair~ RESOLUTIONS$
+        -ArrayList~Integer~ ALLOWED_KEYS$
         -Monitor[] availableMonitors
+        -Monitor currentMonitor
+        -EnumMap~Mode String~ availableModes
         -Mode currentMode
-        -Pair~Integer,Integer~ currentResolution
+        -List~Pair~ availableResolutions
+        -Pair~Integer Integer~ currentResolution
+        -Pair~Integer Integer~ windowedResolution
+        -boolean vsync
+        -int refreshRate
+        -int fps
+        -UIScale currentUIScale
+        -Quality quality
+        -Difficulty difficulty
+        -int pauseButton
+        -int skipButton
+        -int interactionButton
+        -int upButton
+        -int downButton
+        -int leftButton
+        -int rightButton
+        -int zoomInButton
+        -int zoomOutButton
         -float musicVolume
         -float soundVolume
-        -int pauseButton
-        -Difficulty difficulty
+        -float voiceVolume
+        -float masterVolume
+        +Settings()
+        +Settings(DeserializedSettings)
         +getSoundVolume() float
-        +setSoundVolume(float) void
+        +getVoiceVolume() float
+        +getMusicVolume() float
+        +getMasterVolume() float
+        +getDifficulty() Difficulty
+        +getPauseButton() int
+        +getSkipButton() int
+        +getInteractionButton() int
+        +getUpButton() int
+        +getDownButton() int
+        +getLeftButton() int
+        +getRightButton() int
+        +getZoomInButton() int
+        +getZoomOutButton() int
+        +getAvailableResolutions() List
+        +getCurrentResolution() Pair
+        +getRefreshRate() int
+        +getFps() int
+        +isVsync() boolean
+        +getCurrentUIScale() UIScale
+        +getQuality() Quality
+        +getAvailableModes() Map
+        +getAvailableMonitors() Monitor[]
+        +getCurrentMonitor() Monitor
         +getCurrentMode() Mode
+        +getAllowedKeys() ArrayList
+        +setSoundVolume(float) void
+        +setVoiceVolume(float) void
+        +setMusicVolume(float) void
+        +setMasterVolume(float) void
+        +setDifficulty(Difficulty) void
+        +setPauseButton(int) void
+        +setSkipButton(int) void
+        +setInteractionButton(int) void
+        +setUpButton(int) void
+        +setDownButton(int) void
+        +setLeftButton(int) void
+        +setRightButton(int) void
+        +setZoomInButton(int) void
+        +setZoomOutButton(int) void
+        +resetKeyBinds() void
+        +checkButtonSettings() void
+        +getWindowedResolution() Pair
+        +setWindowedResolution(Pair) void
+        +setCurrentResolution(Pair) void
+        +setRefreshRate(int) void
+        +setFps(int) void
+        +setVsync(boolean) void
+        +setCurrentUIScale(UIScale) void
+        +setQuality(Quality) void
         +setCurrentMode(Mode) void
+        +setCurrentMonitor(Monitor) void
+        +setAvailableResolutions() void
+        +toString() String
     }
-    
+
+    %% Enums
+    class Mode {
+        <<enumeration>>
+        WINDOWED
+        FULLSCREEN
+        BORDERLESS
+    }
+
+    class Difficulty {
+        <<enumeration>>
+        EASY
+        NORMAL
+        HARD
+    }
+
+    class Quality {
+        <<enumeration>>
+        LOW
+        HIGH
+    }
+
+    class UIScale {
+        <<enumeration>>
+        SMALL
+        MEDIUM
+        LARGE
+    }
+
+    %% Service Layer
+    class SettingsService {
+        -Logger logger$
+        -Settings settings
+        -String PATH$
+        -float gameplaySpeedScale
+        +SettingsService()
+        +getSettings() Settings
+        +getGameplaySpeedScale() float
+        +setGameplaySpeedScale(float) void
+        +changeDisplayMode(Mode) void
+        +changeDisplaySettings(int, boolean, UIScale, Quality) void
+        +switchMonitor(Monitor) void
+        +switchResolution(Pair) void
+        +changeAudioSettings(float, float, float, float) void
+        +changeKeybinds(int, int, int, int, int, int, int, int, int) void
+        +resetKeyBinds() void
+        +getSoundVolume() float
+        +getVoiceVolume() float
+        +getMusicVolume() float
+        +saveSettings() void
+    }
+
+    %% Persistence Layer
     class DeserializedSettings {
         -float musicVolume
         -float soundVolume
+        -float voiceVolume
+        -float masterVolume
+        -Difficulty difficulty
         -int pauseButton
+        -int skipButton
+        -int interactionButton
+        -int upButton
+        -int downButton
+        -int leftButton
+        -int rightButton
+        -int zoomInButton
+        -int zoomOutButton
+        -UIScale currentUIScale
+        -Quality quality
+        -Mode currentMode
+        -int fps
+        -boolean vsync
         -int windowedResolutionWidth
+        -int windowedResolutionHeight
+        +DeserializedSettings()
+        +DeserializedSettings(Settings)
         +getMusicVolume() float
-        +setMusicVolume(float) void
+        +getSoundVolume() float
+        +getVoiceVolume() float
+        +getMasterVolume() float
+        +getDifficulty() Difficulty
+        +getPauseButton() int
+        +getSkipButton() int
+        +getInteractionButton() int
+        +getUpButton() int
+        +getDownButton() int
+        +getLeftButton() int
+        +getRightButton() int
+        +getZoomInButton() int
+        +getZoomOutButton() int
+        +getCurrentUIScale() UIScale
+        +getQuality() Quality
+        +getCurrentMode() Mode
+        +getFps() int
+        +isVsync() boolean
         +getWindowedResolution() Pair
+        +setMusicVolume(float) void
+        +setSoundVolume(float) void
+        +setVoiceVolume(float) void
+        +setMasterVolume(float) void
+        +setDifficulty(Difficulty) void
+        +setPauseButton(int) void
+        +setSkipButton(int) void
+        +setInteractionButton(int) void
+        +setUpButton(int) void
+        +setDownButton(int) void
+        +setLeftButton(int) void
+        +setRightButton(int) void
+        +setZoomInButton(int) void
+        +setZoomOutButton(int) void
+        +setCurrentUIScale(UIScale) void
+        +setQuality(Quality) void
+        +setCurrentMode(Mode) void
+        +setFps(int) void
+        +setVsync(boolean) void
+        +setWindowedResolution(Pair) void
     }
-    
-    class SettingsService {
-        -Settings settings
-        -String PATH
-        +getSettings() Settings
-        +changeDisplayMode(Mode) void
-        +changeAudioSettings(float,float,float,float) void
-        +saveSettings() void
+
+    %% UI Components Base
+    class UIComponent {
+        <<abstract>>
+        +create() void
+        +dispose() void
     }
-    
+
+    class SettingsScreen {
+        +SettingsScreen(GdxGame)
+        #constructEntity(Stage) Entity
+    }
+
+    class SettingsMenu {
+        -GdxGame game
+        -Table rootTable
+        -TextButton exitBtn
+        +SettingsMenu(GdxGame)
+        +create() void
+        -addActors() void
+        -makeCloseBtn() void
+        -exitMenu() void
+        -showMenu() void
+        -hideMenu() void
+        -rebuild() void
+        +dispose() void
+    }
+
+    class AudioSettingsMenu {
+        -Table rootTable
+        -Table bottomRow
+        -Slider masterVolumeSlider
+        -Slider musicVolumeSlider
+        -Slider soundVolumeSlider
+        -Slider voiceVolumeSlider
+        +AudioSettingsMenu()
+        +create() void
+        -addActors() void
+        -applyChanges() void
+        -showMenu() void
+        -hideMenu() void
+        +dispose() void
+    }
+
+    class DisplaySettingsMenu {
+        -Table rootTable
+        -Table bottomRow
+        -int previousFps
+        -SelectBox~String~ displayModeSelect
+        -SelectBox~String~ resolutionSelect
+        -Label resolutionLabel
+        -TextField fpsText
+        -CheckBox vsyncCheck
+        -SelectBox~String~ uiScaleSelect
+        -SelectBox~String~ qualitySelect
+        -boolean displayModeChanged
+        +DisplaySettingsMenu()
+        +create() void
+        -addActors() void
+        -applyDisplayModeChange(String) void
+        -applyResolutionChange() void
+        -applyChanges() void
+        -parseOrNull(String) Integer
+        -showMenu() void
+        -hideMenu() void
+        +dispose() void
+    }
+
+    class GameSettingsMenu {
+        -Table rootTable
+        -Table bottomRow
+        -SelectBox~String~ difficultySelect
+        -Map~String Integer~ keybinds
+        -Map~String Image~ keyImages
+        +GameSettingsMenu()
+        +create() void
+        -addActors() void
+        -setupKeybindTextField(TextField) void
+        -makeKeyImageStack(TextField, int) Stack
+        -setKeyImage(Image, int) void
+        -applyChanges() void
+        -resetKeyBinds() void
+        -showMenu() void
+        -hideMenu() void
+        +dispose() void
+    }
+
+    %% File I/O Layer
     class FileLoader {
-        +readClass(Class, String, Location) T
-        +writeClass(Object, String, Location) void
+        <<utility>>
+        -Logger logger$
+        -Json json$
+        +readClass(Class~T~, String)$ T
+        +readClass(Class~T~, String, Location)$ T
+        +readClass(Class~T~, FileHandle)$ T
+        +writeClass(Object, String)$ void
+        +writeClass(Object, String, Location)$ void
+        -getFileHandle(String, Location)$ FileHandle
     }
+
+
+    %% Relationships
+    Settings *-- Mode
+    Settings *-- Difficulty
+    Settings *-- Quality
+    Settings *-- UIScale
     
     SettingsService --> Settings : manages
-    SettingsService --> DeserializedSettings : serializes to/from
-    SettingsService --> FileLoader : uses for persistence
-    DeserializedSettings --> Settings : converts from/to
+    SettingsService ..> DeserializedSettings : uses for serialization
+    SettingsService ..> FileLoader : loads/saves via
+    FileLoader ..> DeserializedSettings : reads/writes
+    
+    Settings ..> DeserializedSettings : creates from
+    DeserializedSettings ..> Settings : serializes
+    
+    SettingsScreen --> SettingsMenu : creates
+    SettingsMenu *-- AudioSettingsMenu : contains
+    SettingsMenu *-- DisplaySettingsMenu : contains
+    SettingsMenu *-- GameSettingsMenu : contains
+    
+    UIComponent <|-- SettingsMenu
+    UIComponent <|-- AudioSettingsMenu
+    UIComponent <|-- DisplaySettingsMenu
+    UIComponent <|-- GameSettingsMenu
+    
+    AudioSettingsMenu ..> SettingsService : uses
+    DisplaySettingsMenu ..> SettingsService : uses
+    GameSettingsMenu ..> SettingsService : uses
 ```
-
 ## Usage
 
 ### Key Public Methods
@@ -125,6 +418,20 @@ classDiagram
 - Returns the key code for the right movement button
 - Use for player movement input handling
 - Example: `int rightKey = settingsService.getSettings().getRightButton()`
+
+**SettingsService.getSettings().getZoomInButton()**
+- Returns the key code for the zoom in button
+- Use for input handling and zoom in function on WorldMap
+- Example: `int zoomInButton = settingsService.getSettings().getZoomInButton()`
+
+**SettingsService.getSettings().getZoomOutButton()**
+- Returns the key code for the zoom out button
+- Use for input handling and zoom out function on WorldMap
+- Example: `int zoomOutButton = settingsService.getSettings().getZoomOutButton()`
+
+**SettingsService.getSettings().resetKeyBinds()**
+- Resets all set keybinds to default values
+- Example: `settingsService.resetKeyBinds()`
 
 ## Testing
 
