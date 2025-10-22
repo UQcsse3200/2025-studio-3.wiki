@@ -44,6 +44,7 @@
   * [Config Service](https://github.com/UQcsse3200/2025-studio-3/wiki/Config-Service)
   * [Profile Service](https://github.com/UQcsse3200/2025-studio-3/wiki/Profile-Service)
   * [DiscordRichPresenceService](DiscordRichPresenceService)
+  * [Game State Service](https://github.com/UQcsse3200/2025-studio-3/wiki/Game-State-Service)
 
 </details>
 
