@@ -59,7 +59,7 @@ profileService.getProfile().setCurrentLevel(nextLevel);
 
 # Class UML Diagram
 
-<img width="600" height="400" alt="Level Completed Window UML" src="https://github.com/user-attachments/assets/47e3cb1a-b0c9-482a-a171-510f908510ec" />
+<img width="600" height="480" alt="Level Completed Window v2" src="https://github.com/user-attachments/assets/89baf1d5-f834-4dc0-bb16-cf4032fd9bf5" />
 
 # Testing
 
