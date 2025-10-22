@@ -136,6 +136,11 @@ Some classes are not practical to unit test due to rendering, user-interaction, 
 - **Performance:** Reels and drop animations remain smooth; no GC spikes or frame hitches.
 
 
+---
+
+![Slot Machine UML](https://github.com/UQcsse3200/2025-studio-3/wiki/images/slot_machine_uml.png)
+
+
 
 
 
