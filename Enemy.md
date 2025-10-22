@@ -140,6 +140,7 @@ In addition, the despawnRobot event triggers a function that increases the user'
         .addListener(
             ENTITY_DEATH,
             () -> {
+              increaseOutGameCurrency(coins);
               requestDespawn(unit);
               robots.remove(unit);
             });
