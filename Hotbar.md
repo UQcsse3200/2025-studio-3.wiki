@@ -4,11 +4,11 @@ The hotbar is located at the top middle of the game screen and consists of two r
 # Assets
 Hotbar image:
 
-<img width="945" height="175" alt="hotbar" src="https://github.com/user-attachments/assets/cc762bdf-b66c-4ccd-b0b5-4b304446e975" />
+<img width="1530" height="170" alt="9 slot hotbar" src="https://github.com/user-attachments/assets/a2cf48b2-97db-46ef-9cea-32b167fbf218" />
 
 Hotbar extension down arror image:
 
-<img width="102" height="60" alt="down_arrow_hotbar" src="https://github.com/user-attachments/assets/93e5e34f-663e-4992-98d0-7b0ce562fa49" />
+<img width="170" height="85" alt="up_down_arrow" src="https://github.com/user-attachments/assets/5fd6045e-6aa0-4c79-b890-01e5d1f1cb97" />
 
 
 # Usage
