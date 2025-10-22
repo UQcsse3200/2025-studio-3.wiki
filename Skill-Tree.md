@@ -19,7 +19,7 @@ The skill tree stores all possible skills and tracks skills that players have un
 The hierarchal skill setup is displayed visually as a town where the goal for the player is to upgrade through the different types of housing to reach the city. Buildings light up to indicate an unlocked status while dim buildings signify a locked state. 
 
 
-<img width="1710" height="650" alt="Screenshot 2025-09-17 at 6 15 13 pm" src="https://github.com/user-attachments/assets/bd0a4942-7df6-4924-a840-6383c10bf8bf" />
+<img width="1919" height="800" alt="Screenshot 2025-10-22 at 7 51 21 pm" src="https://github.com/user-attachments/assets/fe9c13f1-8bcc-48bb-9537-cabfe9a3dfb4" />
 
 ## Implementation
 
@@ -32,15 +32,7 @@ Predefined skills are stored as a list within the SkillSet class and are initial
 
 -**`Skill(String name, StatType statType, float percentage, int cost)`** : constructs a skill with the given name, stat type, bonus percentage, and cost
 
--**`getName()`** - returns the name of the skill
-
--**`getStatType()`** - returns the type of stat this skill modifies (HEALTH, ATTACK_DAMAGE, etc.)
-
--**`getCost()`** - returns the cost required to unlock the skill
-
--**`getPercentage()`** - returns the bonus percentage the skill provides
-
--**`getDescription()`** - returns a short description explaining functionality of `Skill`
+- **Getters** for all above parameters
 
 ### Example Usage
 ```Java
@@ -211,21 +203,13 @@ Junit tests were implemented in the test classes `SkillTest` and `SkillSetTest` 
 - `setUp()` - initialises two `Skill` objects for testing
 - `testConstructorsAndGetters()` - Verify that the constructor correctly assigns the name, statType, percentage, and cost for each Skill object via getMethods
 ### `SkillSetTest`
-- `testGetSkill()` - Verify that the static list of all predefined skills stores the skills correctly
-- `testAddSkill()` - Confirm that a skill is successfully added to the list and that the unlockedSkills list is initially empty
-- `testGetSkill_returnsNull()` - Ensures when skill does not exist `getSkill(name)` returns null
+ 
+Junit tests implemented to check for upgrade value via skill type along with multiple getter and setter tests. Examples for a subset of tests can be seen below.
+
 - `testUnlockedSkills()` - Ensures that unlocked skills are instance-specific
-- `testGetLevel()`- verifies that skill names map to correct levels and unknown names return 0.
-- `testGetCurrentLevel_initiallyZero()` - ensures current level is 0 when no skills are unlocked.
-- `testGetCurrentLevel_afterUnlocking()` - checks current level reflects the highest unlocked skill for a stat.
-- `testGetUpgradeValue_defaultValues()` - confirms default upgrade values are 1 for most stats and 0 for crit chance.
-- `testGetUpgradeValue_afterUnlocking()` - ensures upgrade value matches the percentage of the highest unlocked skill.
-- `testIsUnlockable_basicLevel()` - verifies that basic skills are unlockable at level 0 and higher ones are locked.
 - `testIsUnlockable_higherLevels()` - checks that higher-level skills unlock only after prerequisites.
 - `testRemoveSkill()` - ensures removing a skill deletes only the specified stat type.
 - `testCheckIfUnlocked()` - verifies unlocked status is correctly reported for skills.
-- `testGetUpgradeValue_critChanceDefault()` - confirms crit chance defaults to 0 when no skills are unlocked.
-- `testGetUpgradeValue_nonCritChanceDefault()` - ensures non-crit stats default to 1 when no skills are unlocked.
 - `testGetUpgradeValue_multipleSkillsUnlocked()` - checks that highest unlocked skill determines the upgrade value.
 - `testGetLevel_edgeCases()` - verifies invalid or unknown skill names return level 0.
 - `testIsUnlockable_edgeCases()` - ensures high-level skills aren’t unlockable without prerequisites or skipping.
@@ -247,7 +231,10 @@ The process for testing the functionality of the display of the skill tree was v
 Final visual check in video below.
 
 
-https://github.com/user-attachments/assets/d5291217-004f-4403-9e0f-2b551411b8b2
 
+
+
+
+https://github.com/user-attachments/assets/ad145650-d0cb-4d12-b7ac-960a14b495de
 
 
