@@ -136,12 +136,21 @@ When a robot's health reaches zero, the setHealth() method within the CombatStat
 In addition, the despawnRobot event triggers a function that increases the user's out-of-game currency and the amount it increases is varies for each Robot type.
 
 ```java
+    int coins;
+    CoinRewardedComponent coinsRewarded = unit.getComponent(CoinRewardedComponent.class);
+    if (coinsRewarded == null) {
+      coins = 0;
+    } else {
+      coins = coinsRewarded.getCoinAmount();
+    }
+
     unit.getEvents()
         .addListener(
-            ENTITY_DEATH,
+            ENTITY_DEATH_EVENT,
             () -> {
               increaseOutGameCurrency(coins);
               requestDespawn(unit);
+              ServiceLocator.getWaveService().onEnemyDispose();
               robots.remove(unit);
             });
 ```
