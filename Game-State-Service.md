@@ -14,13 +14,7 @@ It centralises control of the game’s frozen state, ensuring that all gameplay 
 
 ## Usage
 
-Pausing the Game
-
-Stops the Timer
-
-Freezes GameTime (sets time scale to 0)
-
-Notifies all listeners that the game is frozen
+Pausing the Game. Stops the Timer. Freezes GameTime (sets time scale to 0). Notifies all listeners that the game is frozen
 
 ````
 ServiceLocator.getGameStateService().addFreezeReason(FreezeReason.USER_PAUSE);
@@ -30,14 +24,21 @@ ServiceLocator.getGameStateService().addFreezeReason(FreezeReason.USER_PAUSE);
 
 Resuming the Game
 
-If no other freeze reasons remain, restores the previous time scale
-
-Restarts the Timer
-
-Notifies listeners that the game has resumed
+If no other freeze reasons remain, restores the previous time scale. Restarts the Timer. Notifies listeners that the game has resumed
 
 ````
 ServiceLocator.getGameStateService().removeFreezeReason(FreezeReason.USER_PAUSE);
 ````
 
 
+Other systems can register a FreezeListener to respond to pause/resume events:
+
+````
+gameStateService.registerFreezeListener(frozen -> {
+    if (frozen) {
+        System.out.println("Game paused!");
+    } else {
+        System.out.println("Game resumed!");
+    }
+});
+````
