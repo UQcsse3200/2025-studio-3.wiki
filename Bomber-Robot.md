@@ -2,7 +2,7 @@
 The Bomber Robot is a special enemy type that behaves like a regular ground robot but explodes on death, dealing area-of-effect (AOE) damage to nearby defences.
 It is designed to break tightly packed formations and punish static defences by delivering a devastating final attack.
 
-#Configuration
+# Configuration
 The Bomber Robot’s stats are defined in enemies.json.
 
 # Behaviour:
