@@ -1,6 +1,3 @@
-
-## Playing the Game
-
 ### Option A: Downloading a Build
 
 You can download the latest release of the game as a `.jar` file from the [Releases](https://github.com/UQcsse3200/2025-studio-3/releases).
