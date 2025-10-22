@@ -180,6 +180,5 @@ Here is the function:
 ## Sequence Diagram
 <img width="1159" height="576" alt="sequence" src="https://github.com/user-attachments/assets/b2d9f470-c040-4a36-9527-f590b54e91ea" />
 
-## UML Diagram
-<img width="600" height="600" alt="Screenshot 2025-09-16 231812" src="https://github.com/user-attachments/assets/49d16a13-58cd-48e4-8826-41ca342d719c" />
-
+## UML Diagram of a Robot entity with special abilities (optional)
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/0a5ec182-33dc-4191-a14c-d7c97321dd19" />
