@@ -10,7 +10,7 @@ The aim of game areas is to make it easy to create different levels for the Plan
 
 UML diagram for LevelGameArea and it's relationships with implemeneted interfaces, extended classes, item handler and preview manager class.
 
-<img width="1133" height="723" alt="LevelGameArea v3" src="https://github.com/user-attachments/assets/b037e58c-9080-45b0-8619-4190bdcf2f1e" />
+<img width="1112" height="688" alt="LevelGameArea v3" src="https://github.com/user-attachments/assets/b01baca4-7e5a-457f-9d49-74f4282d689a" />
 
 # Adding units to Deck (in-level Inventory)
  - When `LevelGameArea` is created, `displayUI()` is called, which in turn builds the players deck from available units and inventory items. The units are determined by a call to the Armoury, with prior methods used to unlock based on the current and previous levels, however item implementation is done through the `ProfileService`. The created unitList and itemList are then passed to the `HotbarDisplay` component to be created on screen as two seperate bars.
