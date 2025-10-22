@@ -33,6 +33,7 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Logging](Logging): 
 * [Unit Testing](Unit-Testing)
 * [Debug Terminal](Debug-Terminal)
+  * [Debug Terminal Commands](Terminal)
 * Input Handling
   * [Input Handling Overview](Input-Handling-Overview)
   * [Using the Input System](Using-the-Input-System)
