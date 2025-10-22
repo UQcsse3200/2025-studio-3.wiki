@@ -181,4 +181,4 @@ Here is the function:
 <img width="1159" height="576" alt="sequence" src="https://github.com/user-attachments/assets/b2d9f470-c040-4a36-9527-f590b54e91ea" />
 
 ## UML Diagram of a Robot entity with special abilities (optional)
-<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/0a5ec182-33dc-4191-a14c-d7c97321dd19" />
+<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/c6445c06-93ae-4a8c-8453-5e70a1394cec" />
