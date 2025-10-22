@@ -1,6 +1,5 @@
 <!-- # The Day We Fought Back - Year 3200 -->
-
-![The Day We Fought Back - Year 3200](assets/images/home_bg_with_title.png "The Day We Fought Back - Year 3200")
+<img width="1536" height="1024" alt="home_bg_with_title" src="https://github.com/user-attachments/assets/1c0c4ab2-4b7c-4dfd-ac05-69c111e25212" />
 
 ## Project Description
 
