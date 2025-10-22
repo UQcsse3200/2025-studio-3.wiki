@@ -21,43 +21,26 @@ The Item Effects Service supports both static effects (grenade, emp, nuke) and m
 ```mermaid
 classDiagram
     class ItemEffectsService {
-        +spawnEffect(atlas, animatorName, position, scale, frameDuration, playMode, movingAnimation, finalPosition, totalEffectTime) void
-        +playEffect(itemName, position, tileSize, bottomCorner) void
+        +spawnEffect(atlas, animatorName, positions, scale, frameAndEffectDuration, playMode, movingAnimation, soundRequired) void
+        +playEffect(itemName, positions, tileSize, bottomCorner) void
+        +playSoundEffect(animatorName) void
     }
     
     class AnimationRenderComponent {
+        +addAnimation(name, frameDuration) void
         +addAnimation(name, frameDuration, playMode) void
+        +scaleEntity() void
+        +removeAnimation(name) boolean
+        +hasAnimation(name) boolean
         +startAnimation(name) void
-    }
-    
-    class Entity {
-        +setPosition(x, y) void
-        +setScale(x, y) void
-        +addComponent(component) Entity
-        +dispose() void
-    }
-    
-    class EffectComponent {
-        -float age
-        -boolean arrived
-        +update() void
-    }
-    
-    class ResourceService {
-        +getAsset(path, type) T
-    }
-    
-    class EntityService {
-        +register(entity) void
+        +stopAnimation(name) void
+        +getCurrentAnimation() String
+        +getCurrentAnimationPlayTime() float
+        +isFinished() boolean
+        +draw(batch) void
     }
     
     ItemEffectsService --> AnimationRenderComponent : creates
-    ItemEffectsService --> Entity : manages
-    ItemEffectsService --> EffectComponent : adds lifecycle
-    ItemEffectsService --> ResourceService : loads atlases
-    ItemEffectsService --> EntityService : registers effects
-    Entity --> AnimationRenderComponent : contains
-    Entity --> EffectComponent : contains
 ```
 
 ## Usage
