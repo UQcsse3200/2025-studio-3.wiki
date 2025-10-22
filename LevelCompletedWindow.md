@@ -78,6 +78,22 @@ Manual testing was performed by running the game and completing levels to verify
 - Level 1 is still available when completed,
 - From the main menu, when the same profile is loaded, progress is stored and level 2 is still available.
 
+# Bug Fix Testing
+
+Following the fix for a bug that caused the game to allow the player to complete any given level multiple times to keep unlocking levels (e.g level 1 could be repeatedly completed until every level was unlocked/game was finished), additional functional testing was conducted specifically for the bug fix.
+- Check that level complete behaviour is maintained before the fix (message still pops up, player is still taken to the world map etc)
+- After completing any given number of levels while repeating the same level and completed levels are replayed, the next level should only be unlocked if the last level completed was the current highest playable level.
+
+Videos below present the tests being run by repeating level 1 to check if level 3 is unlocked
+
+Level 1 repeat to check for level 3 unlock:
+
+https://github.com/user-attachments/assets/4d641659-e985-404a-9b65-67b2193ddce1
+
+Level 2 is completed to unlock level 3:
+
+https://github.com/user-attachments/assets/cc58ab0e-612f-417d-94be-ead5aabae30c
+
 Manual Testing Video:
 The below video presents level 1 being completed, the user pressing e to be taken back to the world map and the level 2 node now being unlocked:
 
