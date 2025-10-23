@@ -32,6 +32,4 @@ For the wave progress bar it could be evolved to track the waves of the current 
 
 # Testing
 
-https://github.com/user-attachments/assets/afaba0c8-ba9b-45e7-9ee4-0f679bcff3b2
-
-
+https://github.com/user-attachments/assets/70b3624b-9d1a-4a21-a4ee-6922caca784d
