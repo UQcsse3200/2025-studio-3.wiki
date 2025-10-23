@@ -31,7 +31,7 @@ To build the game from source, follow these steps:
 
 <img width="28" height="32" alt="E" src="https://github.com/user-attachments/assets/accf62b6-4654-4d40-a4b3-9b807e120648" /> to interact (level select)
 
-<img width="28" height="32" alt="X" src="https://github.com/user-attachments/assets/b4529d72-00da-4ebe-829d-34111e93b3e2" /> / <img width="72" height="84" alt="Z" src="https://github.com/user-attachments/assets/6fc4c247-63c4-49d0-b2e8-c611df51e606" /> to zoom the camera in/out
+<img width="28" height="32" alt="X" src="https://github.com/user-attachments/assets/b4529d72-00da-4ebe-829d-34111e93b3e2" /> / <img width="28" height="32" alt="Z" src="https://github.com/user-attachments/assets/6fc4c247-63c4-49d0-b2e8-c611df51e606" /> to zoom the camera in/out
 
 ### In-level
 **LMB** <img width="23" height="31" alt="LMB" src="https://github.com/user-attachments/assets/d6e289b7-302a-42be-b26b-48bd5a386a60" />
@@ -41,10 +41,10 @@ to select a defence unit in the hotbar
 to remove/sell a defence unit on the field.
 
 ### Minigames
-Lane Runner - <img width="32" height="40" alt="A" src="https://github.com/user-attachments/assets/d98debb3-1f93-4bde-abc4-a65bf38c32d4" /> / <img width="32" height="40" alt="D" src="https://github.com/user-attachments/assets/1c5cc2e9-d0c8-4f9b-a282-cb941b88ac22" /> to switch lanes
+Lane Runner - <img width="28" height="32" alt="A" src="https://github.com/user-attachments/assets/d98debb3-1f93-4bde-abc4-a65bf38c32d4" /> / <img width="28" height="32" alt="D" src="https://github.com/user-attachments/assets/1c5cc2e9-d0c8-4f9b-a282-cb941b88ac22" /> to switch lanes
  - Survive for as long as possible from the falling bombs by switching lanes to avoid them!
 
-Wall Pong - **A/D** to move your paddle
+Wall Pong - <img width="28" height="32" alt="A" src="https://github.com/user-attachments/assets/d98debb3-1f93-4bde-abc4-a65bf38c32d4" /> / <img width="28" height="32" alt="D" src="https://github.com/user-attachments/assets/1c5cc2e9-d0c8-4f9b-a282-cb941b88ac22" /> to move your paddle
  - Keep the ball above your paddle for as long as you can! You lose if the ball reaches the bottom of the screen.
 
 ## Other notes about how to play
