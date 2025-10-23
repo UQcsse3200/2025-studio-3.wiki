@@ -36,6 +36,8 @@ Final check in video below.
 
 https://github.com/user-attachments/assets/da967290-71bd-4076-97b4-ca7437814856
 
+
 Example of visual testing conducted after fixing bug that occurred where a skill button would display over the settings/menu:
+
 ![Before](https://github.com/user-attachments/assets/02e976f8-4943-4cd6-836e-9327d6ff1b6a)
 ![After](https://github.com/user-attachments/assets/3105d64c-32be-4d4c-a316-226318eadf83)
