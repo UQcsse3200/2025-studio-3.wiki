@@ -27,8 +27,8 @@ The Harpoon Projectile is used by the Harpoon defense entity, this projectile wi
 
 ## Shell
 The Mortar Shell projectile is used by the Mortar defense entity, this projectile is fired in a parabolic arc to a random tile more than 2 tiles away, and explodes upon landing in this tile, dealing 12 damage to all entities there.
-<img width="800" height="600" alt="shell" src="https://github.com/user-attachments/assets/6ad4ff04-6172-4ada-91e7-cc76d6f4c665" />
-<img width="256" height="32" alt="shell_explosion" src="https://github.com/user-attachments/assets/04cea095-99e0-49bd-869f-32021e2a1435" />
+<img width="400" height="350" alt="shell" src="https://github.com/user-attachments/assets/6ad4ff04-6172-4ada-91e7-cc76d6f4c665" />
+<img width="512" height="64" alt="shell_explosion" src="https://github.com/user-attachments/assets/04cea095-99e0-49bd-869f-32021e2a1435" />
 
 
 # Projectile Creation and Usage
