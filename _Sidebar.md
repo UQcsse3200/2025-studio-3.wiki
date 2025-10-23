@@ -26,6 +26,7 @@
         * [TeleportTask Tests](TeleportTask-Tests)
       * [Boss Entities](Boss-Entities)
     * [Defense Entities](Defense-Entities)
+      * [Wall Entity] [Wall]
       * [Defence Functionality Test Plans](Defence-Functionality-Test-Plans)
     * [Humans Test Plan](Humans-Test-Plan)
   * [Components](Components)
