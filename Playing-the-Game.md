@@ -24,8 +24,7 @@ To build the game from source, follow these steps:
 # How to Play
 ## Controls
 ### General
-**LMB** 
-<img width="24" height="34" alt="lmb-modified" src="https://github.com/user-attachments/assets/ba8fac01-db05-473a-a5ba-14e221591ee7" />
+**LMB** <img width="24" height="34" alt="lmb-modified" src="https://github.com/user-attachments/assets/ba8fac01-db05-473a-a5ba-14e221591ee7" />
 for any clickable buttons on-screen
 
 ### World Map
@@ -34,11 +33,9 @@ for any clickable buttons on-screen
 - **X/Z** to zoom the camera in/out
 
 ### In-level
-- **LMB**
-<img width="24" height="34" alt="lmb-modified" src="https://github.com/user-attachments/assets/ba8fac01-db05-473a-a5ba-14e221591ee7" />
+- **LMB** <img width="24" height="34" alt="lmb-modified" src="https://github.com/user-attachments/assets/ba8fac01-db05-473a-a5ba-14e221591ee7" />
 to select a defence unit in the hotbar
-- **RMB**
-<img width="24" height="34" alt="rmb-modified" src="https://github.com/user-attachments/assets/f3f6eb14-581c-440e-a098-2cebaadd5cb0" />
+- **RMB** <img width="24" height="34" alt="rmb-modified" src="https://github.com/user-attachments/assets/f3f6eb14-581c-440e-a098-2cebaadd5cb0" />
 to remove/sell a defence unit on the field.
 
 ### Minigames
