@@ -88,6 +88,8 @@ if (damagingItems.contains(item.getType().toString())) {
 ## Testing
 Visual testing of correct de-rendering of robots upon the placement of an area damage item (EMP, grenade, nuke, doom hack). Note that EMP only inflicts damage (20 health) while other items will kill robots instantly as intended based on their radius. 
 
+Visual testing also helped fix a bug where item effect images for buffing items (buff & coffee) would overlap when used within 30 seconds of each other.
+
 
 
 
