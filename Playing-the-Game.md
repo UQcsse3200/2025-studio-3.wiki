@@ -21,7 +21,7 @@ To build the game from source, follow these steps:
 - Gradle (if not using the wrapper)
 
 ## How to Play
-# Controls
+### Controls
 *General*
 **LMB** for any clickable buttons on-screen
 
