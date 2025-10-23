@@ -139,6 +139,38 @@ Each defense unit should have an idle and attack animation.
 Ensure a base defender is created with the correct components.
 
 # `GeneratorFactoryTest`
+## Test Objectives
+- Ensure a valid, not null generator entity is created
+- Ensure generator entity has all relevant components
+- Ensure generator entity's tasks behave as expected
+
+## Method
+JUnit tests were implemented in `GeneratorFactoryTest`.
+
+### Test Setup
+- Mocked and registered game services (such as Physics, Resource, Profile and Config Services)
+- Mocked defense entities with mock configs
+
+### Test generator unit creation is not null
+`GeneratorFactory.createGeneratorUnit(mockConfigService.getGeneratorConfig(defence))` on each generator entity should not return null
+
+### Test generator unit has required components
+`GeneratorFactory.createGeneratorUnit(mockConfigService.getDefenderConfig(defense))` called on each generator unit returns an entity with all the necessary components:
+- PhysicsComponent
+- ColliderComponent
+- HitboxComponent
+- GeneratorStatsComponent
+- AnimationRenderComponent
+- HitMarkerComponent
+
+### Healer entity correctly increments health
+Ensures that the heal event trigger correctly increments the generators' health by 20HP.
+
+### Test generator unit animation
+Each generator unit should have an idle animation. The healer generator unit should have a healing animation.
+
+### Test creating base generator
+Ensure a base generator is created with the correct components.
 
 # `DefenderStatsComponentTest`
 
