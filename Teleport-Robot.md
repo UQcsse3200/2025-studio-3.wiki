@@ -32,7 +32,7 @@ Update loop:
 
 # RobotFactory Integration
 ```
-Entity robot = RobotFactory.createRobotType("teleportation");
+Entity robot = RobotFactory.createRobotType(RobotType.TELEPORT);
 ```
 
 - Loads TeleportRobotConfig from configs/Enemies.json.
