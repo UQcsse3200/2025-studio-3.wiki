@@ -35,8 +35,10 @@ To build the game from source, follow these steps:
 - **RMB** to remove/sell a defence unit on the field.
 
 *Minigames*
+
 Lane Runner - **A/D** to switch lanes
  - Survive for as long as possible from the falling bombs by switching lanes to avoid them!
+
 Wall Pong - **A/D** to move your paddle
  - Keep the ball above your paddle for as long as you can! You lose if the ball reaches the bottom of the screen.
 
