@@ -34,7 +34,8 @@ JUnit tests were implemented in `ProjectileFactoryTest`.
 - Ensure projectiles are spawned at the defense entity's location
 - Ensure projectiles collide with robots
 - Ensure projectiles apply damage on collision
-- Ensure projectiles de-spawn upon collision  
+- Ensure projectiles de-spawn upon collision
+- Ensure attack cooldown and fire rate functions correctly
 
 ## Method
 JUnit tests were implemented in `AttackTaskTest` class to validate the attack functionality of the projectile.  
@@ -45,7 +46,44 @@ JUnit tests were implemented in `AttackTaskTest` class to validate the attack fu
 - `startTriggersAttackStartAndFire()` - Verify that calling start() on the attack task triggers both the "attackStart" and "fire" events immediately
 - `firesAfterCooldown()` - Checks that the human correctly waits for the cooldown period between fires
 - `firesMultipleTimesOverTime()` - Checks through a period of time that the robot has been firing consistently as expected
+- `enableDownFireRate()` - Checks that doubling fire rate halves the cooldown period and triggers the `doubleAttackStart` event
+- `resetFireRate()` - Checks that resetting the fire rate restores the cooldown period and triggers the `attackStart` event
 
 ## Visual Testing
 Projectiles despawn when they collide with a robot. It applies damage to the robot as well (as seen by the robot entity flickering upon collision with a sling shot).
 ![ezgif-28401b872e3379](https://github.com/user-attachments/assets/39fba509-15de-4a2b-a21d-64226da30385)
+
+# `DefenceFactoryTest`
+## Test Objectives
+- Ensure a valid, not null defense entity is created
+- Ensure defense entity has all necessary components
+- Ensure defense entity's tasks behave as expected
+
+## Method
+JUnit tests were implemented in `DefenceFactoryTest`.
+
+### Test Setup
+- Mocked and registered game services
+- Mocked defense entities with mock configs
+
+### Test defense unit creation is not null
+`DefenceFactory.createDefenceUnit(mockConfigService.getDefenderConfig(defense))` on each defense entity should return not null
+
+### Test defense unit has necessary components
+`DefenceFactory.createDefenceUnit(mockConfigService.getDefenderConfig(defense))` called on each defense unit returns an entity with all the necessary components:
+- PhysicsComponent
+- ColliderComponent
+- HitboxComponent
+- DefenderStatsComponent
+- AITaskComponent
+- AnimationRenderComponent
+- HitMarkerComponent
+
+### Test defense unit AITasks for each direction
+Ensures the correct tasks and properties are assigned based on the defender's config. AttackTask should be the first assigned task followed by IdleTask. Both tasks should have the correct direction and range.
+
+### Test defense unit animation
+Each defense unit should have an idle and attack animation.
+
+### Test creating base defender
+Ensure a base defender is created with the correct components.
