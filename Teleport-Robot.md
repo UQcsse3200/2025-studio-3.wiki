@@ -46,15 +46,27 @@ Entity robot = RobotFactory.createRobotType("teleportation");
 ## JSON
 configs/Enemies.json contains a "teleportation" entry, e.g.:
 ```
-"teleportation": {
-  "health": 50,
-  "movementSpeed": 1.0,
-  "teleportCooldownSeconds": 4.0,
-  "teleportChance": 0.6,
-  "maxTeleports": 3,
-  "atlasFilePath": "images/robot_placeholder.atlas"
-}
+"teleportRobot": {
+      "name": "Teleport Robot",
+      "atlasPath": "images/entities/enemies/teleport_robot.atlas",
+      "assetPath": "images/entities/enemies/teleport_robot_default_sprite.png",
+      "health": 32,
+      "attack": 8,
+      "movementSpeed": 28,
+      "attackType": "melee",
+      "scale": 1,
+      "description": "A Robot equipped with a warp core for teleportation. Watch your back.",
+      "teleportCooldownSeconds": 5,
+      "teleportChance": 0.5,
+      "coinsRewarded": 2,
+      "maxTeleports": 3,
+      "invulnerabilityMs": 150,
+
+      "explosionDelay": 0,
+      "explosionDamage": 0
+    }
 ```
+This config defines the teleport chance, cooldown, and maximum number of teleports. All other robotTypes have 0s for these values to ensure they do not teleport even if given the TeleportTask by mistake.
 
 ## Testing
 See [TeleportTask Tests](https://github.com/UQcsse3200/2025-studio-3/wiki/TeleportTask-Tests)
