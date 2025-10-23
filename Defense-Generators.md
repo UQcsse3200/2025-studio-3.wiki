@@ -53,6 +53,7 @@ public static Entity createBaseGenerator() {
 * Scrap metal can be increased in the following ways:
    * A new entity with associated `CurrencyGeneratorComponent` can be initialised which will increase currency via scrap metal spawn animation
    * via `getCurrencyService`, scrap metal can be added directly to the display using the `add` function
+* When using the furnace the price of the furnace will increase after every use at a rate of 50 scrap. This is to reduce players over using this defense generator.
 
 ## Current Generator Designs
 <img width="236" height="236" alt="image" src="https://github.com/user-attachments/assets/90cba83a-2f43-465d-944b-49e36f5420ed" />
