@@ -19,10 +19,6 @@ The cutscene integration was implemented using the **CutsceneService** within `L
 When the player completes Level 1, the service now triggers the `mid_cutscene_new` JSON sequence, plays it completely, and then transitions the player back to the world map.  
 During the cutscene, all gameplay systems (scrap collection, enemy spawns, and UI overlays) are paused to prevent interference.
 
-The complete workflow is:  
-**Level 1 → Cutscene → World Map**
-
-Vida and Janvhi collaborated on documentation, testing, and visual polish — focusing on music layering, transition timing, and overall narrative flow.
 
 ---
 
@@ -32,3 +28,6 @@ Vida and Janvhi collaborated on documentation, testing, and visual polish — fo
 - Background assets and music already available in `main`  
 
 ---
+
+Vida and Janvhi
+
