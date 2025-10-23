@@ -24,7 +24,8 @@ To build the game from source, follow these steps:
 # How to Play
 ## Controls
 ### General
-**LMB** <img width="24" height="34" alt="lmb-modified" src="https://github.com/user-attachments/assets/ba8fac01-db05-473a-a5ba-14e221591ee7" />
+**LMB** <img width="11" height="20" alt="LMB" src="https://github.com/user-attachments/assets/5ee7d549-31b2-4381-becb-2ce10ff532af" />
+
 for any clickable buttons on-screen
 
 ### World Map
