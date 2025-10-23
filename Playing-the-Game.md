@@ -45,7 +45,7 @@ Wall Pong - **A/D** to move your paddle
 ## Other notes about how to play
 Only entities in the same lane will hit each other. You are given a furnace which generates scrap for you to use to place down even more defences. The enemies come in waves, indicated in the top left area of the screen. Your army built a wall for you to protect yourself if any robots make it through your defences, but each section of the wall on each lane has it's own health. When it breaks, it will explode, dealing a lethal amount of damage on the same tile it was on, and knocking back any robots on the next two tiles away from it (to the right). Once it breaks though, it's gone for the rest of the level, so plan carefully!
 
-## Features
+# Features
 - Multiple levels with increasing difficulty
 - Skill tree to upgrade the general stats of your defences
 - Slot machine level
