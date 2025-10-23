@@ -51,7 +51,15 @@ The videos below show the hotbar working correctly with different resolutions fo
 
 Testing video:
 
-https://github.com/user-attachments/assets/4ee29eac-3191-4630-97ce-07dde7d3cb24
+Fullscreen:
+
+https://github.com/user-attachments/assets/22b1bbef-97b6-498e-8640-488e649049a0
+
+Windowed:
+
+https://github.com/user-attachments/assets/93472c24-4ba8-47ed-a005-542dc37f8699
+
+
 
 
 
