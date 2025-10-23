@@ -87,6 +87,7 @@ When a **triple** of the hero symbol appears, play **card drop** and  grant
   - and does not produce a triple.
 
 ### B) Unit Tests — `SlotAccelerationTest`
+**Location:** `source/core/src/test/com/csse3200/game/components/slot/SlotAccelerationTest.java`  
 - Validates auto-refill acceleration via a **refill speed multiplier**
 - Confirms `setRefillSpeedMul(x)` is applied
 - Headless-safe `TestGameTime`, spin-waits (no Thread.sleep)
