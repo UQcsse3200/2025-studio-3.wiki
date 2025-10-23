@@ -109,6 +109,8 @@ Example:
             "gunner": { "cost": 6, "chance": 0.00 },
             "giant": { "cost": 10, "chance": 0.1 }
           }
-        },```
+        },
+
+```
 
 
