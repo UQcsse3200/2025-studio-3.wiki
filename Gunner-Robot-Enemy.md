@@ -85,8 +85,8 @@ Create robot in levelGameArea:
 unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
 ```
 ## Gunner Robot Feature Current State
-The Gunner Robot Feature has been temporarily been disabled from the gameplay due to projectile issues. In simple 1-1 combat situations, all the bullets can damage a defence as shown in: [Gunner Robot Enemy Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Gunner-Robot-Enemy-Test-Plan#key-behaviours-verified)
-However, in more advanced cases where there are multiple defences/projectiles on screens, some of the bullets do not damage the defence.
+The Gunner Robot Feature has been temporarily disabled from the gameplay due to projectile issues. In simple 1-1 combat situations, all the bullets can damage a defense as shown in: [Gunner Robot Enemy Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Gunner-Robot-Enemy-Test-Plan#key-behaviours-verified)
+However, in more advanced cases where there are multiple defenses/projectiles on screens, some of the bullets do not damage the defense. An example shown on this ticket: [Gunner Robot Projectiles not consistently damaging defences](https://github.com/UQcsse3200/2025-studio-3/issues/367)
 As such, its spawn chance has been set to 0 so that it won't spawn on any levels
 Example:
 
