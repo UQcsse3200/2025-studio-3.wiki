@@ -42,3 +42,8 @@ gameStateService.registerFreezeListener(frozen -> {
     }
 });
 ````
+
+## UML Diagram
+
+<img width="898" height="706" alt="Screenshot 2025-10-23 at 10 04 14 AM" src="https://github.com/user-attachments/assets/fe70db22-236e-4466-87cb-c1dcccde9332" />
+
