@@ -122,8 +122,8 @@ Since UI and rendering can’t be unit tested easily, testing was done through m
 3. Move off node during confirmation -> press Continue -> Error shown: "You are too far from the node to enter it."
 
 Here is some visual example of it working:
-<img width="2576" height="1000" alt="image" src="https://github.com/user-attachments/assets/eec4840c-327f-48dd-a1c5-6f40d208ce29" />
-<img width="2524" height="1000" alt="image" src="https://github.com/user-attachments/assets/4e406798-18ff-431a-b504-d0f1c769c99f" />
+<img width="1288" height="400" alt="image" src="https://github.com/user-attachments/assets/eec4840c-327f-48dd-a1c5-6f40d208ce29" />
+<img width="1262" height="400" alt="image" src="https://github.com/user-attachments/assets/4e406798-18ff-431a-b504-d0f1c769c99f" />
 
 
 Contribution by: Simar Wadhawan
