@@ -1,62 +1,70 @@
-## Overview
-This feature focused on refining the existing cutscene system and introducing a complete end credits sequence to close the gameplay experience.  
-The goal was to ensure that all cutscenes across levels were consistent in visual style, properly triggered, and clearly communicated the story progression.  
-Additionally, a new credits system was implemented to acknowledge all contributors once the final level is completed.
+## Overview  
+This feature focused on integrating and refining the `mid_cutscene_new` sequence to automatically play after Level 1 completion, ensuring a seamless narrative transition into Level 2.  
+The task also addressed cutscene flow stability, transition timing, and visual consistency across levels, as well as minor improvements to the final cutscene and end credits sequence.  
+The goal was to create a smooth progression between gameplay and storytelling while improving user experience and system reliability.
 
 
-
-## Objectives
-- Polish and standardize all cutscenes across levels.  
-- Ensure each cutscene is correctly triggered after its corresponding level.  
-- Improve narrative clarity and pacing through better timing and visual flow.  
-- Design and implement an automated **End Credits** sequence.  
-- Review and resolve minor code issues (“code smells”) related to cutscene handling.
-
-
-## Implementation Details
-
-### Cutscene Polish
-All cutscenes were reviewed for timing, transitions, and visual consistency.  
-Small issues from earlier sprints were fixed, such as:
-- Backgrounds not matching the scene tone or lighting.
-- Character poses misaligned or inconsistent between beats.
-- Dialogue timing overlapping or skipping when fast-advanced.
-
-#### Tasks
-1. Reviewed and adjusted scene transitions between levels.  
-2. Updated cutscene data files for consistent background and dialogue pacing.  
-3. Tested playback and fixed visual timing issues.  
-4. Coordinated integration with other teams to ensure correct trigger points after level completion.  
-5. Updated documentation to reflect final cutscene flow.
+## Objectives  
+- Integrate and polish the **mid_cutscene_new** sequence for automatic post-Level 1 playback.  
+- Ensure **smooth transitions** between gameplay, cutscenes, and the world map.  
+- Improve **timing, sound playback**, and freeze-state management to prevent crashes.  
+- Refine **visual consistency** (lighting, backgrounds, and dialogue pacing).  
+- Enhance the **end credits sequence** and test for proper triggering after Level 3.  
+- Document integration structure and resolve minor code issues related to cutscene handling.  
 
 
+## Implementation Details  
 
-### End Credits
-An automated end credits sequence was created to play once the final level is completed.  
-This sequence displays all project contributors and ensures a clean transition back to the main menu.
+### Cutscene Integration & Polish  
+This sprint focused on implementing reliable cutscene triggers and refining the narrative pacing between levels.  
+The team debugged logic issues in `LevelGameArea.java` and verified correct service calls between `GameStateService` and `CutsceneService` to ensure proper sequencing.
 
-#### Tasks
-1. Designed the visual layout for the credits screen (scrolling text with background).  
-2. Implemented transition logic to play credits after the final cutscene.  
-3. Tested credits sequence for timing, readability, and looping behavior.  
-4. Adjusted styling to match overall game aesthetic.  
-5. Verified asset placement and corrected scaling issues.
+#### Key Improvements  
+- Integrated the **mid_cutscene_new** JSON to trigger after Level 1 completion.  
+- Debugged overlapping visual layers (e.g., scrap effects during cutscene).  
+- Adjusted timing between the **LevelComplete** popup and cutscene start.  
+- Refined sound and dialogue synchronization for smoother playback.  
+- Conducted end-to-end testing to confirm transitions worked without freezing or skipping screens.
+
+#### Tasks  
+1. Implemented and tested cutscene trigger logic in `LevelGameArea.java`.  
+2. Verified game state updates and cutscene callbacks to the world map.  
+3. Fixed timing issues and improved dialogue flow consistency.  
+4. Coordinated with **Team 7** to align transition points and shared assets.  
+5. Updated documentation to record final cutscene flow and trigger logic.  
+
+---
+
+### End Credits  
+The final cutscene and end credits were improved to create a more polished game conclusion.  
+The credits sequence now plays automatically after the final level, presenting contributor names and transitioning cleanly back to the main menu.
+
+#### Tasks  
+1. Assisted in layout design and timing for the scrolling credits.  
+2. Verified credits trigger correctly after the final cutscene.  
+3. Adjusted font readability, animation speed, and overall styling.  
+4. Tested transitions for stability and alignment with the game aesthetic.  
 
 
-
-## Code Quality & Refactoring
-Minor refactoring was done to improve readability and maintainability of the cutscene codebase:
-- Removed redundant methods related to background switching.
-- Renamed variables and functions for consistency.
-- Cleaned up unused imports and improved comments.
-- Verified schema compatibility for all JSON cutscene files.
-
+## Code Quality & Refactoring  
+To maintain consistent standards, several small code improvements were made:  
+- Removed redundant background-switching functions.  
+- Renamed variables for clarity and schema consistency.  
+- Cleaned up imports and refined inline documentation.  
+- Verified JSON cutscene schema compatibility across all files.  
 
 
-## Testing
-Testing involved playing through all cutscenes in sequence:
-- Confirmed transitions trigger correctly after each level.  
-- Checked for missing backgrounds or broken dialogue references.  
-- Verified end credits play automatically at the game’s conclusion.  
-- Ensured no freezing or looping issues occurred during playback.
+## Testing  
+Comprehensive testing ensured smooth narrative transitions and no gameplay interruptions:  
+- ✅ Cutscenes trigger correctly after each level completion.  
+- ✅ Verified timing and sound playback are properly synchronized.  
+- ✅ End credits play automatically after the final level.  
+- ✅ No freezing, skipping, or transition bugs detected.  
+- ✅ Visual and dialogue pacing consistent across all sequences.  
+
+
+## Contributors  
+- **Janvhi Sharma:**  
+- **Vida Sadeghi Varkani:** 
+
 
