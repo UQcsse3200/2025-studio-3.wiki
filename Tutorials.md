@@ -54,3 +54,7 @@ https://github.com/user-attachments/assets/165a13b7-eeb8-4899-983a-e22c3237224b
 
 **Further Note: The reasoning for the tutorial playing more than once per profile in the videos is because the game was NOT saved. Once the game has been saved, the tutorials will no longer play upon entering the game and level.**
 
+
+# UML Diagram
+<img width="1168" height="1199" alt="image" src="https://github.com/user-attachments/assets/d41e2392-a39e-4539-87a2-f8cae54e87dd" />
+
