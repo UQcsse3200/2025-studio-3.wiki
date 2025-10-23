@@ -4,6 +4,9 @@
 - [`IdleTaskTest`](#`IdleTaskTest`)
 - [`ProjectileFactoryTest`](#`ProjectileFactoryTest`)
 - [`DefenceFactoryTest`](#`DefenceFactoryTest`)
+- [`GeneratorFactoryTest`](#`GeneratorFactoryTest`)
+- [`DefenderStatsComponentTest`](#`DefenderStatsComponentTest`)
+- [`GeneratorStatsComponentTest`](#`GeneratorStatsComponentTest`)
 
 # `TargetDetectionTasksTest`
 ## Test Objectives
@@ -134,3 +137,9 @@ Each defense unit should have an idle and attack animation.
 
 ### Test creating base defender
 Ensure a base defender is created with the correct components.
+
+# `GeneratorFactoryTest`
+
+# `DefenderStatsComponentTest`
+
+# `GeneratorStatsComponentTest`
