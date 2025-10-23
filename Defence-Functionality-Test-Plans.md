@@ -173,5 +173,35 @@ Each generator unit should have an idle animation. The healer generator unit sho
 Ensure a base generator is created with the correct components.
 
 # `DefenderStatsComponentTest`
+## Test Objectives
+- Ensure all internal values are correctly updated with getter/setter methods
+- Ensures `CombatStatComponent` functions follow through as desired
+
+## Method
+JUnit tests were implemented in `DefenderStatsComponentTest`.
+
+### Test Setup
+- Mocked and registered game services Profile and Skillset (for upgrade bonuses)
+
+### Test unit dies on 0HP
+Ensures that if a defence unit's health is set to 0, the defender is marked as dead
+
+### Test setting of both positive and negative values
+Ensures that all setter methods maintain that attribute values are always non-negative.
 
 # `GeneratorStatsComponentTest`
+## Test Objectives
+- Ensure all internal values are correctly updated with getter/setter methods
+- Ensures `CombatStatComponent` functions follow through as desired
+
+## Method
+JUnit tests were implemented in `GeneratorStatsComponent`.
+
+### Test unit dies on 0HP
+Ensures that if a defence unit's health is set to 0, the defender is marked as dead
+
+### Test setting of both positive and negative values
+Ensures that all setter methods maintain that attribute values are always non-negative.
+
+### Test generator specific attributes
+Ensures that all generator specific attributes, such as interval and cost, are get/set correctly
