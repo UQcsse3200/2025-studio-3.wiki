@@ -9,7 +9,7 @@ Upon reaching a certain percentage of its max health, spawns a 'mini robot', a s
 ## Usage
 The `spawnRobot(x,y)` method in `levelGameArea.java` spawns a giant robot if you specify the type
 ```java
-spawnRobot(6,7, RobotType.BUNGEE);
+spawnRobot(6,7, RobotType.GIANT);
 ```
 This will ignore the coordinates and route to the spawnRobotOnDefence function which will spawn the bungee robot on the rightmost defence.
 
