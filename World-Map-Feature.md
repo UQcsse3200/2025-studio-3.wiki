@@ -19,6 +19,9 @@ The World Map is an interactive screen where players can move a placeholder char
 
          * Logs lock reason if locked.
 
+    * If a user presses E on a node then attempts to move to another node while 'enter screen' is visible and then press continue. 
+       An error window will pop up.  
+
 * Integration
 
     * “World Map” button added to Main Menu.
@@ -54,6 +57,9 @@ The World Map is an interactive screen where players can move a placeholder char
 
 * Added listener for “World Map” button event.
 
+[WorldMapPlayerComponent.java]
+* Added functionality/code to fix bugs. Mainly in handleNodeInteraction()
+
 
 ***
 
@@ -84,6 +90,15 @@ If unlocked → logs loading message.
 If locked → logs lock reason.
 
 
+**4. Bug Fix**
+
+Player presses E on an unlocked node.
+'Enter Sceen' pops ups and player moves to another node.
+Player presses continue -> "You are too far away from the node to enter it" error window pops ups.
+Player presses ok and then can continue on with gameplay.
+
+The game would also crash when a player tries to press continue while currently moving between nodes. This prevents that.
+Note: This also prevents a player from being able to enter a locked node
 ***
 
 # Testing
@@ -100,5 +115,19 @@ Since UI and rendering can’t be unit tested easily, testing was done through m
 
 * Pressing E logs the expected console message.
 
+# Functionality Testing
+
+1. Move to Level 1 node and press E -> Level loads correctly
+2. Press E on unlocked node -> Move to locked node and press continue -> Error shown: "You are too far from the node to enter it."
+3. Move off node during confirmation -> press Continue -> Error shown: "You are too far from the node to enter it."
+
+Here is some visual example of it working:
+<img width="2576" height="1498" alt="image" src="https://github.com/user-attachments/assets/eec4840c-327f-48dd-a1c5-6f40d208ce29" />
+<img width="2524" height="1466" alt="image" src="https://github.com/user-attachments/assets/4e406798-18ff-431a-b504-d0f1c769c99f" />
+
+
 Contribution by: Simar Wadhawan
 Sprint 1 Goal: Achieved functional World Map with movement, locked/unlocked nodes, console messages, and integration with Main Menu.
+
+Contribution by: Noah Trevena
+Sprint 4: Made edits to this file after fixing 2 related bug issues
