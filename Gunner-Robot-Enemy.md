@@ -83,5 +83,32 @@ unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
 ```
 ## Gunner Robot Feature Current State
 The Gunner Robot Feature has been temporarily been disabled from the gameplay due to projectile issues, more details can be found: [Gunner Robot Enemy Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Gunner-Robot-Enemy-Test-Plan)
+Its spawn chance as been set to 0 so that it wont spawn on any levels
+Example:
+
+```{
+  "config": {
+    "levelOne": {
+      "levelNumber": 1,
+      "isSlotMachine": false,
+      "mapFile": "images/backgrounds/level_map_grass.png",
+      "rows": 5,
+      "cols": 10,
+      "waves": [
+        {
+          "waveWeight": 8,
+          "minZombiesSpawn": 1,
+          "spawnConfigs": {
+            "standard": { "cost": 2, "chance": 0.55 },
+            "fast": { "cost": 3, "chance": 0.3 },
+            "jumper": { "cost": 3, "chance": 0.00 },
+            "tanky": { "cost": 5, "chance": 0.15 },
+            "bungee": { "cost": 4, "chance": 0 },
+            "teleport": { "cost": 6, "chance": 0.05 },
+            "bomber": { "cost": 6, "chance": 0.05 },
+            "gunner": { "cost": 6, "chance": 0.00 },
+            "giant": { "cost": 10, "chance": 0.1 }
+          }
+        },```
 
 
