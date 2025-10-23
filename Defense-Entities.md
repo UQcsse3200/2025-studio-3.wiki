@@ -63,7 +63,7 @@ public static Entity createBaseDefender() {
 - **Army Guy**: fires bullet projectiles to enemies from the right. The bullets are fired at a fast speed
 - **Shadow**: fires shock projectiles to enemies from the left (from behind the enemy).
 - **Boxer**: inflicts melee damage on enemies from the right
-- **Harpoon**: fires harpoon projectile that does not despawn on impact. The harpoon is able to attack all enemies in a lane.
+- **Harpoon**: fires harpoon projectile that does not despawn on impact. The harpoon is able to attack all enemies in a lane. However, it will not harm enemies that are positioned directly next to defences — the Harpoon Defence aims carefully to avoid injuring its allies!
 - **Mortar**: fires a heavy-hitting canon ball onto a random position in its own lane.
 - **Shield**: acts as a long-lasting defence that does not deal any damage.
 
