@@ -28,5 +28,8 @@ Once in a level, drag and drop items from the bar up the top to the game grid to
 
 ## Features
 - Multiple levels with increasing difficulty
+- Skill tree to upgrade the general stats of your defences
 - Slot machine level
 - Power-ups and special items
+- Arcade area with minigames
+- Boss enemies & boss level
