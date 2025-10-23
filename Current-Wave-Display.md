@@ -31,5 +31,6 @@ ServiceLocator.getEntityService().register(uiEntity);
 For the wave progress bar it could be evolved to track the waves of the current level and the enemies within those waves (e.g. PvZ progress bar).
 
 # Testing
+The below video shows the progress bar filling up correctly during the wave and reset after the wave correctly in fullscreen:
 
 https://github.com/user-attachments/assets/70b3624b-9d1a-4a21-a4ee-6922caca784d
