@@ -155,7 +155,7 @@ JUnit tests were implemented in `GeneratorFactoryTest`.
 `GeneratorFactory.createGeneratorUnit(mockConfigService.getGeneratorConfig(defence))` on each generator entity should not return null
 
 ### Test generator unit has required components
-`GeneratorFactory.createGeneratorUnit(mockConfigService.getDefenderConfig(defense))` called on each generator unit returns an entity with all the necessary components:
+`GeneratorFactory.createGeneratorUnit(mockConfigService.getGeneratorConfig(defense))` called on each generator unit returns an entity with all the necessary components:
 - PhysicsComponent
 - ColliderComponent
 - HitboxComponent
