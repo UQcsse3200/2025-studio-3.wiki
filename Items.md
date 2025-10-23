@@ -86,9 +86,14 @@ if (damagingItems.contains(item.getType().toString())) {
 ```
 
 ## Testing
-Visual testing of correct de-rendering of robots upon the placement of a *damaging* item (EMP, grenade, nuke). Note at this stage robots do not have functional damage or death implemented, so all *damaging* items completely destroy targets.
+Visual testing of correct de-rendering of robots upon the placement of an area damage item (EMP, grenade, nuke, doom hack). Note that EMP only inflicts damage (20 health) while other items will kill robots instantly as intended based on their radius. 
 
-![Recording 2025-09-16 200835](https://github.com/user-attachments/assets/4806f8b2-89ae-49d2-a946-8870c1eba2fb)
+
+
+
+https://github.com/user-attachments/assets/db1c0905-2da1-4953-b909-9fdb9c6c20db
+
+
 
 ## UML Diagrams
 ```mermaid
