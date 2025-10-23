@@ -53,7 +53,8 @@ Projectiles are spawned in `LevelGameArea` at the position of the defense entity
   }
 ```
 ## Usage
-A projectile entity is only spawned when the defense entity is in attack mode and a `fire` event is triggered. The projectile then moves right. Upon collision with a robot `TouchAttackComponent` is used to detect the collision, apply damage to the enemy and trigger an event to de-spawn the projectile.
+A projectile entity is only spawned when the defense entity is in attack mode and a `fire` event is triggered. The projectile then moves right. Upon collision with a robot `TouchAttackComponent` is used to detect the collision, apply damage to the enemy and trigger an event to de-spawn the projectile. All projectiles are initialised with a `LifeTimeComponent` and a lifecycle of 10 seconds, so they will despawn after this length of time.
+Harpoon projectiles do not collide with enemies and are thus always despawned offscreen after 10 seconds. Mortar shell projectiles bypass collisions and deal damage to all entities within a 1-tiles radius after landing using `damageRobotsAtPosition()`
 
 # UML Diagram
 <img width="813" height="875" alt="image" src="https://github.com/user-attachments/assets/e05135df-6c76-4c39-b4b0-6b1bbb0a9b47" />
