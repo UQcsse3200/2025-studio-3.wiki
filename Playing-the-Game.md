@@ -34,7 +34,7 @@ To build the game from source, follow these steps:
 ### In-level
 - **LMB** <img width="23" height="31" alt="LMB" src="https://github.com/user-attachments/assets/d6e289b7-302a-42be-b26b-48bd5a386a60" />
 to select a defence unit in the hotbar
-- **RMB** <img width="23" height="31" alt="RMB" src="https://github.com/user-attachments/assets/d6e289b7-302a-42be-b26b-48bd5a386a60" />
+- **RMB** <img width="23" height="31" alt="RMB" src="https://github.com/user-attachments/assets/4a5dbd5f-15e7-43f1-b18a-0d4262488703" />
 to remove/sell a defence unit on the field.
 
 ### Minigames
