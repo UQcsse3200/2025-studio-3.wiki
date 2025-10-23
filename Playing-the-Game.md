@@ -24,7 +24,7 @@ To build the game from source, follow these steps:
 
 In the world map menu use **WASD** to move between levels and **ENTER** to select a level.
 
-Once in a level, drag and drop items from the bar up the top to the game grid to place a defense. You must place these in the same row as a robot to deal damage. Each defence deals damage in unique ways so choose wisely!
+Once in a level, drag and drop items from the bar up the top to the game grid to place a defense. You must place these in the same row as a robot to deal damage. You are given a furnace which generates scrap for you to use to place down even more defences. The enemies come in waves, indicated in the top left area of the screen. Your army built a wall for you to protect yourself if any robots make it through your defences, but each section of the wall on each lane has it's own health. When it dies, it's gone for the rest of the level, so plan carefully!
 
 ## Features
 - Multiple levels with increasing difficulty
