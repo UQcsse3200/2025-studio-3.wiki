@@ -1,4 +1,5 @@
 # On this page
+- [`TargetDetectionTasksTest`](#`TargetDetectionTasksTest`)
 - [`AttackTaskTest`](#`AttackTaskTest`)
 - [`IdleTaskTest`](#`IdleTaskTest`)
 - [`ProjectileFactoryTest`](#`ProjectileFactoryTest`)
@@ -6,7 +7,29 @@
 
 # `TargetDetectionTasksTest`
 ## Test Objectives
-  
+- Ensure enemies are detected when they are in the same lane as the entity and in the entity's attack range
+- Ensure task priority is calculated correctly, based on enemy locations
+- Ensure the correct enemy is found as a target
+
+## Method
+JUnit test suite was implemented in `TargetDetectionTasksTests` to ensure correct distance calculations, correct priorities and correct interaction with the physics (raycasting) system to detect enemies
+
+## Test Setup
+- Mocked and registered various game services
+- Created a concrete implementation of `TargetDetectionTasks`
+- Mocked `LevelGameArea`
+- Mocked a defense entity
+- Spied on a `TestTargetDetectionTasks`and mocked a `TaskRunner`
+
+## Tests
+- `constructorTest()` - Ensures all fields are correctly initialised
+- `getDistanceToTargetNullTest()` - Check that `null` is returned if there is no target in the lane and attack range
+- `getDistanceToTargetTest()` - Check correct distance calculation between an entity and a valid target (correct lane and in attack range)
+- `getPriorityActiveTest()` - Check the priority returns as expected for targets in and outside the attack range, when the task is active
+- `getPriorityInactiveTest()` - Check the priority returns as expected for targets in and outside the attack range, when the task is inactive
+- `getAllTargetsTest()` - Check that only valid enemy and boss targets with valid components are detected
+- `getNearestVisibleTargetTest()` - Check that a raycast correctly identifies a valid target
+- `getNearestVisibleTargetNoHitTest()` - Check that no targets (`null` return) are detected when a raycast fails to find a target
 
 # `AttackTaskTest`
 ## Test Objectives
