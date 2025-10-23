@@ -10,16 +10,26 @@ A projectile specific to a defense entity is spawned in `LevelGameArea`, at the 
 
 # Projectile Designs
 ## Sling Shot
-The Sling Shot Projectile is used by the Slingshooter defense entity. Each Sling Shot deals a damage of 1 to enemies.
+The Sling Shot Projectile is used by the Slingshooter defense entity. Each Sling Shot deals a damage of 4 to enemies.
 <img width="128" height="128" alt="sling_projectile" src="https://github.com/user-attachments/assets/ef2b5461-9ae1-43df-876b-2962bc26ae2b" />
 
 ## Bullet
-The Bullet Projectile is used by the Army Guy defense entity. Each bullet deals a damage of 1.
+The Bullet Projectile is used by the Army Guy defense entity. Each bullet deals a damage of 4.
 <img width="500" height="500" alt="bullet" src="https://github.com/user-attachments/assets/a5a06f95-1aa3-41a4-8e1c-445a394a650b" />
 
 ## Shock
-The Shock Projectile is used by the Shadow defense entity, and each shock deals a damage of 2.
+The Shock Projectile is used by the Shadow defense entity, and each shock deals a damage of 10.
 <img width="500" height="500" alt="shock - Copy" src="https://github.com/user-attachments/assets/e785b047-dda2-4cf7-8202-52a844cbc65b" />
+
+## Harpoon
+The Harpoon Projectile is used by the Harpoon defense entity, this projectile wipes through the lane hitting all entities. However, it will not harm enemies that are positioned directly next to defences — the Harpoon Defence aims carefully to avoid injuring its allies! Each Projectile deals 8 damage.
+<img width="612" height="408" alt="harpoon_projectile" src="https://github.com/user-attachments/assets/5d4d6bac-23f1-4978-9667-c113f1c0b543" />
+
+## Shell
+The Mortar Shell projectile is used by the Mortar defense entity, this projectile is fired in a parabolic arc to a random tile more than 2 tiles away, and explodes upon landing in this tile, dealing 12 damage to all entities there.
+<img width="1216" height="1216" alt="shell" src="https://github.com/user-attachments/assets/6ad4ff04-6172-4ada-91e7-cc76d6f4c665" />
+<img width="256" height="32" alt="shell_explosion" src="https://github.com/user-attachments/assets/04cea095-99e0-49bd-869f-32021e2a1435" />
+
 
 # Projectile Creation and Usage
 ## Creation
