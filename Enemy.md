@@ -15,7 +15,7 @@ Trigger a drop of parts/scrap upon the death of a robot for the player to collec
 * **Fail State:**
 Trigger a fail state (game over) if an enemy reaches the far left side of the screen
 * **Variations:**
-See [Bungee Robot](Bungee-Robot), [Teleporting Robot](Teleport-Enemy), [Bomber Robot](Bomber-Robot), [Gunner Robot](Gunner-Robot-Enemy), [Giant and Mini Robot](Giant-and-Mini-Robot)
+See [Bungee Robot](Bungee-Robot), [Teleporting Robot](Teleport-Robot), [Bomber Robot](Bomber-Robot), [Gunner Robot](Gunner-Robot-Enemy), [Giant and Mini Robot](Giant-and-Mini-Robot)
 
 
 ## Usage
@@ -126,8 +126,9 @@ The robot's actions are governed by a priority-based task system. It will always
   - Uses automatic **lane discovery**: scans tiles with `TileStorageComponent` to find valid Y positions. At least 2 lanes are required.  
   - Teleportation is **deterministic at boundaries** (chance = 0 means never, chance = 1 means always when cooldown elapses).  
   - Each successful teleport resets the cooldown and increments the teleport counter.  
+- `BungeeSpawnTask:` This task triggers the teleport animation for a bungee robot, and prevents other tasks such as MoveLeftTask and RobotAttackTast until teleport is complete
 
-For a full breakdown of teleport configuration, lane discovery, factory integration, and testing, see the [Teleport Enemy](./Teleport-Enemy) page.
+For a full breakdown of the teleport or bungee spawn tasks, see the relevant wiki pages: [Bungee Robot](Bungee-Robot) [Teleport Robot](Teleport-Robot)
 
 ## Death, Currency & Hit Flash
 
