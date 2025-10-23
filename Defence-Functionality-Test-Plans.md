@@ -198,7 +198,7 @@ Ensures that all setter methods maintain that attribute values are always non-ne
 JUnit tests were implemented in `GeneratorStatsComponent`.
 
 ### Test unit dies on 0HP
-Ensures that if a defence unit's health is set to 0, the defender is marked as dead
+Ensures that if a generator unit's health is set to 0, the defender is marked as dead
 
 ### Test setting of both positive and negative values
 Ensures that all setter methods maintain that attribute values are always non-negative.
