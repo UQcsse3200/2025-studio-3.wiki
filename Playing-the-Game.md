@@ -27,7 +27,7 @@ To build the game from source, follow these steps:
 **LMB** <img width="23" height="31" alt="LMB" src="https://github.com/user-attachments/assets/d6e289b7-302a-42be-b26b-48bd5a386a60" /> for any clickable buttons on-screen
 
 ### World Map
-- **WASD** <img width="42" height="32" alt="WASD" src="https://github.com/user-attachments/assets/e7d7e880-374b-4e71-8a23-ab5b2571e237" />
+- <img width="42" height="32" alt="WASD" src="https://github.com/user-attachments/assets/e7d7e880-374b-4e71-8a23-ab5b2571e237" />
 to move
 - **E** to interact (level select)
 - **X/Z** to zoom the camera in/out
