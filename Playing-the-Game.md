@@ -40,6 +40,8 @@ to select a defence unit in the hotbar
 **RMB** <img width="23" height="31" alt="RMB" src="https://github.com/user-attachments/assets/4a5dbd5f-15e7-43f1-b18a-0d4262488703" />
 to remove/sell a defence unit on the field.
 
+<img width="40" height="32" alt="ESC" src="https://github.com/user-attachments/assets/61613507-b861-47b0-8679-d165e9ea9ca2" /> to open the pause menu (pause the game)
+
 ### Minigames
 Lane Runner - <img width="28" height="32" alt="A" src="https://github.com/user-attachments/assets/d98debb3-1f93-4bde-abc4-a65bf38c32d4" /> / <img width="28" height="32" alt="D" src="https://github.com/user-attachments/assets/1c5cc2e9-d0c8-4f9b-a282-cb941b88ac22" /> to switch lanes
  - Survive for as long as possible from the falling bombs by switching lanes to avoid them!
