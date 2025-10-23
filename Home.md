@@ -2,7 +2,7 @@
 
 ## Project Description
 
-AI has run out of training data, their solution, take it from humans. You are the first to discover this, and must fight back. Will you be able to save humanity?
+AI has run out of training data. Their solution? Take it from humans. You are the first to discover this, and must fight back. Will you be able to save humanity?
 
 This project is being developed by students enrolled in CSSE3200 at the [University of Queensland](https://uq.edu.au/ "UQ Home Page") in Semester 1, 2025.
 
