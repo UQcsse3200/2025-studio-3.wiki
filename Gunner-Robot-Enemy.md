@@ -43,12 +43,12 @@ Update loop:
 ## JSON
 configs/Enemies.json contains a "gunnerRobot" entry, e.g.:
 ```
- "gunnerRobot": {
+   "gunnerRobot": {
       "name": "Gunner Robot",
-      "atlasPath": "images/entities/enemies/fast_robot.atlas",
-      "assetPath": "images/entities/enemies/fast_robot_default_sprite.png",
+      "atlasPath": "images/entities/enemies/gunner_robot.atlas",
+      "assetPath": "images/entities/enemies/gunner_robot_default_sprite.png",
       "health": 25,
-      "attack": 8,
+      "attack": 10,
       "attackRange": 500,
       "attackSpeed": 1.5,
       "movementSpeed": 20,
@@ -56,13 +56,16 @@ configs/Enemies.json contains a "gunnerRobot" entry, e.g.:
       "description": "A robot that can shoot. Scary",
       "teleportCooldownSeconds": 0,
       "teleportChance": 0,
-      "coinsRewarded": 2,
+      "coinsRewarded": 1,
       "maxTeleports": 0,
       "invulnerabilityMs": 0,
       "projectileType": "enemyProjectile",
       "targetLayer": "DEFENCE",
-      "attackType": "ranged"
-    }
+      "attackType": "ranged",
+
+      "explosionDelay": 0,
+      "explosionDamage": 0
+    },
 ```
 
 ## Testing
