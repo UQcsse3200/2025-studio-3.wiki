@@ -31,8 +31,8 @@ Ensures that the gunner does not fire when there are no valid targets detected b
 - Conditional attack behavior (only fires if target exists and is in range).
 - Priority handling for AI task scheduling.
 
-Example Gunner Robot Behaviour below:
-Where the enemy can detect and shoot at a defense and kill it
+Example video below of the Gunner Robot's behaviour:
+Where the enemy can detect and shoot at the defense and kill it
 
 https://github.com/user-attachments/assets/89c3a0c8-ee58-453a-99fe-4927ae07dd9c
 
