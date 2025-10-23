@@ -1,3 +1,4 @@
+# Installation
 ### Option A: Downloading a Build
 
 You can download the latest release of the game as a `.jar` file from the [Releases](https://github.com/UQcsse3200/2025-studio-3/releases).
@@ -20,28 +21,28 @@ To build the game from source, follow these steps:
 - Java Development Kit (JDK) 21 or higher
 - Gradle (if not using the wrapper)
 
-## How to Play
-### Controls
-*General*
+# How to Play
+## Controls
+### General
 **LMB** for any clickable buttons on-screen
 
-*World Map*
+### World Map
 - **WASD** to move
 - **E** to interact (level select)
 - **X/Z** to zoom the camera in/out
 
-*In-level*
+### In-level
 - **LMB** to select a defence unit in the hotbar
 - **RMB** to remove/sell a defence unit on the field.
 
-*Minigames*
-
+### Minigames
 Lane Runner - **A/D** to switch lanes
  - Survive for as long as possible from the falling bombs by switching lanes to avoid them!
 
 Wall Pong - **A/D** to move your paddle
  - Keep the ball above your paddle for as long as you can! You lose if the ball reaches the bottom of the screen.
 
+## Other notes about how to play
 Only entities in the same lane will hit each other. You are given a furnace which generates scrap for you to use to place down even more defences. The enemies come in waves, indicated in the top left area of the screen. Your army built a wall for you to protect yourself if any robots make it through your defences, but each section of the wall on each lane has it's own health. When it breaks, it will explode, dealing a lethal amount of damage on the same tile it was on, and knocking back any robots on the next two tiles away from it (to the right). Once it breaks though, it's gone for the rest of the level, so plan carefully!
 
 ## Features
