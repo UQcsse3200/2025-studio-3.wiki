@@ -1,30 +1,12 @@
 # On this page
-- [`ProjectileFactoryTest`](#`ProjectileFactoryTest`)
 - [`AttackTaskTest`](#`AttackTaskTest`)
+- [`IdleTaskTest`](#`IdleTaskTest`)
+- [`ProjectileFactoryTest`](#`ProjectileFactoryTest`)
+- [`DefenceFactoryTest`](#`DefenceFactoryTest`)
+
+# `TargetDetectionTasksTest`
+## Test Objectives
   
-# `ProjectileFactoryTest`
-## Test Objectives 
-- Ensure `ProjectileFactory` creates a valid projectile entity
-- Ensure the projectile entity has all required components
-- Ensure the projectile entity has correct behavior for its properties
-
-## Method
-JUnit tests were implemented in `ProjectileFactoryTest`.
-
-### Test Setup
-- Mocked and registered all necessary services
-
-### Projectile creation tests
-- Verify `ProjectileFactory.createProjectile(path, damage)` creates a not null, valid entity
-- Verify projectile entity has:
-    - PhysicsComponent
-    - ColliderComponent
-    - HitBoxComponent
-    - TouchAttackComponent
-    - CombatStatsComponent
-    - TextureRenderComponent
-- Verify the HitBoxComponent is attached to the PROJECTILE layer
-- Verify the CombatStatsComponent has correct health and damage values
 
 # `AttackTaskTest`
 ## Test Objectives
@@ -52,6 +34,48 @@ JUnit tests were implemented in `AttackTaskTest` class to validate the attack fu
 ## Visual Testing
 Projectiles despawn when they collide with a robot. It applies damage to the robot as well (as seen by the robot entity flickering upon collision with a sling shot).
 ![ezgif-28401b872e3379](https://github.com/user-attachments/assets/39fba509-15de-4a2b-a21d-64226da30385)
+
+# `IdleTaskTest`
+## Test Objectives
+- Ensure entities enter and remain in idle state when no enemies are in range
+- Ensure entities leave the idle state when an enemy enters the attack range
+- Ensure the `idleStart` event triggers correctly
+
+## Method
+Test methods were implemented in `IdleTaskTest` to validate entity behaviour when enemies were inside and outside the entity's attack range.
+
+### Test Setup
+- Mocked and registered game services
+- Mocked IdleTask and defender entity
+
+### Tests
+- `idleWhenOutOfRange()` - Checks that entity remains in the idle state when no targets are in the attack range
+- `notIdleWhenInRange()` - Checks that the entity leaves the idle state when a target enters the attack range
+- `updateShouldTriggerIdleStartEvent()` - Checks that the event `idleStart` is triggered when the task updates
+
+# `ProjectileFactoryTest`
+## Test Objectives 
+- Ensure `ProjectileFactory` creates a valid projectile entity
+- Ensure the projectile entity has all required components
+- Ensure the projectile entity has correct behavior for its properties
+
+## Method
+JUnit tests were implemented in `ProjectileFactoryTest`.
+
+### Test Setup
+- Mocked and registered all necessary services
+
+### Projectile creation tests
+- Verify `ProjectileFactory.createProjectile(path, damage)` creates a not null, valid entity
+- Verify projectile entity has:
+    - PhysicsComponent
+    - ColliderComponent
+    - HitBoxComponent
+    - TouchAttackComponent
+    - CombatStatsComponent
+    - TextureRenderComponent
+- Verify the HitBoxComponent is attached to the PROJECTILE layer
+- Verify the CombatStatsComponent has correct health and damage values
 
 # `DefenceFactoryTest`
 ## Test Objectives
