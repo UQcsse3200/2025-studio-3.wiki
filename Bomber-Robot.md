@@ -3,7 +3,31 @@ The Bomber Robot is a special enemy type that behaves like a regular ground robo
 It is designed to break tightly packed formations and punish static defences by delivering a devastating final attack.
 
 # Configuration
-The Bomber Robot’s stats are defined in enemies.json.
+```
+"bomberRobot": {
+  "name": "Bomber Robot",
+  "atlasPath": "images/entities/enemies/bomber_robot.atlas",
+  "assetPath": "images/entities/enemies/bomber_robot_default_sprite.png",
+  "health": 20,
+  "attack": 0,
+  "movementSpeed": 30,
+  "attackType": "melee",
+  "scale": 1,
+  "description": "A suicidal robot that detonates upon destruction.",
+  "explosionDamage": 50,
+  "explosionRadius": 1.5
+}
+```
+
+# Animation integration
+```
+entity.getEvents().addListener("bomberPreExplode", this::animatePreExplosion);
+```
+
+# Factory integration
+```
+entity.addComponent(new BomberDeathExplodeComponent(config.getExplosionDamage(), config.getExplosionRadius()));
+```
 
 # Behaviour:
 Bomber Robots are spawned through standard enemy waves or scripted level events, like other robots.
@@ -34,7 +58,12 @@ entity.getEvents().addListener("updateHealth", this::onHealthUpdate);
     entity.getEvents().addListener("bomberExplodeAnimComplete", this::explodeAndDispose);
 ```
 
+## Spawning in game
+
+`spawnRobot(7, 3, RobotType.BOMBER);`
+
 ## Testing:
 Unit tests are located in
 `core/src/test/com/csse3200/game/components/BomberDeathExplodeComponentTest.java`
+
 More on [Bomber Testing](Bomber-tests)
