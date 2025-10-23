@@ -12,6 +12,11 @@ Unit tests for `BomberDeathExplodeComponent` validate that the Bomber Robot corr
 
 ---
 
+## Demo
+[Demo bomber](https://youtu.be/KAjdeRitPWo)
+
+---
+
 ## Test Cases
 
 - **damagesNearbyEntity**  
