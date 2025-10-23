@@ -1,5 +1,5 @@
 # Introduction
-The CurrentWaveDisplay class is a UI component that displays the user's progression through the current wave and which wave they are current on. This functionality is heavily based on the WaveService to trigger the visual changes via a listener.
+The CurrentWaveDisplay class is a UI component that displays the user's progression through the current wave's enemies and which wave they are current on. This functionality is heavily based on the WaveService to trigger the visual changes via a listener.
 
 # Assets
 
@@ -28,7 +28,7 @@ ServiceLocator.getEntityService().register(uiEntity);
 ```
 
 # Future changes
-For the wave progress bar it could be evolved to track the waves of the current level and the enemies with those waves.
+For the wave progress bar it could be evolved to track the waves of the current level and the enemies within those waves (e.g. PvZ progress bar).
 
 # Testing
 
