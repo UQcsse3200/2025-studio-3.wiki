@@ -45,5 +45,7 @@ gameStateService.registerFreezeListener(frozen -> {
 
 ## UML Diagram
 
-<img width="898" height="706" alt="Screenshot 2025-10-23 at 10 04 14 AM" src="https://github.com/user-attachments/assets/fe70db22-236e-4466-87cb-c1dcccde9332" />
+The diagram below is a UML class diagram reflecting the classes implemented for the game state service. Note that the FreezeListener interface is utilised as a functional interface for the GameStateServiceClass.
+
+<img width="1066" height="842" alt="GameStateService" src="https://github.com/user-attachments/assets/1868a928-f93c-4bbf-b7e3-11328689f4a7" />
 
