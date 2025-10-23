@@ -82,6 +82,6 @@ Create robot in levelGameArea:
 unit = RobotFactory.createRobotType(RobotFactory.RobotType.GUNNER);
 ```
 ## Gunner Robot Feature Current State
-The Gunner Robot Feature has been temporarily been disabled from the gameplay due to projectile issues, more details can be found: 
+The Gunner Robot Feature has been temporarily been disabled from the gameplay due to projectile issues, more details can be found: [Gunner Robot Enemy Test Plan](https://github.com/UQcsse3200/2025-studio-3/wiki/Gunner-Robot-Enemy-Test-Plan)
 
 
